@@ -1,0 +1,55 @@
+{
+ "sheet": "Llorona",
+ "cellWidth": 32,
+ "cellHeight": 48,
+ "ppu": 32,
+ "pivot": [
+  0.5,
+  0.0
+ ],
+ "animations": [
+  {
+   "name": "patrol",
+   "row": 0,
+   "frames": 6,
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "name": "alert",
+   "row": 1,
+   "frames": 4,
+   "fps": 6,
+   "loop": false
+  },
+  {
+   "name": "chase",
+   "row": 2,
+   "frames": 6,
+   "fps": 12,
+   "loop": true
+  },
+  {
+   "name": "search",
+   "row": 3,
+   "frames": 6,
+   "fps": 5,
+   "loop": true
+  },
+  {
+   "name": "stunned",
+   "row": 4,
+   "frames": 4,
+   "fps": 8,
+   "loop": true
+  },
+  {
+   "name": "wail",
+   "row": 5,
+   "frames": 4,
+   "fps": 5,
+   "loop": true
+  }
+ ],
+ "variants": []
+}
