@@ -1,0 +1,599 @@
+{
+ "items": [
+  {
+   "name": "Paso_Tierra_01",
+   "path": "Assets/Audio/SFX/Juan/Paso_Tierra_01.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.18
+  },
+  {
+   "name": "Paso_Agua_01",
+   "path": "Assets/Audio/SFX/Juan/Paso_Agua_01.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.75
+  },
+  {
+   "name": "Paso_Madera_01",
+   "path": "Assets/Audio/SFX/Juan/Paso_Madera_01.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.72
+  },
+  {
+   "name": "Paso_Tierra_02",
+   "path": "Assets/Audio/SFX/Juan/Paso_Tierra_02.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.18
+  },
+  {
+   "name": "Paso_Agua_02",
+   "path": "Assets/Audio/SFX/Juan/Paso_Agua_02.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.75
+  },
+  {
+   "name": "Paso_Madera_02",
+   "path": "Assets/Audio/SFX/Juan/Paso_Madera_02.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.72
+  },
+  {
+   "name": "Paso_Tierra_03",
+   "path": "Assets/Audio/SFX/Juan/Paso_Tierra_03.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.18
+  },
+  {
+   "name": "Paso_Agua_03",
+   "path": "Assets/Audio/SFX/Juan/Paso_Agua_03.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.75
+  },
+  {
+   "name": "Paso_Madera_03",
+   "path": "Assets/Audio/SFX/Juan/Paso_Madera_03.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.72
+  },
+  {
+   "name": "Paso_Tierra_04",
+   "path": "Assets/Audio/SFX/Juan/Paso_Tierra_04.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.18
+  },
+  {
+   "name": "Paso_Agua_04",
+   "path": "Assets/Audio/SFX/Juan/Paso_Agua_04.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.75
+  },
+  {
+   "name": "Paso_Madera_04",
+   "path": "Assets/Audio/SFX/Juan/Paso_Madera_04.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.72
+  },
+  {
+   "name": "Salto",
+   "path": "Assets/Audio/SFX/Juan/Salto.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.3
+  },
+  {
+   "name": "Aterrizaje",
+   "path": "Assets/Audio/SFX/Juan/Aterrizaje.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.4
+  },
+  {
+   "name": "Agacharse_Ropa",
+   "path": "Assets/Audio/SFX/Juan/Agacharse_Ropa.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.35
+  },
+  {
+   "name": "Respiracion_Agitada_Loop",
+   "path": "Assets/Audio/SFX/Juan/Respiracion_Agitada_Loop.wav",
+   "group": "Efectos",
+   "loop": true,
+   "seconds": 3.8
+  },
+  {
+   "name": "Contener_Respiracion",
+   "path": "Assets/Audio/SFX/Juan/Contener_Respiracion.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.9
+  },
+  {
+   "name": "Jadeo_Soltar_Aire",
+   "path": "Assets/Audio/SFX/Juan/Jadeo_Soltar_Aire.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 1.0
+  },
+  {
+   "name": "Latidos_Loop",
+   "path": "Assets/Audio/SFX/Juan/Latidos_Loop.wav",
+   "group": "Efectos",
+   "loop": true,
+   "seconds": 5.0
+  },
+  {
+   "name": "Latidos_Rapidos_Loop",
+   "path": "Assets/Audio/SFX/Juan/Latidos_Rapidos_Loop.wav",
+   "group": "Efectos",
+   "loop": true,
+   "seconds": 3.43
+  },
+  {
+   "name": "Golpe_Herido",
+   "path": "Assets/Audio/SFX/Juan/Golpe_Herido.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 1.2
+  },
+  {
+   "name": "Caer_Rodillas",
+   "path": "Assets/Audio/SFX/Juan/Caer_Rodillas.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.5
+  },
+  {
+   "name": "Arrastre_Loop",
+   "path": "Assets/Audio/SFX/Juan/Arrastre_Loop.wav",
+   "group": "Efectos",
+   "loop": true,
+   "seconds": 2.7
+  },
+  {
+   "name": "Farol_Encender",
+   "path": "Assets/Audio/SFX/Objetos/Farol_Encender.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.7
+  },
+  {
+   "name": "Farol_Apagar",
+   "path": "Assets/Audio/SFX/Objetos/Farol_Apagar.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.35
+  },
+  {
+   "name": "Farol_Llama_Loop",
+   "path": "Assets/Audio/SFX/Objetos/Farol_Llama_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 3.7
+  },
+  {
+   "name": "Farol_Sin_Combustible",
+   "path": "Assets/Audio/SFX/Objetos/Farol_Sin_Combustible.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 1.2
+  },
+  {
+   "name": "Recoger_Lata",
+   "path": "Assets/Audio/SFX/Objetos/Recoger_Lata.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 1.4
+  },
+  {
+   "name": "Recoger_Objeto",
+   "path": "Assets/Audio/SFX/Objetos/Recoger_Objeto.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.4
+  },
+  {
+   "name": "Recoger_Recuerdo",
+   "path": "Assets/Audio/SFX/Objetos/Recoger_Recuerdo.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 5.0
+  },
+  {
+   "name": "Destapar_Botella",
+   "path": "Assets/Audio/SFX/Objetos/Destapar_Botella.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.36
+  },
+  {
+   "name": "Beber_Trago",
+   "path": "Assets/Audio/SFX/Objetos/Beber_Trago.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 1.6
+  },
+  {
+   "name": "Copal_Usar",
+   "path": "Assets/Audio/SFX/Objetos/Copal_Usar.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 3.2
+  },
+  {
+   "name": "Altar_Guardar",
+   "path": "Assets/Audio/SFX/Objetos/Altar_Guardar.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 7.0
+  },
+  {
+   "name": "Esconderse_Milpa",
+   "path": "Assets/Audio/SFX/Objetos/Esconderse_Milpa.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.6
+  },
+  {
+   "name": "Salir_Milpa",
+   "path": "Assets/Audio/SFX/Objetos/Salir_Milpa.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.48
+  },
+  {
+   "name": "Esconderse_Barril",
+   "path": "Assets/Audio/SFX/Objetos/Esconderse_Barril.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.4
+  },
+  {
+   "name": "Esconderse_Cama",
+   "path": "Assets/Audio/SFX/Objetos/Esconderse_Cama.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.7
+  },
+  {
+   "name": "Puerta_Rechinido",
+   "path": "Assets/Audio/SFX/Objetos/Puerta_Rechinido.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 2.2
+  },
+  {
+   "name": "Reloj_Tic_Atorado",
+   "path": "Assets/Audio/SFX/Objetos/Reloj_Tic_Atorado.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 1.25
+  },
+  {
+   "name": "Ladrido_01",
+   "path": "Assets/Audio/SFX/Hachi/Ladrido_01.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 0.92
+  },
+  {
+   "name": "Ladrido_02",
+   "path": "Assets/Audio/SFX/Hachi/Ladrido_02.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 0.92
+  },
+  {
+   "name": "Ladrido_03",
+   "path": "Assets/Audio/SFX/Hachi/Ladrido_03.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 0.92
+  },
+  {
+   "name": "Ladrido_Revelar",
+   "path": "Assets/Audio/SFX/Hachi/Ladrido_Revelar.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 2.5
+  },
+  {
+   "name": "Grunido",
+   "path": "Assets/Audio/SFX/Hachi/Grunido.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 2.0
+  },
+  {
+   "name": "Olfatear",
+   "path": "Assets/Audio/SFX/Hachi/Olfatear.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 1.0
+  },
+  {
+   "name": "Gemido",
+   "path": "Assets/Audio/SFX/Hachi/Gemido.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 1.1
+  },
+  {
+   "name": "Jadeo_Perro_Loop",
+   "path": "Assets/Audio/SFX/Hachi/Jadeo_Perro_Loop.wav",
+   "group": "Voces",
+   "loop": true,
+   "seconds": 2.3
+  },
+  {
+   "name": "Paso_Perro_01",
+   "path": "Assets/Audio/SFX/Hachi/Paso_Perro_01.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.08
+  },
+  {
+   "name": "Paso_Perro_02",
+   "path": "Assets/Audio/SFX/Hachi/Paso_Perro_02.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.08
+  },
+  {
+   "name": "Paso_Perro_03",
+   "path": "Assets/Audio/SFX/Hachi/Paso_Perro_03.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.08
+  },
+  {
+   "name": "Llorona_Lamento_01",
+   "path": "Assets/Audio/SFX/Enemigos/Llorona/Llorona_Lamento_01.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 5.6
+  },
+  {
+   "name": "Llorona_Lamento_02",
+   "path": "Assets/Audio/SFX/Enemigos/Llorona/Llorona_Lamento_02.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 5.6
+  },
+  {
+   "name": "Llorona_Lamento_03",
+   "path": "Assets/Audio/SFX/Enemigos/Llorona/Llorona_Lamento_03.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 5.6
+  },
+  {
+   "name": "Llorona_Grito_Alerta",
+   "path": "Assets/Audio/SFX/Enemigos/Llorona/Llorona_Grito_Alerta.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 3.9
+  },
+  {
+   "name": "Llorona_Llanto_Loop",
+   "path": "Assets/Audio/SFX/Enemigos/Llorona/Llorona_Llanto_Loop.wav",
+   "group": "Voces",
+   "loop": true,
+   "seconds": 10.4
+  },
+  {
+   "name": "Llorona_Aturdida",
+   "path": "Assets/Audio/SFX/Enemigos/Llorona/Llorona_Aturdida.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 1.5
+  },
+  {
+   "name": "Lechuza_Aleteo_Loop",
+   "path": "Assets/Audio/SFX/Enemigos/Lechuza/Lechuza_Aleteo_Loop.wav",
+   "group": "Efectos",
+   "loop": true,
+   "seconds": 1.9
+  },
+  {
+   "name": "Lechuza_Chillido",
+   "path": "Assets/Audio/SFX/Enemigos/Lechuza/Lechuza_Chillido.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 3.3
+  },
+  {
+   "name": "Lechuza_Picada",
+   "path": "Assets/Audio/SFX/Enemigos/Lechuza/Lechuza_Picada.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 1.0
+  },
+  {
+   "name": "Nahual_Ladrido_Falso",
+   "path": "Assets/Audio/SFX/Enemigos/Nahual/Nahual_Ladrido_Falso.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 1.6
+  },
+  {
+   "name": "Nahual_Revelacion",
+   "path": "Assets/Audio/SFX/Enemigos/Nahual/Nahual_Revelacion.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 4.2
+  },
+  {
+   "name": "Nahual_Grunido",
+   "path": "Assets/Audio/SFX/Enemigos/Nahual/Nahual_Grunido.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 1.6
+  },
+  {
+   "name": "Charro_Risa",
+   "path": "Assets/Audio/SFX/Enemigos/Charro/Charro_Risa.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 4.7
+  },
+  {
+   "name": "Charro_Cascos_Loop",
+   "path": "Assets/Audio/SFX/Enemigos/Charro/Charro_Cascos_Loop.wav",
+   "group": "Efectos",
+   "loop": true,
+   "seconds": 3.31
+  },
+  {
+   "name": "Caballo_Relincho",
+   "path": "Assets/Audio/SFX/Enemigos/Charro/Caballo_Relincho.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 3.6
+  },
+  {
+   "name": "Charro_Espuelas",
+   "path": "Assets/Audio/SFX/Enemigos/Charro/Charro_Espuelas.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.8
+  },
+  {
+   "name": "Sombras_Susurros_Loop",
+   "path": "Assets/Audio/SFX/Enemigos/Sombras/Sombras_Susurros_Loop.wav",
+   "group": "Voces",
+   "loop": true,
+   "seconds": 8.0
+  },
+  {
+   "name": "Sombra_Agarrar",
+   "path": "Assets/Audio/SFX/Enemigos/Sombras/Sombra_Agarrar.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 2.4
+  },
+  {
+   "name": "Sombra_Disipar",
+   "path": "Assets/Audio/SFX/Enemigos/Sombras/Sombra_Disipar.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 4.1
+  },
+  {
+   "name": "UI_Mover",
+   "path": "Assets/Audio/SFX/UI/UI_Mover.wav",
+   "group": "UI",
+   "loop": false,
+   "seconds": 0.06
+  },
+  {
+   "name": "UI_Seleccionar",
+   "path": "Assets/Audio/SFX/UI/UI_Seleccionar.wav",
+   "group": "UI",
+   "loop": false,
+   "seconds": 0.5
+  },
+  {
+   "name": "UI_Atras",
+   "path": "Assets/Audio/SFX/UI/UI_Atras.wav",
+   "group": "UI",
+   "loop": false,
+   "seconds": 0.4
+  },
+  {
+   "name": "UI_Pausa",
+   "path": "Assets/Audio/SFX/UI/UI_Pausa.wav",
+   "group": "UI",
+   "loop": false,
+   "seconds": 0.8
+  },
+  {
+   "name": "UI_Recuerdo_Desbloqueado",
+   "path": "Assets/Audio/SFX/UI/UI_Recuerdo_Desbloqueado.wav",
+   "group": "UI",
+   "loop": false,
+   "seconds": 3.0
+  },
+  {
+   "name": "Stinger_Susto",
+   "path": "Assets/Audio/Musica/Stingers/Stinger_Susto.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 5.2
+  },
+  {
+   "name": "Stinger_Muerte",
+   "path": "Assets/Audio/Musica/Stingers/Stinger_Muerte.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 7.5
+  },
+  {
+   "name": "Amb_Viento_Loop",
+   "path": "Assets/Audio/Ambiente/Amb_Viento_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 18.0
+  },
+  {
+   "name": "Amb_Grillos_Loop",
+   "path": "Assets/Audio/Ambiente/Amb_Grillos_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 15.0
+  },
+  {
+   "name": "Amb_Rio_Loop",
+   "path": "Assets/Audio/Ambiente/Amb_Rio_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 14.5
+  },
+  {
+   "name": "Amb_Monte_Loop",
+   "path": "Assets/Audio/Ambiente/Amb_Monte_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 18.5
+  },
+  {
+   "name": "Amb_Pueblo_Fiesta_Lejana_Loop",
+   "path": "Assets/Audio/Ambiente/Amb_Pueblo_Fiesta_Lejana_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 18.5
+  },
+  {
+   "name": "Amb_Casa_Vacia_Loop",
+   "path": "Assets/Audio/Ambiente/Amb_Casa_Vacia_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 13.5
+  },
+  {
+   "name": "Amb_Hospital_Monitor_Loop",
+   "path": "Assets/Audio/Ambiente/Amb_Hospital_Monitor_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 11.7
+  },
+  {
+   "name": "Amb_Cantina_Loop",
+   "path": "Assets/Audio/Ambiente/Amb_Cantina_Loop.wav",
+   "group": "Ambiente",
+   "loop": true,
+   "seconds": 17.0
+  }
+ ]
+}

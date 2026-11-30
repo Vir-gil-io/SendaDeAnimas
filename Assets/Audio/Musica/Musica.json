@@ -1,0 +1,74 @@
+{
+ "items": [
+  {
+   "name": "Musica_Entremedio_Ambiente",
+   "path": "Assets/Audio/Musica/Musica_Entremedio_Ambiente.wav",
+   "group": "Musica",
+   "loop": true,
+   "seconds": 43.64
+  },
+  {
+   "name": "Musica_Tension",
+   "path": "Assets/Audio/Musica/Musica_Tension.wav",
+   "group": "Musica",
+   "loop": true,
+   "seconds": 21.82
+  },
+  {
+   "name": "Musica_Persecucion",
+   "path": "Assets/Audio/Musica/Musica_Persecucion.wav",
+   "group": "Musica",
+   "loop": true,
+   "seconds": 27.43
+  },
+  {
+   "name": "Musica_CancionDeCuna",
+   "path": "Assets/Audio/Musica/Musica_CancionDeCuna.wav",
+   "group": "Musica",
+   "loop": true,
+   "seconds": 40.0
+  },
+  {
+   "name": "Musica_MenuPrincipal",
+   "path": "Assets/Audio/Musica/Musica_MenuPrincipal.wav",
+   "group": "Musica",
+   "loop": true,
+   "seconds": 49.66
+  },
+  {
+   "name": "Musica_Cantina",
+   "path": "Assets/Audio/Musica/Musica_Cantina.wav",
+   "group": "Musica",
+   "loop": true,
+   "seconds": 30.48
+  },
+  {
+   "name": "Musica_Cantina_Distorsionada",
+   "path": "Assets/Audio/Musica/Musica_Cantina_Distorsionada.wav",
+   "group": "Musica",
+   "loop": true,
+   "seconds": 31.62
+  },
+  {
+   "name": "Musica_FinalAmanecer",
+   "path": "Assets/Audio/Musica/Musica_FinalAmanecer.wav",
+   "group": "Musica",
+   "loop": false,
+   "seconds": 61.55
+  },
+  {
+   "name": "Musica_FinalFiestaEterna",
+   "path": "Assets/Audio/Musica/Musica_FinalFiestaEterna.wav",
+   "group": "Musica",
+   "loop": false,
+   "seconds": 32.0
+  },
+  {
+   "name": "Stinger_Recuerdo",
+   "path": "Assets/Audio/Musica/Stinger_Recuerdo.wav",
+   "group": "Musica",
+   "loop": false,
+   "seconds": 16.0
+  }
+ ]
+}
