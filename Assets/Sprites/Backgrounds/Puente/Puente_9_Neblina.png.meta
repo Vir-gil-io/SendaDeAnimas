@@ -1,0 +1,522 @@
+fileFormatVersion: 2
+guid: 8619a69598ebce14f905cf3513c89e8f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7904207214895775895
+    second: Puente_9_Neblina_0
+  - first:
+      213: -3619768927593380009
+    second: Puente_9_Neblina_1
+  - first:
+      213: 1116053577412118167
+    second: Puente_9_Neblina_2
+  - first:
+      213: -1687658434516376836
+    second: Puente_9_Neblina_3
+  - first:
+      213: 6046473861256172319
+    second: Puente_9_Neblina_4
+  - first:
+      213: -4624733830081525913
+    second: Puente_9_Neblina_5
+  - first:
+      213: -1887617222476546799
+    second: Puente_9_Neblina_6
+  - first:
+      213: 4680648294484760139
+    second: Puente_9_Neblina_7
+  - first:
+      213: 1911575361858918536
+    second: Puente_9_Neblina_8
+  - first:
+      213: 7204226588621481654
+    second: Puente_9_Neblina_9
+  - first:
+      213: 4993046269189223301
+    second: Puente_9_Neblina_10
+  - first:
+      213: 2467408181407630764
+    second: Puente_9_Neblina_11
+  - first:
+      213: 6888081013573083694
+    second: Puente_9_Neblina_12
+  - first:
+      213: 4961384150271575642
+    second: Puente_9_Neblina_13
+  - first:
+      213: 7989567744951274944
+    second: Puente_9_Neblina_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Puente_9_Neblina_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 132
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79041fa659261bd60800000000000000
+      internalID: 7904207214895775895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 136
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757ccc5b65ff3cdc0800000000000000
+      internalID: -3619768927593380009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_2
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 132
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79604f7c0d40d7f00800000000000000
+      internalID: 1116053577412118167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_3
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 136
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf2a57c689b3498e0800000000000000
+      internalID: -1687658434516376836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_4
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 130
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13dbd3f0f369e350800000000000000
+      internalID: 6046473861256172319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_5
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 85
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767424d9515a1dfb0800000000000000
+      internalID: -4624733830081525913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_6
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 89
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d306e1326ddc5e0800000000000000
+      internalID: -1887617222476546799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_7
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 85
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b465d4f13d005f040800000000000000
+      internalID: 4680648294484760139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_8
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 89
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8885df4e9a7478a10800000000000000
+      internalID: 1911575361858918536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_9
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 83
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b62538a9ed8af360800000000000000
+      internalID: 7204226588621481654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_10
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 38
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583fc16a02dda4540800000000000000
+      internalID: 4993046269189223301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_11
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 42
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca5c1b80baefd3220800000000000000
+      internalID: 2467408181407630764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_12
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 38
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22e22eef21679f50800000000000000
+      internalID: 6888081013573083694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_13
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 42
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56c03f19906ad440800000000000000
+      internalID: 4961384150271575642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puente_9_Neblina_14
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 36
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd4db29885a0ee60800000000000000
+      internalID: 7989567744951274944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Puente_9_Neblina_0: 7904207214895775895
+      Puente_9_Neblina_1: -3619768927593380009
+      Puente_9_Neblina_10: 4993046269189223301
+      Puente_9_Neblina_11: 2467408181407630764
+      Puente_9_Neblina_12: 6888081013573083694
+      Puente_9_Neblina_13: 4961384150271575642
+      Puente_9_Neblina_14: 7989567744951274944
+      Puente_9_Neblina_2: 1116053577412118167
+      Puente_9_Neblina_3: -1687658434516376836
+      Puente_9_Neblina_4: 6046473861256172319
+      Puente_9_Neblina_5: -4624733830081525913
+      Puente_9_Neblina_6: -1887617222476546799
+      Puente_9_Neblina_7: 4680648294484760139
+      Puente_9_Neblina_8: 1911575361858918536
+      Puente_9_Neblina_9: 7204226588621481654
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

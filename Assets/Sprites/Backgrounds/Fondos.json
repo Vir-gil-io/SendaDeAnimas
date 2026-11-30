@@ -1,0 +1,15 @@
+{
+ "ppu": 32,
+ "size": [
+  480,
+  270
+ ],
+ "note": "Capa 0 = cielo (fija). Capas 1..3 de lejos a cerca. 9 = neblina al frente.",
+ "parallax": {
+  "0": 0.0,
+  "1": 0.15,
+  "2": 0.35,
+  "3": 0.6,
+  "9": 1.15
+ }
+}

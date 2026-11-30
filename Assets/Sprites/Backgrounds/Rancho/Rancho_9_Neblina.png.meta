@@ -1,0 +1,522 @@
+fileFormatVersion: 2
+guid: 3b6d4d25bbf2f1e42aac579046339ab9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4825286910269030145
+    second: Rancho_9_Neblina_0
+  - first:
+      213: 2623866522811519410
+    second: Rancho_9_Neblina_1
+  - first:
+      213: 5239010821865114222
+    second: Rancho_9_Neblina_2
+  - first:
+      213: 3028957810741183091
+    second: Rancho_9_Neblina_3
+  - first:
+      213: -1295996690887260981
+    second: Rancho_9_Neblina_4
+  - first:
+      213: -9151660962318047264
+    second: Rancho_9_Neblina_5
+  - first:
+      213: -4787007355388993463
+    second: Rancho_9_Neblina_6
+  - first:
+      213: 34146246583089218
+    second: Rancho_9_Neblina_7
+  - first:
+      213: 3382248443806956988
+    second: Rancho_9_Neblina_8
+  - first:
+      213: 9203029754249008180
+    second: Rancho_9_Neblina_9
+  - first:
+      213: 3104941921962516924
+    second: Rancho_9_Neblina_10
+  - first:
+      213: -4215920678401802324
+    second: Rancho_9_Neblina_11
+  - first:
+      213: 5518787430294543503
+    second: Rancho_9_Neblina_12
+  - first:
+      213: 7886667044555670156
+    second: Rancho_9_Neblina_13
+  - first:
+      213: 1199363893522800892
+    second: Rancho_9_Neblina_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 132
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0821ede13290db0800000000000000
+      internalID: -4825286910269030145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 136
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1583e53b8d96420800000000000000
+      internalID: 2623866522811519410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_2
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 132
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6a82b3c594b4b840800000000000000
+      internalID: 5239010821865114222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_3
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 136
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3728fdca415090a20800000000000000
+      internalID: 3028957810741183091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_4
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 130
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc4459940e1b30ee0800000000000000
+      internalID: -1295996690887260981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_5
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 85
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e72934a7d4cef080800000000000000
+      internalID: -9151660962318047264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_6
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 89
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9406bd44c22219db0800000000000000
+      internalID: -4787007355388993463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_7
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 85
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2487ff194df497000800000000000000
+      internalID: 34146246583089218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_8
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 89
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd3b3b2a0920fe20800000000000000
+      internalID: 3382248443806956988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_9
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 83
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434dc5f3dcab7bf70800000000000000
+      internalID: 9203029754249008180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_10
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 38
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb16bc23a38f61b20800000000000000
+      internalID: 3104941921962516924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_11
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 42
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caff2aada7a0e75c0800000000000000
+      internalID: -4215920678401802324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_12
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 38
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8cd8959deba69c40800000000000000
+      internalID: 5518787430294543503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_13
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 42
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82458444e1137d60800000000000000
+      internalID: 7886667044555670156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rancho_9_Neblina_14
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 36
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf02bdd4b1ff4a010800000000000000
+      internalID: 1199363893522800892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Rancho_9_Neblina_0: -4825286910269030145
+      Rancho_9_Neblina_1: 2623866522811519410
+      Rancho_9_Neblina_10: 3104941921962516924
+      Rancho_9_Neblina_11: -4215920678401802324
+      Rancho_9_Neblina_12: 5518787430294543503
+      Rancho_9_Neblina_13: 7886667044555670156
+      Rancho_9_Neblina_14: 1199363893522800892
+      Rancho_9_Neblina_2: 5239010821865114222
+      Rancho_9_Neblina_3: 3028957810741183091
+      Rancho_9_Neblina_4: -1295996690887260981
+      Rancho_9_Neblina_5: -9151660962318047264
+      Rancho_9_Neblina_6: -4787007355388993463
+      Rancho_9_Neblina_7: 34146246583089218
+      Rancho_9_Neblina_8: 3382248443806956988
+      Rancho_9_Neblina_9: 9203029754249008180
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
