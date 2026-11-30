@@ -1,0 +1,27 @@
+{
+ "sheet": "Nahual_Brujo",
+ "cellWidth": 32,
+ "cellHeight": 48,
+ "ppu": 32,
+ "pivot": [
+  0.5,
+  0.020833333333333332
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "row": 0,
+   "frames": 4,
+   "fps": 5,
+   "loop": true
+  },
+  {
+   "name": "chase",
+   "row": 1,
+   "frames": 6,
+   "fps": 12,
+   "loop": true
+  }
+ ],
+ "variants": []
+}

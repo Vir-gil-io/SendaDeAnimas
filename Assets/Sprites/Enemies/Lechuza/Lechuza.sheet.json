@@ -1,0 +1,48 @@
+{
+ "sheet": "Lechuza",
+ "cellWidth": 48,
+ "cellHeight": 48,
+ "ppu": 32,
+ "pivot": [
+  0.5,
+  0.5
+ ],
+ "animations": [
+  {
+   "name": "fly",
+   "row": 0,
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "alert",
+   "row": 1,
+   "frames": 4,
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "name": "dive",
+   "row": 2,
+   "frames": 4,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "retreat",
+   "row": 3,
+   "frames": 6,
+   "fps": 12,
+   "loop": true
+  },
+  {
+   "name": "perch",
+   "row": 4,
+   "frames": 4,
+   "fps": 3,
+   "loop": true
+  }
+ ],
+ "variants": []
+}
