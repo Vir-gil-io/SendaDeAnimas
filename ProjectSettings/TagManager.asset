@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -41,3 +41,24 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Fondo
+    uniqueID: 615297088
+    locked: 0
+  - name: Escenario
+    uniqueID: 127455504
+    locked: 0
+  - name: Props
+    uniqueID: 1211071360
+    locked: 0
+  - name: Personajes
+    uniqueID: 2129540608
+    locked: 0
+  - name: FrentePlano
+    uniqueID: 2081212160
+    locked: 0
+  - name: FX
+    uniqueID: 442112064
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []
