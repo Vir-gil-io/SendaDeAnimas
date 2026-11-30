@@ -1,0 +1,34 @@
+{
+ "sheet": "Rosita",
+ "cellWidth": 24,
+ "cellHeight": 32,
+ "ppu": 32,
+ "pivot": [
+  0.5,
+  0.0
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "row": 0,
+   "frames": 4,
+   "fps": 4,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "row": 1,
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "wave",
+   "row": 2,
+   "frames": 4,
+   "fps": 6,
+   "loop": true
+  }
+ ],
+ "variants": []
+}
