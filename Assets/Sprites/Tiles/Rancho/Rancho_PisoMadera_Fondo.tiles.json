@@ -1,0 +1,120 @@
+{
+ "type": "rule16",
+ "cell": 32,
+ "ppu": 32,
+ "order": "mask = N*8 + E*4 + S*2 + W*1 (1 = mismo tile al lado)",
+ "tiles": [
+  {
+   "index": 0,
+   "N": false,
+   "E": false,
+   "S": false,
+   "W": false
+  },
+  {
+   "index": 1,
+   "N": false,
+   "E": false,
+   "S": false,
+   "W": true
+  },
+  {
+   "index": 2,
+   "N": false,
+   "E": false,
+   "S": true,
+   "W": false
+  },
+  {
+   "index": 3,
+   "N": false,
+   "E": false,
+   "S": true,
+   "W": true
+  },
+  {
+   "index": 4,
+   "N": false,
+   "E": true,
+   "S": false,
+   "W": false
+  },
+  {
+   "index": 5,
+   "N": false,
+   "E": true,
+   "S": false,
+   "W": true
+  },
+  {
+   "index": 6,
+   "N": false,
+   "E": true,
+   "S": true,
+   "W": false
+  },
+  {
+   "index": 7,
+   "N": false,
+   "E": true,
+   "S": true,
+   "W": true
+  },
+  {
+   "index": 8,
+   "N": true,
+   "E": false,
+   "S": false,
+   "W": false
+  },
+  {
+   "index": 9,
+   "N": true,
+   "E": false,
+   "S": false,
+   "W": true
+  },
+  {
+   "index": 10,
+   "N": true,
+   "E": false,
+   "S": true,
+   "W": false
+  },
+  {
+   "index": 11,
+   "N": true,
+   "E": false,
+   "S": true,
+   "W": true
+  },
+  {
+   "index": 12,
+   "N": true,
+   "E": true,
+   "S": false,
+   "W": false
+  },
+  {
+   "index": 13,
+   "N": true,
+   "E": true,
+   "S": false,
+   "W": true
+  },
+  {
+   "index": 14,
+   "N": true,
+   "E": true,
+   "S": true,
+   "W": false
+  },
+  {
+   "index": 15,
+   "N": true,
+   "E": true,
+   "S": true,
+   "W": true
+  }
+ ]
+}

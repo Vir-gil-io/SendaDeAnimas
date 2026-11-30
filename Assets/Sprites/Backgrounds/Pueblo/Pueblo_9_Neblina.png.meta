@@ -1,0 +1,522 @@
+fileFormatVersion: 2
+guid: 8791fac672cb358429ab16fe65f2083a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4537275296570577918
+    second: Pueblo_9_Neblina_0
+  - first:
+      213: -2214970200071747325
+    second: Pueblo_9_Neblina_1
+  - first:
+      213: 2171980923311447893
+    second: Pueblo_9_Neblina_2
+  - first:
+      213: -5979496103183801703
+    second: Pueblo_9_Neblina_3
+  - first:
+      213: 2309584166129613414
+    second: Pueblo_9_Neblina_4
+  - first:
+      213: -5427107493098261601
+    second: Pueblo_9_Neblina_5
+  - first:
+      213: -311582678161574667
+    second: Pueblo_9_Neblina_6
+  - first:
+      213: 1275084717426832058
+    second: Pueblo_9_Neblina_7
+  - first:
+      213: -7302079935282915196
+    second: Pueblo_9_Neblina_8
+  - first:
+      213: -8196481616072031568
+    second: Pueblo_9_Neblina_9
+  - first:
+      213: -1615550868629975378
+    second: Pueblo_9_Neblina_10
+  - first:
+      213: -1753057045549328250
+    second: Pueblo_9_Neblina_11
+  - first:
+      213: -3093047484673825698
+    second: Pueblo_9_Neblina_12
+  - first:
+      213: -3115347978325060490
+    second: Pueblo_9_Neblina_13
+  - first:
+      213: 7960791464761434097
+    second: Pueblo_9_Neblina_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 132
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c61c3482c5801c0800000000000000
+      internalID: -4537275296570577918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_1
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 136
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309c5a4a658d241e0800000000000000
+      internalID: -2214970200071747325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_2
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 132
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f57e0642d642e10800000000000000
+      internalID: 2171980923311447893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_3
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 136
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992a5e199ff840da0800000000000000
+      internalID: -5979496103183801703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_4
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 130
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ab509ff8a4d0020800000000000000
+      internalID: 2309584166129613414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_5
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 85
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9374043d7a0fa4b0800000000000000
+      internalID: -5427107493098261601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_6
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 89
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4b30e74390dabf0800000000000000
+      internalID: -311582678161574667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_7
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 85
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab271c87bc202b110800000000000000
+      internalID: 1275084717426832058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_8
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 89
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48854f7acfcc9aa90800000000000000
+      internalID: -7302079935282915196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_9
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 83
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b2c102a56f304e80800000000000000
+      internalID: -8196481616072031568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_10
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 38
+        width: 139
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae8cb66b096499e0800000000000000
+      internalID: -1615550868629975378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_11
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 42
+        width: 123
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6885909b7e3eba7e0800000000000000
+      internalID: -1753057045549328250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_12
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 38
+        width: 101
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54e99a43b94315d0800000000000000
+      internalID: -3093047484673825698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_13
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 42
+        width: 127
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6741430058f04c4d0800000000000000
+      internalID: -3115347978325060490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pueblo_9_Neblina_14
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 36
+        width: 57
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff111cb8a96a7e60800000000000000
+      internalID: 7960791464761434097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pueblo_9_Neblina_0: -4537275296570577918
+      Pueblo_9_Neblina_1: -2214970200071747325
+      Pueblo_9_Neblina_10: -1615550868629975378
+      Pueblo_9_Neblina_11: -1753057045549328250
+      Pueblo_9_Neblina_12: -3093047484673825698
+      Pueblo_9_Neblina_13: -3115347978325060490
+      Pueblo_9_Neblina_14: 7960791464761434097
+      Pueblo_9_Neblina_2: 2171980923311447893
+      Pueblo_9_Neblina_3: -5979496103183801703
+      Pueblo_9_Neblina_4: 2309584166129613414
+      Pueblo_9_Neblina_5: -5427107493098261601
+      Pueblo_9_Neblina_6: -311582678161574667
+      Pueblo_9_Neblina_7: 1275084717426832058
+      Pueblo_9_Neblina_8: -7302079935282915196
+      Pueblo_9_Neblina_9: -8196481616072031568
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

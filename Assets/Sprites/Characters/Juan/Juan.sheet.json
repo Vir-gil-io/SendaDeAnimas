@@ -1,0 +1,453 @@
+{
+ "sheet": "Juan",
+ "cellWidth": 32,
+ "cellHeight": 48,
+ "ppu": 32,
+ "pivot": [
+  0.5,
+  0.020833333333333332
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "row": 0,
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "lanternX": [
+    19,
+    19,
+    19,
+    21,
+    17,
+    19
+   ],
+   "lanternY": [
+    38,
+    37,
+    37,
+    38,
+    38,
+    38
+   ]
+  },
+  {
+   "name": "idle_up",
+   "row": 1,
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "lanternX": [
+    21,
+    21,
+    21,
+    23,
+    19,
+    21
+   ],
+   "lanternY": [
+    29,
+    28,
+    28,
+    29,
+    29,
+    29
+   ]
+  },
+  {
+   "name": "idle_down",
+   "row": 2,
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "lanternX": [
+    20,
+    20,
+    20,
+    22,
+    18,
+    20
+   ],
+   "lanternY": [
+    42,
+    41,
+    41,
+    42,
+    42,
+    42
+   ]
+  },
+  {
+   "name": "walk",
+   "row": 3,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "lanternX": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    20,
+    19,
+    18
+   ],
+   "lanternY": [
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37
+   ]
+  },
+  {
+   "name": "run",
+   "row": 4,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "lanternX": [
+    18,
+    19,
+    21,
+    23,
+    24,
+    23,
+    21,
+    19
+   ],
+   "lanternY": [
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35
+   ]
+  },
+  {
+   "name": "crouch",
+   "row": 5,
+   "frames": 4,
+   "fps": 12,
+   "loop": false,
+   "lanternX": [
+    20,
+    20.9,
+    21.8,
+    21.8
+   ],
+   "lanternY": [
+    37,
+    40.1,
+    43,
+    43
+   ]
+  },
+  {
+   "name": "crouch_idle",
+   "row": 6,
+   "frames": 2,
+   "fps": 3,
+   "loop": true,
+   "lanternX": [
+    21.8,
+    21.8
+   ],
+   "lanternY": [
+    43,
+    43
+   ]
+  },
+  {
+   "name": "crouch_walk",
+   "row": 7,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "lanternX": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ],
+   "lanternY": [
+    43,
+    43,
+    43,
+    43,
+    43,
+    43
+   ]
+  },
+  {
+   "name": "jump",
+   "row": 8,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "lanternX": [
+    21.0,
+    19,
+    20,
+    20,
+    20,
+    21.2
+   ],
+   "lanternY": [
+    40.5,
+    34,
+    33,
+    29,
+    32,
+    41.2
+   ],
+   "note": "cuadros 0-2 despegue/ascenso, 3 cima, 4 caída, 5 aterrizaje"
+  },
+  {
+   "name": "jump_rise",
+   "row": 9,
+   "frames": 2,
+   "fps": 10,
+   "loop": false,
+   "lanternX": [
+    19,
+    20
+   ],
+   "lanternY": [
+    34,
+    33
+   ]
+  },
+  {
+   "name": "jump_apex",
+   "row": 10,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "lanternX": [
+    20
+   ],
+   "lanternY": [
+    29
+   ]
+  },
+  {
+   "name": "jump_fall",
+   "row": 11,
+   "frames": 1,
+   "fps": 1,
+   "loop": true,
+   "lanternX": [
+    20
+   ],
+   "lanternY": [
+    32
+   ]
+  },
+  {
+   "name": "land",
+   "row": 12,
+   "frames": 2,
+   "fps": 14,
+   "loop": false,
+   "lanternX": [
+    21.2,
+    20.4
+   ],
+   "lanternY": [
+    41.2,
+    38.4
+   ]
+  },
+  {
+   "name": "hide",
+   "row": 13,
+   "frames": 5,
+   "fps": 10,
+   "loop": false,
+   "lanternX": [
+    18,
+    17,
+    21.4,
+    -999,
+    -999
+   ],
+   "lanternY": [
+    35,
+    38,
+    41.9,
+    -999,
+    -999
+   ]
+  },
+  {
+   "name": "hidden",
+   "row": 14,
+   "frames": 4,
+   "fps": 3,
+   "loop": true,
+   "lanternX": [
+    -999,
+    -999,
+    -999,
+    -999
+   ],
+   "lanternY": [
+    -999,
+    -999,
+    -999,
+    -999
+   ]
+  },
+  {
+   "name": "unhide",
+   "row": 15,
+   "frames": 4,
+   "fps": 10,
+   "loop": false,
+   "lanternX": [
+    21.4,
+    17,
+    18,
+    18
+   ],
+   "lanternY": [
+    41.9,
+    38,
+    35,
+    35
+   ]
+  },
+  {
+   "name": "hurt_idle",
+   "row": 16,
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "lanternX": [
+    19,
+    19,
+    19,
+    19
+   ],
+   "lanternY": [
+    39,
+    39,
+    39,
+    39
+   ]
+  },
+  {
+   "name": "limp",
+   "row": 17,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "lanternX": [
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19
+   ],
+   "lanternY": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ]
+  },
+  {
+   "name": "drink",
+   "row": 18,
+   "frames": 7,
+   "fps": 7,
+   "loop": false,
+   "lanternX": [
+    18,
+    18,
+    21,
+    18,
+    18,
+    18,
+    21
+   ],
+   "lanternY": [
+    35,
+    35,
+    37,
+    35,
+    35,
+    35,
+    39
+   ]
+  },
+  {
+   "name": "pickup",
+   "row": 19,
+   "frames": 5,
+   "fps": 9,
+   "loop": false,
+   "lanternX": [
+    19,
+    21.2,
+    21.2,
+    18,
+    18
+   ],
+   "lanternY": [
+    38,
+    41.2,
+    41.2,
+    35,
+    35
+   ]
+  },
+  {
+   "name": "dragged",
+   "row": 20,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "lanternX": [
+    21,
+    21,
+    21,
+    -999,
+    -999,
+    -999,
+    -999,
+    -999
+   ],
+   "lanternY": [
+    35,
+    35,
+    41,
+    -999,
+    -999,
+    -999,
+    -999,
+    -999
+   ]
+  }
+ ],
+ "variants": [
+  "Juan_FarolApagado"
+ ]
+}

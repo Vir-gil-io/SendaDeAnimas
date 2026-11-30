@@ -1,0 +1,10 @@
+{
+ "type": "row",
+ "cell": 32,
+ "ppu": 32,
+ "names": [
+  "Puente_Inicio",
+  "Puente_Centro",
+  "Puente_Fin"
+ ]
+}

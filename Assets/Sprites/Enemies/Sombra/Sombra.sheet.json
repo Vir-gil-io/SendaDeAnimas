@@ -1,0 +1,48 @@
+{
+ "sheet": "Sombra",
+ "cellWidth": 24,
+ "cellHeight": 40,
+ "ppu": 32,
+ "pivot": [
+  0.5,
+  0.025
+ ],
+ "animations": [
+  {
+   "name": "drift",
+   "row": 0,
+   "frames": 6,
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "name": "approach",
+   "row": 1,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  {
+   "name": "grab",
+   "row": 2,
+   "frames": 4,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "dissipate",
+   "row": 3,
+   "frames": 6,
+   "fps": 12,
+   "loop": false
+  },
+  {
+   "name": "reveal",
+   "row": 4,
+   "frames": 4,
+   "fps": 12,
+   "loop": false
+  }
+ ],
+ "variants": []
+}

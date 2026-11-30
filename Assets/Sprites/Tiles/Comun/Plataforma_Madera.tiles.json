@@ -1,0 +1,11 @@
+{
+ "type": "row",
+ "cell": 32,
+ "ppu": 32,
+ "names": [
+  "Plataforma_Izq",
+  "Plataforma_Centro",
+  "Plataforma_Der",
+  "Plataforma_Suelta"
+ ]
+}

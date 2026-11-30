@@ -1,0 +1,41 @@
+{
+ "sheet": "Charro",
+ "cellWidth": 32,
+ "cellHeight": 48,
+ "ppu": 32,
+ "pivot": [
+  0.5,
+  0.020833333333333332
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "row": 0,
+   "frames": 6,
+   "fps": 5,
+   "loop": true
+  },
+  {
+   "name": "offer",
+   "row": 1,
+   "frames": 6,
+   "fps": 6,
+   "loop": false
+  },
+  {
+   "name": "laugh",
+   "row": 2,
+   "frames": 4,
+   "fps": 8,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "row": 3,
+   "frames": 8,
+   "fps": 8,
+   "loop": true
+  }
+ ],
+ "variants": []
+}

@@ -1,0 +1,255 @@
+{
+ "ppu": 32,
+ "items": [
+  {
+   "name": "HUD_Farol_Marco",
+   "path": "Assets/Sprites/UI/HUD_Farol_Marco.png",
+   "border": null
+  },
+  {
+   "name": "HUD_Farol_Relleno",
+   "path": "Assets/Sprites/UI/HUD_Farol_Relleno.png",
+   "border": null
+  },
+  {
+   "name": "HUD_Copal",
+   "path": "Assets/Sprites/UI/HUD_Copal.png",
+   "border": null
+  },
+  {
+   "name": "HUD_Copal_Vacio",
+   "path": "Assets/Sprites/UI/HUD_Copal_Vacio.png",
+   "border": null
+  },
+  {
+   "name": "HUD_Paliacate",
+   "path": "Assets/Sprites/UI/HUD_Paliacate.png",
+   "border": null
+  },
+  {
+   "name": "HUD_Paliacate_Recarga",
+   "path": "Assets/Sprites/UI/HUD_Paliacate_Recarga.png",
+   "border": null
+  },
+  {
+   "name": "HUD_Respiracion_Marco",
+   "path": "Assets/Sprites/UI/HUD_Respiracion_Marco.png",
+   "border": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "HUD_Respiracion_Relleno",
+   "path": "Assets/Sprites/UI/HUD_Respiracion_Relleno.png",
+   "border": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "HUD_Aviso",
+   "path": "Assets/Sprites/UI/HUD_Aviso.png",
+   "border": null
+  },
+  {
+   "name": "HUD_Vineta_Herido",
+   "path": "Assets/Sprites/UI/HUD_Vineta_Herido.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_E",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_E.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_F",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_F.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_Q",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_Q.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_R",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_R.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_C",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_C.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_A",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_A.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_D",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_D.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_Esc",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_Esc.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_Shift",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_Shift.png",
+   "border": null
+  },
+  {
+   "name": "Tecla_Espacio",
+   "path": "Assets/Sprites/UI/Teclas/Tecla_Espacio.png",
+   "border": null
+  },
+  {
+   "name": "Boton_A",
+   "path": "Assets/Sprites/UI/Teclas/Boton_A.png",
+   "border": null
+  },
+  {
+   "name": "Boton_B",
+   "path": "Assets/Sprites/UI/Teclas/Boton_B.png",
+   "border": null
+  },
+  {
+   "name": "Boton_X",
+   "path": "Assets/Sprites/UI/Teclas/Boton_X.png",
+   "border": null
+  },
+  {
+   "name": "Boton_Y",
+   "path": "Assets/Sprites/UI/Teclas/Boton_Y.png",
+   "border": null
+  },
+  {
+   "name": "Panel_PapelPicado",
+   "path": "Assets/Sprites/UI/Panel_PapelPicado.png",
+   "border": [
+    12,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "name": "Boton_Normal",
+   "path": "Assets/Sprites/UI/Boton_Normal.png",
+   "border": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Boton_Resaltado",
+   "path": "Assets/Sprites/UI/Boton_Resaltado.png",
+   "border": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Boton_Presionado",
+   "path": "Assets/Sprites/UI/Boton_Presionado.png",
+   "border": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Boton_Deshabilitado",
+   "path": "Assets/Sprites/UI/Boton_Deshabilitado.png",
+   "border": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Slider_Fondo",
+   "path": "Assets/Sprites/UI/Slider_Fondo.png",
+   "border": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Slider_Relleno",
+   "path": "Assets/Sprites/UI/Slider_Relleno.png",
+   "border": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "Slider_Manija",
+   "path": "Assets/Sprites/UI/Slider_Manija.png",
+   "border": null
+  },
+  {
+   "name": "Casilla_Si",
+   "path": "Assets/Sprites/UI/Casilla_Si.png",
+   "border": null
+  },
+  {
+   "name": "Casilla_No",
+   "path": "Assets/Sprites/UI/Casilla_No.png",
+   "border": null
+  },
+  {
+   "name": "Galeria_Marco",
+   "path": "Assets/Sprites/UI/Galeria_Marco.png",
+   "border": [
+    4,
+    8,
+    4,
+    4
+   ]
+  },
+  {
+   "name": "Galeria_Bloqueado",
+   "path": "Assets/Sprites/UI/Galeria_Bloqueado.png",
+   "border": null
+  },
+  {
+   "name": "Cursor_Petalo",
+   "path": "Assets/Sprites/UI/Cursor_Petalo.png",
+   "border": null
+  },
+  {
+   "name": "Fundido_Negro",
+   "path": "Assets/Sprites/UI/Fundido_Negro.png",
+   "border": null
+  },
+  {
+   "name": "Logo_SendaDeAnimas",
+   "path": "Assets/Sprites/UI/Logo_SendaDeAnimas.png",
+   "border": null
+  },
+  {
+   "name": "Logo_Subtitulo",
+   "path": "Assets/Sprites/UI/Logo_Subtitulo.png",
+   "border": null
+  }
+ ]
+}

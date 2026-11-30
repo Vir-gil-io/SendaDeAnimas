@@ -1,0 +1,18 @@
+{
+ "type": "animated",
+ "cell": 32,
+ "ppu": 32,
+ "fps": 5,
+ "tiles": [
+  {
+   "name": "Agua_Superficie",
+   "row": 0,
+   "frames": 4
+  },
+  {
+   "name": "Agua_Profunda",
+   "row": 1,
+   "frames": 4
+  }
+ ]
+}
