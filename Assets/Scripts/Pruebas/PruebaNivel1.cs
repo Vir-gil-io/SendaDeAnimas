@@ -82,6 +82,27 @@ namespace SendaDeAnimas.Pruebas
             InputSystem.QueueStateEvent(kb, new KeyboardState()); InputSystem.Update();
             Ok(j.transform.position.x - x0 > 1.5f, $"D mueve a Juan ({x0:0.0} → {j.transform.position.x:0.0})");
 
+            // ---- 1b. Hachi busca suelo firme: no se mete al agua detrás de Juan y lo sigue a las plataformas
+            var lloronas = LloronaIA.Todas.ToList();
+            foreach (var l in lloronas) l.enabled = false;               // que no interfieran
+            var h = HachiIA.I;
+            Mover(new Vector3(36.6f, 0f, 0));                             // orilla derecha del primer vado, de espaldas al agua
+            h.transform.position = new Vector3(38.2f, 0.2f, 0);
+            yield return new WaitForSeconds(3f);
+            Ok(j.Direccion == 1 && h.transform.position.x > 36.2f && h.transform.position.y > -0.3f,
+               $"en la orilla, Hachi no se mete al agua detrás de Juan (Hachi x={h.transform.position.x:0.0} y={h.transform.position.y:0.0})");
+            Mover(new Vector3(47.5f, 1.1f, 0));                           // tablón de madera (fila 1)
+            h.transform.position = new Vector3(45.5f, 0.2f, 0);
+            yield return new WaitForSeconds(2.5f);
+            Ok(h.transform.position.y > 0.7f && Mathf.Abs(h.transform.position.x - 47f) < 1.4f,
+               $"Hachi salta a la plataforma con Juan (Hachi x={h.transform.position.x:0.0} y={h.transform.position.y:0.0})");
+            yield return Captura("01b_hachi_plataforma");
+            var hachiArriba = h.transform.position;
+            j.transform.position = new Vector3(45.5f, 0.1f, 0);         // Juan baja; Hachi debe bajar sin teletransportarse
+            yield return new WaitForSeconds(2.5f);
+            Ok(h.transform.position.y < 0.4f, $"Hachi baja de la plataforma tras Juan ({hachiArriba.y:0.0} → {h.transform.position.y:0.0})");
+            foreach (var l in lloronas) l.enabled = true;
+
             // ---- 2. Ruido en el agua atrae a La Llorona
             var llo = LloronaIA.Todas.First(l => l.limiteDer < 50);
             Mover(new Vector3(26.5f, -0.9f, 0));
@@ -188,6 +209,11 @@ namespace SendaDeAnimas.Pruebas
             yield return new WaitForSeconds(1.2f);
             Ok(x.EstadoActual == LloronaIA.Estado.Persecucion, $"cruzar la zona dispara la persecución ({x.EstadoActual})");
             yield return Captura("11_persecucion");
+            var zona = FindObjectsByType<ZonaSegura>().OrderBy(z => z.transform.position.x).Last();
+            float bordeZona = zona.transform.position.x + zona.radio;
+            limite = Time.time + 5f;
+            while (x.Posicion.x < bordeZona + 0.5f && Time.time < limite) yield return null;
+            Ok(x.Posicion.x > bordeZona, $"la Llorona cruza el último altar tras Juan (x={x.Posicion.x:0.0}, borde de la zona segura {bordeZona:0.0})");
 
             // ---- 11. Meta
             Mover(new Vector3(152.6f, 0, 0));

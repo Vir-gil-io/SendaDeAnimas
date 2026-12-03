@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace SendaDeAnimas
@@ -5,15 +6,25 @@ namespace SendaDeAnimas
     /// <summary>
     /// Hachi (GDD 2.3 y 4.4): sigue a Juan, obedece "ven / quieto", gruñe hacia las Sombras, las revela y
     /// disipa con su ladrido (recarga 12 s) y olfatea los recuerdos cercanos. Se aleja cuando Juan bebe.
+    /// Se queda detrás de Juan, pero solo sobre suelo firme a la altura de Juan: si ahí hay agua, un borde o se acaba la
+    /// plataforma, acorta la distancia (o se pone delante). Si Juan sube a una plataforma o roca, salta tras él; si baja,
+    /// se deja caer de la plataforma.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class HachiIA : MonoBehaviour, IReiniciable
     {
         public static HachiIA I { get; private set; }
 
-        public float distanciaSeguir = 1.6f;
+        public float distanciaSeguir = 1.1f;
+        [Tooltip("Lo más cerca que se pone de Juan cuando detrás de él no hay suelo firme a su altura.")]
+        public float distanciaMinima = 0.45f;
         public float velCaminar = 2.8f, velCorrer = 6.2f;
+        [Tooltip("Velocidad vertical mínima de un salto.")]
         public float fuerzaSalto = 9f;
+        [Tooltip("Velocidad vertical máxima de un salto calculado (unas 3.8 u de altura con gravedad ×3).")]
+        public float saltoMax = 15f;
+        [Tooltip("Segundos en otro nivel que Juan sin poder alcanzarlo antes de reaparecer a su lado.")]
+        public float esperaDesnivel = 3f;
         public float distanciaTeletransporte = 10f;
         public float recargaLadrido = 12f;
         public float radioGrunido = 6f, radioLadrido = 4.2f;
@@ -24,9 +35,12 @@ namespace SendaDeAnimas
         public bool LadridoListo => Time.time >= _listoLadrido;
 
         Rigidbody2D _rb;
+        Collider2D _col;
         Animator _anim;
         SpriteRenderer _sr;
         float _listoLadrido, _alejadoHasta, _atascado, _timerGrunido, _timerPaso, _timerOlfateo;
+        float _puntoSeguir, _desnivel, _atravesandoHasta;
+        bool _hayPunto;
         Recogible _recuerdoCerca;
         Vector3 _inicio;
 
@@ -34,6 +48,7 @@ namespace SendaDeAnimas
         {
             I = this;
             _rb = GetComponent<Rigidbody2D>();
+            _col = GetComponent<Collider2D>();
             _anim = GetComponent<Animator>();
             _sr = GetComponent<SpriteRenderer>();
             _rb.gravityScale = 3f;
@@ -48,8 +63,10 @@ namespace SendaDeAnimas
         public void Reiniciar()
         {
             var j = JuanControlador.I;
-            transform.position = j != null ? j.transform.position + new Vector3(-distanciaSeguir, 0.2f, 0) : _inicio;
+            _hayPunto = false;
+            transform.position = j != null ? new Vector3(PuntoSeguir(j, distanciaSeguir, false), j.transform.position.y + 0.2f, 0) : _inicio;
             _rb.linearVelocity = Vector2.zero;
+            _desnivel = 0; _atascado = 0;
             Quieto = false;
             _anim.SetBool("Sentado", false);
         }
@@ -123,21 +140,43 @@ namespace SendaDeAnimas
         {
             var j = JuanControlador.I;
             if (j == null || Quieto || Juego.Pausado) { Frenar(); return; }
-            float distancia = Time.time < _alejadoHasta ? 5f : distanciaSeguir;
-            float objetivo;
-            if (_recuerdoCerca != null && Time.time >= _alejadoHasta) objetivo = _recuerdoCerca.transform.position.x;
-            else objetivo = j.transform.position.x - j.Direccion * distancia;
-            float dx = objetivo - transform.position.x;
-            float lejos = Vector2.Distance(transform.position, j.transform.position);
-            if (lejos > distanciaTeletransporte && !j.Muerto) { Teletransportar(j); return; }
-            if (Mathf.Abs(dx) < 0.35f) { Frenar(); return; }
-            float vel = Mathf.Abs(dx) > 3.5f ? velCorrer : velCaminar;
-            _rb.linearVelocity = new Vector2(Mathf.Sign(dx) * vel, _rb.linearVelocity.y);
-            _sr.flipX = dx < 0;
-            // saltar si hay un escalón enfrente
-            var muro = Physics2D.Raycast((Vector2)transform.position + new Vector2(0, 0.25f), new Vector2(Mathf.Sign(dx), 0), 0.6f, capaSuelo);
-            if (muro.collider != null && EnSuelo()) _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, fuerzaSalto);
-            if (Mathf.Abs(_rb.linearVelocity.x) < 0.2f) _atascado += Time.fixedDeltaTime; else _atascado = 0;
+            Vector2 pos = transform.position, pj = j.transform.position;
+            if (Vector2.Distance(pos, pj) > distanciaTeletransporte && !j.Muerto) { Teletransportar(j); return; }
+
+            bool alejado = Time.time < _alejadoHasta;
+            bool recuerdo = _recuerdoCerca != null && !alejado;
+            float objetivo = recuerdo ? _recuerdoCerca.transform.position.x : PuntoSeguir(j, alejado ? 5f : distanciaSeguir, true);
+
+            // desnivel: Juan está arriba (plataforma, roca) o abajo y Hachi tiene que alcanzarlo
+            float dy = pj.y - pos.y;
+            bool desnivel = !recuerdo && !alejado && !j.Muerto && j.EnSuelo && Mathf.Abs(dy) > 0.6f;
+            _desnivel = desnivel ? _desnivel + Time.fixedDeltaTime : 0;
+            if (_desnivel > esperaDesnivel) { Teletransportar(j); return; }
+
+            float dx = objetivo - pos.x;
+            bool enMarcha = Mathf.Abs(dx) >= 0.35f;
+            if (enMarcha)
+            {
+                float vel = Mathf.Abs(dx) > 3.5f ? velCorrer : velCaminar;
+                _rb.linearVelocity = new Vector2(Mathf.Sign(dx) * vel, _rb.linearVelocity.y);
+                _sr.flipX = dx < 0;
+            }
+            else Frenar();
+
+            if (EnSuelo() && _rb.linearVelocity.y <= 0.1f)
+            {
+                bool cercaDeJuan = Mathf.Abs(pj.x - pos.x) < 2.2f;
+                if (desnivel && dy > 0 && cercaDeJuan) Saltar(dy);                       // subir tras Juan
+                else if (desnivel && dy < 0 && cercaDeJuan) BajarDePlataforma();         // bajar con Juan
+                else if (enMarcha)
+                {
+                    // un escalón o roca enfrente: saltar lo justo para librarlo
+                    float dir = Mathf.Sign(dx);
+                    if (Physics2D.Raycast(pos + new Vector2(0, 0.25f), new Vector2(dir, 0), 0.6f, capaSuelo).collider != null)
+                        Saltar(AlturaMuro(dir));
+                }
+            }
+            if (enMarcha && Mathf.Abs(_rb.linearVelocity.x) < 0.2f) _atascado += Time.fixedDeltaTime; else _atascado = 0;
             if (_atascado > 2f) Teletransportar(j);
         }
 
@@ -145,12 +184,70 @@ namespace SendaDeAnimas
 
         bool EnSuelo() => Physics2D.OverlapBox((Vector2)transform.position + new Vector2(0, 0.03f), new Vector2(0.5f, 0.08f), 0f, capaSuelo) != null;
 
+        /// <summary>
+        /// X donde Hachi se queda: detrás de Juan a <paramref name="distancia"/>, acortándola si ahí no hay suelo firme a la
+        /// altura de Juan (agua, un borde, el final de una plataforma); si detrás no cabe, delante; si tampoco, junto a él.
+        /// Mientras Juan va en el aire se conserva el último punto.
+        /// </summary>
+        float PuntoSeguir(JuanControlador j, float distancia, bool usarAnterior)
+        {
+            if (usarAnterior && _hayPunto && !j.EnSuelo) return _puntoSeguir;
+            float jx = j.transform.position.x, jy = j.transform.position.y;
+            int atras = -j.Direccion;
+            float x = jx;
+            bool hallado = false;
+            for (float d = distancia; d >= distanciaMinima - 0.01f && !hallado; d -= 0.2f)
+                if (SueloFirme(jx + atras * d, jy)) { x = jx + atras * d; hallado = true; }
+            for (float d = distanciaMinima; d <= distancia + 0.01f && !hallado; d += 0.2f)
+                if (SueloFirme(jx - atras * d, jy)) { x = jx - atras * d; hallado = true; }
+            _puntoSeguir = x; _hayPunto = true;
+            return x;
+        }
+
+        bool SueloFirme(float x, float y) => Apoyo(x - 0.2f, y) && Apoyo(x + 0.2f, y);
+
+        bool Apoyo(float x, float y)
+        {
+            var hit = Physics2D.Raycast(new Vector2(x, y + 0.5f), Vector2.down, 1f, capaSuelo);
+            return hit.collider != null && hit.distance > 0.01f && Mathf.Abs(hit.point.y - y) < 0.3f;
+        }
+
+        void Saltar(float altura)
+        {
+            float g = Mathf.Abs(Physics2D.gravity.y) * _rb.gravityScale;
+            float v = Mathf.Sqrt(2f * g * (Mathf.Max(altura, 0.4f) + 0.6f));
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, Mathf.Clamp(v, fuerzaSalto, saltoMax));
+        }
+
+        float AlturaMuro(float dir)
+        {
+            for (float h = 0.5f; h <= 4f; h += 0.25f)
+                if (Physics2D.Raycast((Vector2)transform.position + new Vector2(0, h), new Vector2(dir, 0), 0.6f, capaSuelo).collider == null)
+                    return h;
+            return 4f;
+        }
+
+        void BajarDePlataforma()
+        {
+            if (_col == null || Time.time < _atravesandoHasta) return;
+            var bajo = Physics2D.OverlapBox((Vector2)transform.position + new Vector2(0, -0.03f), new Vector2(0.5f, 0.1f), 0f, LayerMask.GetMask("Plataforma"));
+            if (bajo != null) StartCoroutine(Atravesar(bajo));
+        }
+
+        IEnumerator Atravesar(Collider2D plataforma)
+        {
+            _atravesandoHasta = Time.time + 0.5f;
+            Physics2D.IgnoreCollision(_col, plataforma, true);
+            yield return new WaitForSeconds(0.45f);
+            if (plataforma != null && _col != null) Physics2D.IgnoreCollision(_col, plataforma, false);
+        }
+
         void Teletransportar(JuanControlador j)
         {
-            // espíritu: reaparece detrás de Juan entre la neblina
-            transform.position = j.transform.position + new Vector3(-j.Direccion * distanciaSeguir, 0.3f, 0);
+            // espíritu: reaparece detrás de Juan entre la neblina, sobre suelo firme
+            transform.position = new Vector3(PuntoSeguir(j, distanciaSeguir, false), j.transform.position.y + 0.3f, 0);
             _rb.linearVelocity = Vector2.zero;
-            _atascado = 0;
+            _atascado = 0; _desnivel = 0;
         }
 
         void Ladrar()

@@ -44,6 +44,7 @@ namespace SendaDeAnimas
         public bool Muerto => _estado == Estado.Muerto;
         public bool Atrapado => _estado == Estado.Atrapado;
         public bool Bloqueado => _estado == Estado.Bloqueado;
+        public bool EnSuelo => _enSuelo;
         public bool Herido { get; private set; }
         public bool Ebrio => Time.time < _ebrioHasta;
         public bool Invulnerable => Time.time < _invulnerableHasta || _estado == Estado.Muerto || _estado == Estado.Bloqueado;

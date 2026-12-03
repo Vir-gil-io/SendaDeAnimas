@@ -195,7 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa761910b4f89194d8d0b3db25c51385, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SendaDeAnimas.HachiIA
-  distanciaSeguir: 1.6
+  distanciaSeguir: 1.1
   velCaminar: 2.8
   velCorrer: 6.2
   fuerzaSalto: 9
