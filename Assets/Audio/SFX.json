@@ -594,6 +594,83 @@
    "group": "Ambiente",
    "loop": true,
    "seconds": 17.0
+  },
+  {
+   "name": "Llorona_Atrapa",
+   "path": "Assets/Audio/SFX/Enemigos/Llorona/Llorona_Atrapa.wav",
+   "group": "Voces",
+   "loop": false,
+   "seconds": 3.7
+  },
+  {
+   "name": "Muerte_Llorona",
+   "path": "Assets/Audio/SFX/Juan/Muerte_Llorona.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 4.7
+  },
+  {
+   "name": "Muerte_Llorona_Tierra",
+   "path": "Assets/Audio/SFX/Juan/Muerte_Llorona_Tierra.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 6.4
+  },
+  {
+   "name": "Muerte_Sombras",
+   "path": "Assets/Audio/SFX/Juan/Muerte_Sombras.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 5.6
+  },
+  {
+   "name": "Forcejeo_01",
+   "path": "Assets/Audio/SFX/Juan/Forcejeo_01.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.35
+  },
+  {
+   "name": "Forcejeo_02",
+   "path": "Assets/Audio/SFX/Juan/Forcejeo_02.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.35
+  },
+  {
+   "name": "Forcejeo_03",
+   "path": "Assets/Audio/SFX/Juan/Forcejeo_03.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.35
+  },
+  {
+   "name": "Reaparecer",
+   "path": "Assets/Audio/SFX/Objetos/Reaparecer.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 4.9
+  },
+  {
+   "name": "Recoger_Botella",
+   "path": "Assets/Audio/SFX/Objetos/Recoger_Botella.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 1.2
+  },
+  {
+   "name": "Recoger_Copal",
+   "path": "Assets/Audio/SFX/Objetos/Recoger_Copal.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 0.5
+  },
+  {
+   "name": "Stinger_NivelCompletado",
+   "path": "Assets/Audio/Musica/Stingers/Stinger_NivelCompletado.wav",
+   "group": "Efectos",
+   "loop": false,
+   "seconds": 8.0
   }
  ]
 }

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e23faac62a87ec34a962a8afdb969a35, type: 3}
+  m_Name: CatalogoRecuerdos
+  m_EditorClassIdentifier: Assembly-CSharp::SendaDeAnimas.CatalogoRecuerdos
+  recuerdos:
+  - id: foto_boda
+    titulo: La foto de boda
+    texto: "Lupe sonre\xEDa como si el mundo entero cupiera en la puerta de esa iglesia. Le prometiste que nunca le faltar\xEDa nada."
+    ilustracion: {fileID: 21300000, guid: 3b7d894975277d34ba26cd706b835b5c, type: 3}
+    icono: {fileID: 21300000, guid: 8955a851d1b56114e995a10a7403573f, type: 3}
+  - id: dibujo_rosita
+    titulo: El dibujo de Rosita
+    texto: "Tres monitos de cray\xF3n tomados de la mano: pap\xE1, mam\xE1 y ella. Abajo, con letra chueca: \xABmi familia\xBB. Lo pegaste en la pared y ah\xED se qued\xF3, esper\xE1ndote."
+    ilustracion: {fileID: 21300000, guid: f98ce6d88e8c7204bb3b216c3e8b26bd, type: 3}
+    icono: {fileID: 21300000, guid: fabc486bf36ca0f41a02283ec52b5ae7, type: 3}
+  - id: primer_bano_hachi
+    titulo: "El primer ba\xF1o de Hachi"
+    texto: "Era un cachorro que cab\xEDa en la tina. Rosita re\xEDa empapada hasta las orejas y t\xFA, por una tarde entera, no tuviste sed de nada."
+    ilustracion: {fileID: 21300000, guid: fdab3a9babfb28d499cf7dafdb210a12, type: 3}
+    icono: {fileID: 21300000, guid: 3ec28ac7e769d224fbf42dd0de8f74c4, type: 3}
+  - id: paliacate
+    titulo: El paliacate
+    texto: "Rosita le amarr\xF3 a Hachi su paliacate rojo: \xABpara que nunca se pierda\xBB. \xC9l nunca se lo quit\xF3."
+    ilustracion: {fileID: 21300000, guid: a8c2cf4f930c14f489ad7abb7130ef36, type: 3}
+    icono: {fileID: 21300000, guid: f2a1c25fa06d1064ca86b9255eda84db, type: 3}
+  - id: cosecha_padre
+    titulo: La cosecha con mi padre
+    texto: "Tu padre te ense\xF1\xF3 a leer el cielo y a respetar la tierra. \xABLo que se siembra, se cosecha, mijo\xBB."
+    ilustracion: {fileID: 21300000, guid: 02bd5fd33939ddc41af36212d48f02e2, type: 3}
+    icono: {fileID: 21300000, guid: cf567c4533d432c4abfd559007a58674, type: 3}
+  - id: anillo_empenado
+    titulo: "El anillo empe\xF1ado"
+    texto: "Lo cambiaste por unas cuantas botellas. Lupe nunca pregunt\xF3 d\xF3nde estaba. Su silencio doli\xF3 m\xE1s que cualquier reclamo."
+    ilustracion: {fileID: 21300000, guid: 75d12577543756c4fa82f1c597f9fcd0, type: 3}
+    icono: {fileID: 21300000, guid: 00c6555452ef50f4b944586cbb8bd973, type: 3}
+  - id: nacimiento_rosita
+    titulo: El nacimiento de Rosita
+    texto: La primera vez que la cargaste supiste que tu vida ya no era solo tuya.
+    ilustracion: {fileID: 21300000, guid: 85448d11d913d6540a2d375a47758020, type: 3}
+    icono: {fileID: 21300000, guid: 0c277121f6b83b54bac6c7615c9a17db, type: 3}
+  - id: cancion_cuna
+    titulo: "La canci\xF3n de cuna"
+    texto: Lupe tarareaba junto a la ventana y la casa entera se quedaba quieta para escucharla.
+    ilustracion: {fileID: 21300000, guid: a5dff43a3d226da4b84e34de2670c79b, type: 3}
+    icono: {fileID: 21300000, guid: 8deef7fa9acf11646a4eeed53f43f974, type: 3}

@@ -1,0 +1,24 @@
+# Prologo - La casa vacia. Generado por Tools/AssetGen/prologo_mapa.py (ver la leyenda ahi).
+# ancho=126 filas=11 suelo=7
+WWWWWWWWWWWWWWWWWWWWWWW                                                                                                     RR
+WWwwwwwwwwwwwwwwwWWWWWW                                                                                                     RR
+WWwwwwwwwwwwwwwwwWWWWWtttttttt                                                                                              RR
+WWwwwwwwwwwwwwwwwWWWWWWwwwwww                                                                                               RR
+WWwwwwwwwwwwwwwwwWWWWWWwwwwww                                                                                               RR
+WWwwwwwwwwwwwwwwwWWWWWWwwwwww                                                                   RR                          RR
+WWwcJwwrwwqwfwvwDWWWWWWwwwwuwo   ? L g  ? m   ? k   e     e  x    e H  S  T   e  A n  1  p  ? RRRRR   T  x  b L g     e     RR
+FFFFFFFFFFFFFFFFFF############################################################################################################
+FFFFFFFFFFFFFFFFFF############################################################################################################
+FFFFFFFFFFFFFFFFFF############################################################################################################
+FFFFFFFFFFFFFFFFFF############################################################################################################
+@pistas
+Mantén SHIFT para correr: te cansas pronto y haces ruido.
+E para esconderte en la milpa. Salta o muévete para salir.
+Los charcos hacen ruido. Agáchate (C) para avanzar en silencio.
+ESPACIO para saltar.
+@eventos
+ladrido
+hachi
+sombra
+altar
+final

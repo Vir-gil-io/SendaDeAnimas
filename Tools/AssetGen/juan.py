@@ -244,6 +244,110 @@ def build():
     sh.add("dragged", fr, 8, False, lanternX=[round(f.meta["lantern"][0], 1) if i < 3 else -999 for i, f in enumerate(fr[:7])] + [-999],
            lanternY=[round(f.meta["lantern"][1], 1) if i < 3 else -999 for i, f in enumerate(fr[:7])] + [-999])
 
+    # ---------------- atrapado por La Llorona y hundido en el río (8)
+    def ghost_hands(x, y):
+        def f(c):
+            for dx in (0, 3):
+                c.px(x + dx, y, P["ghost_l"]); c.px(x + dx + 1, y, P["ghost"]); c.px(x + dx, y + 1, P["ghost"])
+                c.px(x + dx - 1, y - 1, P["ghost_skin"])
+        return f
+
+    def water_band(level, f):
+        def g(c):
+            top = GY + 2 - level
+            for y in range(max(0, top), H):
+                for x in range(W):
+                    col = P["water"] if y > top + 1 else P["water_l"]
+                    if y == top and (x + f * 3) % 7 == 0:
+                        col = P["foam"]
+                    c.px(x, y, col[:3] + (235,))
+        return g
+
+    caught = [
+        dict(stand(look="back", fh=(HX + 6, 27), bh=(HX - 3, 27)), extra=[ghost_hands(HX - 3, 19)]),
+        dict(hip=(HX - 1, HIPY - 1), shoulder=(HX - 1, HIPY - 12), ff=(HX + 3, GY - 1), bf=(HX - 1, GY), front_toe=True,
+             fh=(HX + 7, 24), bh=(HX + 5, 22), look="up", hat="tilt", extra=[ghost_hands(HX - 4, 18)]),
+        dict(hip=(HX - 3, HIPY - 1), shoulder=(HX - 4, HIPY - 12), ff=(HX + 1, GY - 2), bf=(HX - 4, GY - 1), front_toe=True,
+             fh=(HX + 5, 22), bh=(HX + 4, 20), look="up", hat="off", extra=[ghost_hands(HX - 7, 18)],
+             post=[lambda c: draw_hat_palma(c, HX + 9, GY + 1)]),
+        dict(hip=(HX - 3, 38), shoulder=(HX - 2, 27), ff=(HX + 2, GY), bf=(HX - 6, GY), fh=(HX + 4, 31), bh=(HX + 3, 30),
+             hat="off", look="up", lit=False, post=[water_band(6, 0), lambda c: draw_hat_palma(c, HX + 9, GY - 3)]),
+        dict(hip=(HX - 4, 40), shoulder=(HX - 3, 30), ff=(HX + 1, GY), bf=(HX - 7, GY), fh=(HX + 6, 22), bh=(HX + 2, 32),
+             hat="off", look="up", lantern=False, post=[water_band(12, 1), lambda c: draw_hat_palma(c, HX + 8, GY - 9)]),
+        dict(hip=(HX - 4, 42), shoulder=(HX - 3, 33), ff=(HX + 1, GY), bf=(HX - 7, GY), fh=(HX + 5, 20), bh=(HX + 2, 34),
+             hat="off", look="up", lantern=False, post=[water_band(17, 2), lambda c: draw_hat_palma(c, HX + 7, GY - 14)]),
+        dict(hip=(HX - 4, 44), shoulder=(HX - 3, 36), ff=(HX + 1, GY), bf=(HX - 7, GY), fh=(HX + 4, 23), bh=(HX + 2, 36),
+             hat="off", look="up", lantern=False, post=[water_band(22, 3), lambda c: draw_hat_palma(c, HX + 6, GY - 19)]),
+    ]
+    frc = [frame(Pose(**p)) for p in caught]
+    end = Canvas(W, H)
+    water_band(22, 0)(end)
+    draw_hat_palma(end, HX + 5, GY - 19)
+    for x in (HX - 6, HX - 2, HX + 9):
+        end.px(x, GY - 21, P["foam"])
+    frc.append(end)
+    sh.add("caught", frc, 8, False, lanternX=[round(f.meta["lantern"][0], 1) if i < 3 else -999 for i, f in enumerate(frc[:7])] + [-999],
+           lanternY=[round(f.meta["lantern"][1], 1) if i < 3 else -999 for i, f in enumerate(frc[:7])] + [-999])
+
+    # ---------------- atrapado por La Llorona en tierra firme: se desvanece en neblina (8)
+    import random as _r
+
+    def dissolve(k, seed):
+        def f(c):
+            rnd = _r.Random(seed)
+            for y in range(c.h):
+                for x in range(c.w):
+                    if c.a[y, x, 3] and y < GY - 1 and rnd.random() < k:
+                        c.a[y, x, 3] = 0
+                        if rnd.random() < 0.12:
+                            c.px(x + rnd.randint(-1, 1), y - int(k * 8) - rnd.randint(0, 3), P["ghost"][:3] + (150,))
+        return f
+
+    def ground_props(lit=True, hat=True):
+        def f(c):
+            if hat:
+                draw_hat_palma(c, HX + 9, GY + 2)
+            draw_lantern(c, HX + 11, GY, lit=lit, tipped=True)
+        return f
+
+    land = [
+        dict(stand(look="back", fh=(HX + 6, 27), bh=(HX - 3, 27)), extra=[ghost_hands(HX - 3, 19)]),
+        dict(hip=(HX - 1, HIPY - 1), shoulder=(HX - 1, HIPY - 12), ff=(HX + 3, GY - 1), bf=(HX - 1, GY), front_toe=True,
+             fh=(HX + 7, 24), bh=(HX + 5, 22), look="up", hat="tilt", extra=[ghost_hands(HX - 4, 18)]),
+        dict(hip=(HX - 3, HIPY), shoulder=(HX - 4, HIPY - 11), ff=(HX + 1, GY), bf=(HX - 4, GY), front_toe=True,
+             fh=(HX + 4, 24), bh=(HX + 3, 23), look="up", hat="off", lantern=False, extra=[ghost_hands(HX - 7, 19)],
+             post=[ground_props(True)]),
+        dict(hip=(HX - 1, 38), shoulder=(HX, 28), ff=(HX + 4, GY), bf=(HX - 5, GY), fh=(HX + 3, 31), bh=(HX + 1, 32),
+             hat="off", look="down", lantern=False, post=[ground_props(True)]),
+        dict(hip=(HX - 6, 41), shoulder=(HX + 4, 41), ff=(HX - 14, GY), bf=(HX - 13, GY - 1), fh=(HX + 9, GY), bh=(HX + 7, GY - 1),
+             hat="off", look="down", lantern=False, post=[ground_props(True)]),
+        dict(hip=(HX - 6, 41), shoulder=(HX + 4, 41), ff=(HX - 14, GY), bf=(HX - 13, GY - 1), fh=(HX + 9, GY), bh=(HX + 7, GY - 1),
+             hat="off", look="down", lantern=False, post=[dissolve(0.35, 1), ground_props(True)]),
+        dict(hip=(HX - 6, 41), shoulder=(HX + 4, 41), ff=(HX - 14, GY), bf=(HX - 13, GY - 1), fh=(HX + 9, GY), bh=(HX + 7, GY - 1),
+             hat="off", look="down", lantern=False, post=[dissolve(0.7, 2), ground_props(False)]),
+    ]
+    frl = [frame(Pose(**p)) for p in land]
+    resto = Canvas(W, H)
+    ground_props(False)(resto)
+    for x, y in ((HX - 8, GY - 4), (HX - 4, GY - 7), (HX, GY - 5), (HX - 10, GY - 9)):
+        resto.px(x, y, P["ghost"][:3] + (120,))
+    resto.outline()
+    frl.append(resto)
+    sh.add("caught_land", frl, 8, False, lanternX=[round(f.meta["lantern"][0], 1) if i < 2 else -999 for i, f in enumerate(frl[:7])] + [-999],
+           lanternY=[round(f.meta["lantern"][1], 1) if i < 2 else -999 for i, f in enumerate(frl[:7])] + [-999])
+
+    # ---------------- reaparecer en el altar: de rodillas a de pie (5)
+    revive = [
+        dict(hip=(HX, 39), shoulder=(HX + 3, 30), ff=(HX + 5, GY), bf=(HX - 4, GY), fh=(HX + 6, 36), bh=(HX + 4, 37), look="down", lit=False),
+        dict(hip=(HX, 38), shoulder=(HX + 3, 28), ff=(HX + 5, GY), bf=(HX - 4, GY), fh=(HX + 6, 35), bh=(HX + 4, 36), look="down", lit=False),
+        dict(crouch_pose(0.7), lit=True, flame=1),
+        dict(crouch_pose(0.35), lit=True, flame=2),
+        dict(stand(), flame=0),
+    ]
+    frv = [frame(Pose(**p)) for p in revive]
+    sh.add("revive", frv, 6, False, lanternX=[round(f.meta["lantern"][0], 1) for f in frv],
+           lanternY=[round(f.meta["lantern"][1], 1) for f in frv])
+
     # ---------------- variantes: farol apagado (misma rejilla y nombres)
     def lantern_off(c):
         o = c.copy()

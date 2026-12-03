@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 1221975819502747748
+    rid: 1144896232819523684
   m_FalloffIntensity: 0.6
   m_Color: {r: 1, g: 0.7019608, b: 0.2784314, a: 1}
   m_Intensity: 1.15
@@ -96,7 +96,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 1221975819502747748
+    - rid: 1144896232819523684
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -403,6 +403,27 @@ MonoBehaviour:
   - {fileID: 2065043364, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
   - {fileID: -1109328273, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
   - {fileID: 2017891026, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -1555599213, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -236708492, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -563009787, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -664256851, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -1043398206, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: 814257812, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -1650013064, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -589061826, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: 261277496, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: 1062864297, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -579667911, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -1198294492, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -152325678, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: 1890525686, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -1622217336, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -1869182088, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: 1210367559, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: 649970243, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -860812597, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -385580564, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
+  - {fileID: -948306414, guid: a14a46839023b7048b51d73fc3251fca, type: 3}
   spritesVariante:
   - {fileID: -1497514404, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
   - {fileID: 711929611, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
@@ -507,6 +528,27 @@ MonoBehaviour:
   - {fileID: 1553022406, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
   - {fileID: 522141105, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
   - {fileID: -1080945161, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 1985280529, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 653930683, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 91655760, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -1826871548, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -279853105, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 1034560913, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -1661831475, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 1968264207, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 1969307131, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -1410835831, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 1756303859, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -1956593990, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -1767550068, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 290946585, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -2094135554, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -1178777386, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -458447237, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -838105711, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: 840535922, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -57532191, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
+  - {fileID: -1928715133, guid: 47cd25b5a43de7e47a8e41d6f4f404d0, type: 3}
   usarVariante: 0
   ancla: {fileID: 1297101829876327046}
   posicionesAncla:
@@ -613,3 +655,24 @@ MonoBehaviour:
   - {x: -Infinity, y: -Infinity}
   - {x: -Infinity, y: -Infinity}
   - {x: -Infinity, y: -Infinity}
+  - {x: 0.171875, y: 0.390625}
+  - {x: 0.203125, y: 0.484375}
+  - {x: 0.140625, y: 0.546875}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: 0.171875, y: 0.390625}
+  - {x: 0.203125, y: 0.484375}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: -Infinity, y: -Infinity}
+  - {x: 0.171875, y: 0.109375}
+  - {x: 0.171875, y: 0.140625}
+  - {x: 0.18437499, y: 0.14374995}
+  - {x: 0.16250002, y: 0.21875}
+  - {x: 0.078125, y: 0.359375}

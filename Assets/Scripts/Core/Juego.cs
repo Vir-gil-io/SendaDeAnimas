@@ -1,0 +1,243 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+
+namespace SendaDeAnimas
+{
+    /// <summary>
+    /// Director del nivel: música adaptativa, postproceso, muerte y reaparición en el último altar,
+    /// recuerdos, pausa y fin del nivel.
+    /// </summary>
+    public class Juego : MonoBehaviour
+    {
+        public static Juego I { get; private set; }
+        public static bool Pausado { get; private set; }
+
+        [Header("Escena")]
+        public string nombreNivel = "El Río de las Lágrimas";
+        public Altar altarInicial;
+        public HUD Hud;
+        public CamaraSeguimiento camara;
+
+        [Header("Postproceso")]
+        public Volume volumenHerido, volumenEbrio, volumenRecuerdo;
+
+        [Header("Fin del nivel")]
+        public int totalRecuerdos = 2;
+
+        [Header("Comportamiento de la escena")]
+        [Tooltip("Música del Entremedio y ambiente de río al empezar (el prólogo lo maneja su guion).")]
+        public bool audioPorDefecto = true;
+        [Tooltip("Cambiar a tensión o persecución según La Llorona.")]
+        public bool musicaAdaptativa = true;
+        public bool mostrarNombreAlInicio = true;
+
+        Altar _ultimoAltar;
+        Vector3 _puntoReaparicion;
+        float _pesoHerido, _pesoEbrio, _pesoRecuerdo, _ebrioHasta;
+        bool _secuencia;
+        int _amenazaPrevia = -1;
+
+        void Awake()
+        {
+            I = this;
+            Pausado = false;
+            Time.timeScale = 1f;
+            Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Jugador"), LayerMask.NameToLayer("Hachi"), true);
+        }
+
+        void OnDestroy() { if (I == this) { I = null; Pausado = false; Time.timeScale = 1f; } }
+
+        void Start()
+        {
+            var d = DatosPartida.Actual;
+            d.escena = SceneManager.GetActiveScene().name;
+            _ultimoAltar = altarInicial;
+            if (JuanControlador.I != null) _puntoReaparicion = JuanControlador.I.transform.position;
+            if (!string.IsNullOrEmpty(d.ultimoAltar))
+            {
+                foreach (var a in FindObjectsByType<Altar>())
+                    if (a.id == d.ultimoAltar) _ultimoAltar = a;
+                if (_ultimoAltar != null && JuanControlador.I != null) JuanControlador.I.transform.position = _ultimoAltar.PuntoReaparicion;
+                HachiIA.I?.Reiniciar();
+            }
+            var b = AudioJuego.B;
+            if (audioPorDefecto)
+            {
+                AudioJuego.I.Musica(b.musicaEntremedio, 2.5f, 0.7f);
+                AudioJuego.I.Ambiente(b.ambRio, b.ambGrillos, b.ambViento);
+                Hud?.Fundido(1f, 0f, 1.5f);
+            }
+            if (mostrarNombreAlInicio) Hud?.Pista(nombreNivel, 4f, true);
+            camara?.Centrar();
+        }
+
+        void Update()
+        {
+            if (Controles.Pausa.WasPressedThisFrame() && !_secuencia) AlternarPausa();
+
+            // música adaptativa según la amenaza de las leyendas
+            int amenaza = LloronaIA.NivelAmenaza();
+            if (musicaAdaptativa && amenaza != _amenazaPrevia && !_secuencia)
+            {
+                _amenazaPrevia = amenaza;
+                var b = AudioJuego.B;
+                AudioJuego.I.Musica(amenaza == 2 ? b.musicaPersecucion : amenaza == 1 ? b.musicaTension : b.musicaEntremedio,
+                                    amenaza == 2 ? 0.6f : 2f, amenaza == 2 ? 0.85f : 0.7f);
+            }
+
+            var j = JuanControlador.I;
+            float herido = j != null && j.Herido && !j.Muerto ? 1f : 0f;
+            float ebrio = Time.time < _ebrioHasta ? 1f : 0f;
+            _pesoHerido = Mathf.MoveTowards(_pesoHerido, herido, Time.unscaledDeltaTime * 1.5f);
+            _pesoEbrio = Mathf.MoveTowards(_pesoEbrio, ebrio, Time.unscaledDeltaTime * 0.8f);
+            if (volumenHerido) volumenHerido.weight = _pesoHerido;
+            if (volumenEbrio) volumenEbrio.weight = _pesoEbrio * (0.75f + 0.25f * Mathf.Sin(Time.time * 1.3f));
+            if (volumenRecuerdo) volumenRecuerdo.weight = _pesoRecuerdo;
+        }
+
+        // ------------------------------------------------------------------ eventos de Juan
+        public void AlHerir() { Hud?.Mensaje("Estás herido: busca un altar para descansar."); }
+        public void AlCurar() { }
+        public void AlBeber(float segundos)
+        {
+            _ebrioHasta = Time.time + segundos;
+            Hud?.Mensaje("El trago te calma... pero Hachi se aleja y haces más ruido. Voluntad -15.");
+        }
+
+        /// <summary>Punto de reaparición mientras no se haya rezado en ningún altar.</summary>
+        public void FijarPuntoReaparicion(Vector3 p) { if (_ultimoAltar == null) _puntoReaparicion = p; }
+
+        public void CargarEscena(string escena)
+        {
+            Time.timeScale = 1f; Pausado = false; AudioListener.pause = false;
+            StartCoroutine(Cargar(escena));
+        }
+
+        public void RegistrarAltar(Altar a, bool guardar)
+        {
+            _ultimoAltar = a;
+            DatosPartida.Actual.ultimoAltar = a.id;
+            if (guardar) DatosPartida.Guardar();
+        }
+
+        public void AlMorir(CausaMuerte causa)
+        {
+            if (_secuencia) return;
+            StartCoroutine(SecuenciaMuerte(causa));
+        }
+
+        IEnumerator SecuenciaMuerte(CausaMuerte causa)
+        {
+            _secuencia = true;
+            var b = AudioJuego.B;
+            AudioJuego.I.Musica(null, 1f);
+            yield return new WaitForSeconds(1.6f);
+            AudioJuego.I.Sfx(b.stingerMuerte, null, 0.9f);
+            Hud?.Fundido(0f, 1f, 1.2f);
+            yield return new WaitForSeconds(1.4f);
+            Hud?.Pista(causa == CausaMuerte.Llorona ? "La Llorona te arrastró al río..." : "Las Sombras te arrastraron a la oscuridad...", 2.5f, true);
+            yield return new WaitForSeconds(2.2f);
+            foreach (var r in Registro.Reiniciables.ToArray()) r.Reiniciar();
+            foreach (var z in FindObjectsByType<DisparadorZona>()) z.Rearmar();
+            var punto = _ultimoAltar != null ? _ultimoAltar.PuntoReaparicion : _puntoReaparicion;
+            JuanControlador.I?.Reaparecer(punto);
+            HachiIA.I?.Reiniciar();
+            camara?.Centrar();
+            _amenazaPrevia = -1;
+            _ebrioHasta = 0;
+            Hud?.Fundido(1f, 0f, 1.5f);
+            _secuencia = false;
+        }
+
+        // ------------------------------------------------------------------ recuerdos (escena breve en sepia)
+        public void MostrarRecuerdo(Recogible r)
+        {
+            StartCoroutine(SecuenciaRecuerdo(r));
+        }
+
+        IEnumerator SecuenciaRecuerdo(Recogible r)
+        {
+            _secuencia = true;
+            var j = JuanControlador.I;
+            j?.Bloquear(true);
+            yield return new WaitForSeconds(0.5f);
+            AudioJuego.I.Musica(AudioJuego.B.musicaCancionCuna, 1.2f, 0.8f);
+            AudioJuego.I.Sfx(AudioJuego.B.uiRecuerdo, null, 0.8f, 0f, Grupo.UI);
+            _pesoRecuerdo = 1f;
+            Time.timeScale = 0f;
+            Pausado = true;
+            yield return Hud.MostrarRecuerdo(r.ilustracion, r.titulo, r.texto);
+            Time.timeScale = 1f;
+            Pausado = false;
+            _pesoRecuerdo = 0f;
+            DatosPartida.Guardar();
+            Hud.Mensaje($"Recuerdo recuperado ({DatosPartida.Actual.recuerdosObtenidos.Count}/{totalRecuerdos}). Voluntad +10.");
+            _amenazaPrevia = -1;
+            j?.Bloquear(false);
+            _secuencia = false;
+        }
+
+        // ------------------------------------------------------------------ pausa
+        public void AlternarPausa()
+        {
+            if (Hud == null) return;
+            Pausar(!Pausado);
+        }
+
+        public void Pausar(bool si)
+        {
+            Pausado = si;
+            Time.timeScale = si ? 0f : 1f;
+            AudioListener.pause = si;
+            AudioJuego.I.Ui(AudioJuego.B.uiPausa);
+            Hud.MostrarPausa(si);
+        }
+
+        public void IrAlMenu()
+        {
+            Time.timeScale = 1f; Pausado = false; AudioListener.pause = false;
+            StartCoroutine(Cargar(Escenas.Menu));
+        }
+
+        public void ReiniciarNivel()
+        {
+            Time.timeScale = 1f; Pausado = false; AudioListener.pause = false;
+            DatosPartida.Nueva();
+            StartCoroutine(Cargar(SceneManager.GetActiveScene().name));
+        }
+
+        IEnumerator Cargar(string escena)
+        {
+            _secuencia = true;
+            Hud?.Fundido(0f, 1f, 0.8f);
+            AudioJuego.I.DetenerTodo();
+            yield return new WaitForSecondsRealtime(0.9f);
+            SceneManager.LoadScene(escena);
+        }
+
+        // ------------------------------------------------------------------ fin del nivel
+        public void CompletarNivel()
+        {
+            if (_secuencia) return;
+            StartCoroutine(SecuenciaFin());
+        }
+
+        IEnumerator SecuenciaFin()
+        {
+            _secuencia = true;
+            JuanControlador.I?.Bloquear(true);
+            var d = DatosPartida.Actual;
+            d.nivel1Completado = true;
+            d.ultimoAltar = "";
+            DatosPartida.Guardar();
+            AudioJuego.I.Musica(null, 1.5f);
+            AudioJuego.I.Sfx(AudioJuego.B.stingerNivelCompletado, null, 0.9f);
+            Hud?.Fundido(0f, 1f, 2f);
+            yield return new WaitForSeconds(2.2f);
+            AudioJuego.I.Musica(AudioJuego.B.musicaCancionCuna, 2f, 0.6f);
+            Hud?.MostrarFinNivel(nombreNivel, d.recuerdosObtenidos.Count, totalRecuerdos, d.tragosAceptados, d.voluntad);
+        }
+    }
+}
