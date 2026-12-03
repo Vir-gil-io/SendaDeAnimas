@@ -429,6 +429,53 @@ def p_petalo(c, i):
     c.px(1, 1, P["cempa"]); c.px(2, 1, P["cempa_l"]); c.px(1, 2, P["cempa_d"])
 
 
+# ------------------------------------------------------------------ Nivel 1: El Río de las Lágrimas
+def tina(c):
+    c.poly([(2, 6), (29, 6), (26, 17), (5, 17)], P["metal"]); c.hline(2, 29, 6, P["metal_l"]); c.hline(3, 28, 7, P["metal_d"] if "metal_d" in P else shade(P["metal"], 0.8))
+    for x in (6, 12, 18, 24):
+        c.vline(x, 8, 16, shade(P["metal"], 0.85))
+    c.rect(0, 5, 2, 7, P["metal"]); c.rect(29, 5, 31, 7, P["metal"])        # asas
+    c.hline(5, 26, 18, P["mud_d"])
+
+
+def choza(c):
+    c.rect(6, 22, 57, 55, P["wood_d"])
+    for x in range(6, 58, 5):
+        c.vline(x, 22, 55, P["wood_dd"])
+    c.poly([(0, 24), (32, 4), (63, 24)], P["corn_d"])                      # techo de palma
+    for x in range(2, 62, 3):
+        c.line(x, 24, 32 + (x - 32) * 0.2, 6, P["corn"], 1)
+    c.hline(0, 63, 24, P["corn_l"])
+    c.rect(24, 34, 37, 55, P["night_1"])                                     # puerta oscura
+    c.rect(44, 30, 52, 37, P["night_2"]); c.vline(48, 30, 37, P["wood_d"])  # ventana
+    c.line(10, 40, 18, 52, P["leather"], 1)                                  # red de pesca colgada
+    for y in range(42, 52, 3):
+        c.hline(10, 18, y, P["leather"])
+
+
+def letrero_molino(c):
+    c.rect(7, 8, 9, 31, P["wood_d"])
+    c.poly([(0, 2), (20, 2), (25, 7), (20, 12), (0, 12)], P["wood"]); c.hline(0, 20, 2, P["wood_l"])
+    from font import render_text
+    render_text(c, 2, -1, "MOLINO", P["paper"])
+
+
+def juncos(c, i):
+    for k, x in enumerate((2, 5, 8, 11, 13)):
+        sway = 1 if (i + k) % 2 else 0
+        c.line(x, 15, x + sway, 4 + (k * 3) % 6, [P["reed_d"], P["reed"], P["reed_l"]][k % 3], 1)
+
+
+def roca_rio(c):
+    c.ellipse(16, 12, 15, 9, P["stone_d"]); c.ellipse(13, 9, 10, 6, P["stone"]); c.ellipse(10, 7, 5, 3, P["stone_l"])
+    c.hline(2, 30, 20, P["water_l"]); c.px(6, 19, P["foam"]); c.px(24, 19, P["foam"])
+
+
+def lirios(c):
+    for x, y in ((4, 5), (12, 4), (20, 6)):
+        c.ellipse(x, y, 3, 1.5, P["maguey"]); c.px(x, y - 1, P["papel_5"]); c.px(x + 1, y - 1, P["white"])
+
+
 def build():
     REG.clear()
     one("Lata_Petroleo", lata, 12, 15, category="pickup", collider="trigger")
@@ -471,6 +518,12 @@ def build():
     anim("Veladora", veladora, 8, 12, 4, fps=8, category="light", light=dict(color="#FFB347", radius=1.6, intensity=0.9))
     anim("Altar", altar, 48, 48, 4, fps=8, category="altar", collider="trigger",
          light=dict(color="#FFB347", radius=3.5, intensity=1.1))
+    one("Tina_Bano", tina, 32, 20)
+    one("Choza_Pescador", choza, 64, 56)
+    one("Letrero_Molino", letrero_molino, 26, 32)
+    anim("Juncos", juncos, 16, 16, 2, fps=2)
+    one("Roca_Rio", roca_rio, 32, 22)
+    one("Lirios_Agua", lirios, 24, 8)
     fx("FX_Humo", p_humo, 8, 8, 4)
     fx("FX_Polvo", p_polvo, 4, 4, 3)
     fx("FX_Chispa", p_chispa, 2, 2, 1)

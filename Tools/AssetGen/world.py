@@ -434,9 +434,49 @@ def build_backgrounds():
         parallax={"0": 0.0, "1": 0.15, "2": 0.35, "3": 0.6, "9": 1.15}))
 
 
+def build_nivel1_background():
+    """Fondo dedicado del Nivel 1, El Río de las Lágrimas: cielo con luna, cerros, arboleda
+    de sauces secos, la orilla opuesta y el río ancho que corre detrás de Juan."""
+    folder = os.path.join(BGS, "Nivel1")
+    s = sky(P["night_1"], P["night_3"], P["dusk_2"], seed=501, stars=True, moon=(330, 58, 13))
+    save_png(s, os.path.join(folder, "Nivel1_0_Cielo.png"))
+    # 1: cerros lejanos
+    c = Canvas(BW, BH)
+    ridge(c, 150, 22, ((2, 1), (5, 0.5)), P["night_3"], shade(P["night_3"], 1.2), seed=511)
+    save_png(c, os.path.join(folder, "Nivel1_1_Cerros.png"))
+    # 2: arboleda de sauces secos sobre la orilla opuesta
+    c = Canvas(BW, BH)
+    hs = ridge(c, 182, 8, ((3, 1), (8, 0.4)), P["night_2"], shade(P["night_2"], 1.2), seed=521, decor=(deco_tree, 9))
+    rnd = random.Random(522)
+    for _ in range(0):  # (sauces desactivados: se leían como manchas)
+        x = rnd.randrange(BW)
+        for k in range(14):
+            c.px((x + k) % BW, hs[(x + k) % BW] - 26 + abs(7 - k), P["night_2"])
+            c.vline((x + k) % BW, hs[(x + k) % BW] - 26 + abs(7 - k), hs[(x + k) % BW] - 14 + (k % 4), P["night_2"])
+    save_png(c, os.path.join(folder, "Nivel1_2_Arboleda.png"))
+    # 3: el río ancho con el reflejo de la luna, y la orilla cercana con carrizos
+    c = Canvas(BW, BH)
+    n = periodic_noise(BW, 60, 531, octaves=((6, 1.0), (14, 0.5), (30, 0.3)))
+    top = 200
+    for y in range(top, BH):
+        for x in range(BW):
+            v = n[(y - top) % 60, x] * 0.5 + (y - top) / (BH - top) * 0.4
+            c.px(x, y, ramp_pick(v, [P["water_dd"], P["water_d"], P["water"]], x, y))
+    for y in range(top, BH, 3):                                   # brillo de luna sobre el agua
+        w = 6 + (y - top) // 6
+        x0 = 330 - w // 2 + random.Random(y).randint(-3, 3)
+        c.hline(x0, x0 + w, y, P["fog_l"] if (y // 3) % 2 else P["water_l"])
+    for x in range(BW):
+        c.px(x, top, P["water_l"]) if (x * 7) % 11 < 6 else None
+    ridge(c, 246, 3, ((5, 1), (12, 0.5)), P["night_1"], shade(P["night_1"], 1.3), seed=532, decor=(deco_reeds, 60))
+    save_png(c, os.path.join(folder, "Nivel1_3_Rio.png"))
+    save_png(fog_layer(seed=541, alpha=100), os.path.join(folder, "Nivel1_9_Neblina.png"))
+
+
 def build():
     build_tiles()
     build_backgrounds()
+    build_nivel1_background()
 
 
 if __name__ == "__main__":

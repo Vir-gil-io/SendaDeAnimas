@@ -386,9 +386,75 @@ def ambientes():
     out("Ambiente", "Ambiente", "Amb_Cantina_Loop", make_loop(stereo_reverb(cant, 1.5, 0.35)[: int(d * SR)], 1.0), loop=True, stereo=True, peak_db=-6)
 
 
+def nivel1():
+    """Sonidos nuevos del Nivel 1: muertes, reaparición, recogibles y fin del nivel."""
+    r = rng(200)
+    # La Llorona atrapa a Juan: chillido que se acerca
+    d = 1.2
+    f = np.concatenate([np.geomspace(700, 1500, int(0.35 * SR)), np.geomspace(1500, 600, int(0.85 * SR))])
+    x = voice(f, d, "a", 0.6, vowel_to="i") * env_adsr(int(d * SR), 0.02, 0.2, 0.8, 0.4)
+    out("Voces", "SFX/Enemigos/Llorona", "Llorona_Atrapa", stereo_reverb(x, 2.5, 0.5), stereo=True)
+    # Muerte por La Llorona: grito ahogado, zambullida y burbujas
+    d = 3.2
+    x = silence(d)
+    cry = voice(np.geomspace(260, 150, int(0.7 * SR)), 0.7, "a", 0.3) * env_adsr(int(0.7 * SR), 0.02, 0.2, 0.7, 0.3)
+    place(x, cry * 0.7, 0)
+    splash = bp(white(0.9, r), 300, 5000) * env_ad(int(0.9 * SR), 0.005, 0.6, 3)
+    place(x, sm(splash, kick(0.6, 90, 40) * 0.6), 0.55)
+    for k in range(18):
+        fq = r.uniform(250, 900)
+        bub = sine(np.linspace(fq, fq * 1.9, int(0.06 * SR)), 0.06) * env_ad(int(0.06 * SR), 0.002, 0.06, 4)
+        place(x, bub * r.uniform(0.15, 0.4), 1.2 + k * 0.1 + r.uniform(0, 0.05))
+    out("Efectos", "SFX/Juan", "Muerte_Llorona", reverb(lp(x, 4000), 1.5, 0.3))
+    # Muerte por La Llorona en tierra: grito, lamento que lo envuelve y un susurro que se disipa
+    d = 3.4
+    x = silence(d)
+    place(x, cry * 0.7, 0)
+    f = np.geomspace(620, 300, int(1.8 * SR)) * (1 + 0.03 * np.sin(np.linspace(0, 70, int(1.8 * SR))))
+    place(x, voice(f, 1.8, "a", 0.3, vowel_to="u") * env_adsr(int(1.8 * SR), 0.2, 0.3, 0.7, 0.8) * 0.6, 0.45)
+    place(x, sweep_bp(white(1.6, r), 4000, 600, 4) * env_ad(int(1.6 * SR), 0.3, 1.2, 3) * 0.5, 1.6)
+    out("Efectos", "SFX/Juan", "Muerte_Llorona_Tierra", stereo_reverb(x, 3.0, 0.5), stereo=True)
+    # Muerte por las Sombras: tirón, raspado y silencio
+    d = 2.6
+    x = silence(d)
+    place(x, sm(kick(0.8, 70, 30), lp(brown(0.8, r), 400) * 0.5), 0)
+    place(x, bp(brown(1.4, r), 120, 800) * env_ad(int(1.4 * SR), 0.1, 1.2, 2) * 0.8, 0.3)
+    place(x, voice(np.geomspace(200, 90, int(0.9 * SR)), 0.9, "u", 0.4) * env_ad(int(0.9 * SR), 0.05, 0.8, 3) * 0.5, 0.2)
+    out("Efectos", "SFX/Juan", "Muerte_Sombras", stereo_reverb(x, 3.0, 0.5), stereo=True)
+    # Forcejear para soltarse
+    for i in range(3):
+        d = 0.35
+        x = voice(np.linspace(170 + i * 15, 130, int(d * SR)), d, "e", 0.5) * env_ad(int(d * SR), 0.01, 0.25, 3) * 0.6
+        x = sm(x, bp(white(0.2, r), 800, 4000) * env_ad(int(0.2 * SR), 0.005, 0.15, 4) * 0.4)
+        out("Efectos", "SFX/Juan", f"Forcejeo_{i + 1:02d}", x)
+    # Reaparecer en el altar: soplo cálido y campanita
+    d = 2.4
+    x = silence(d)
+    place(x, sweep_bp(pink(1.6, r), 300, 1800, 3) * env_ad(int(1.6 * SR), 0.6, 0.9, 3) * 0.6, 0)
+    place(x, sum(sine(f0, 1.4) * env_ad(int(1.4 * SR), 0.003, 1.2, 4) * g for f0, g in ((880, 0.5), (1320, 0.25), (1760, 0.12))), 0.7)
+    out("Efectos", "SFX/Objetos", "Reaparecer", stereo_reverb(x, 2.5, 0.45), stereo=True)
+    # Recoger botella (vidrio) y copal (resina)
+    d = 0.6
+    x = sum(sine(f0 * r.uniform(0.99, 1.01), d) * env_ad(int(d * SR), 0.001, d * 0.7, 5) * g for f0, g in ((1850, 0.5), (2730, 0.3), (4100, 0.15)))
+    out("Efectos", "SFX/Objetos", "Recoger_Botella", reverb(x, 0.6, 0.2))
+    d = 0.5
+    x = bp(white(d, r), 800, 5000) * env_ad(int(d * SR), 0.005, 0.3, 4) * 0.4
+    for _ in range(8):
+        place(x, hp(white(0.006, r), 3000) * r.uniform(0.2, 0.5), r.uniform(0.02, d - 0.05))
+    out("Efectos", "SFX/Objetos", "Recoger_Copal", x)
+    # Fin del nivel: acorde cálido y campanas
+    d = 5.0
+    x = silence(d)
+    for k, m in enumerate((65, 69, 72, 77)):
+        place(x, pluck(mtof(m - 12), 3.5, 0.5, rng=r) * 0.5, k * 0.15)
+    for k, m in enumerate((81, 84, 89)):
+        place(x, sine(mtof(m), 2.5) * env_ad(int(2.5 * SR), 0.004, 2.2, 4) * 0.25, 0.8 + k * 0.25)
+    out("Efectos", "Musica/Stingers", "Stinger_NivelCompletado", stereo_reverb(x, 3.0, 0.45), stereo=True)
+
+
 def build():
     REG.clear()
-    pasos(); juan_cuerpo(); objetos(); hachi(); enemigos(); ui(); stingers(); ambientes()
+    pasos(); juan_cuerpo(); objetos(); hachi(); enemigos(); ui(); stingers(); ambientes(); nivel1()
     write_meta_json(os.path.join(AUD, "SFX.json"), dict(items=REG))
 
 

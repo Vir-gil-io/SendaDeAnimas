@@ -702,6 +702,118 @@
    "sorting": "Props"
   },
   {
+   "name": "Tina_Bano",
+   "path": "Assets/Sprites/Props/Tina_Bano.png",
+   "w": 32,
+   "h": 20,
+   "frames": 1,
+   "fps": 0,
+   "category": "decor",
+   "collider": null,
+   "light": null,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sorting": "Props"
+  },
+  {
+   "name": "Choza_Pescador",
+   "path": "Assets/Sprites/Props/Choza_Pescador.png",
+   "w": 64,
+   "h": 56,
+   "frames": 1,
+   "fps": 0,
+   "category": "decor",
+   "collider": null,
+   "light": null,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sorting": "Props"
+  },
+  {
+   "name": "Letrero_Molino",
+   "path": "Assets/Sprites/Props/Letrero_Molino.png",
+   "w": 26,
+   "h": 32,
+   "frames": 1,
+   "fps": 0,
+   "category": "decor",
+   "collider": null,
+   "light": null,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sorting": "Props"
+  },
+  {
+   "name": "Juncos",
+   "path": "Assets/Sprites/Props/Juncos.png",
+   "w": 16,
+   "h": 16,
+   "frames": 2,
+   "fps": 2,
+   "category": "decor",
+   "collider": null,
+   "light": null,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sorting": "Props"
+  },
+  {
+   "name": "Roca_Rio",
+   "path": "Assets/Sprites/Props/Roca_Rio.png",
+   "w": 32,
+   "h": 22,
+   "frames": 1,
+   "fps": 0,
+   "category": "decor",
+   "collider": null,
+   "light": null,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sorting": "Props"
+  },
+  {
+   "name": "Lirios_Agua",
+   "path": "Assets/Sprites/Props/Lirios_Agua.png",
+   "w": 24,
+   "h": 8,
+   "frames": 1,
+   "fps": 0,
+   "category": "decor",
+   "collider": null,
+   "light": null,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sorting": "Props"
+  },
+  {
+   "name": "Escondite_JuncosSumergidos",
+   "path": "Assets/Sprites/Props/Escondite_JuncosSumergidos.png",
+   "w": 32,
+   "h": 40,
+   "frames": 2,
+   "fps": 2,
+   "category": "hide",
+   "collider": "trigger",
+   "light": null,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sorting": "Props"
+  },
+  {
    "name": "FX_Humo",
    "path": "Assets/Sprites/FX/FX_Humo.png",
    "w": 8,

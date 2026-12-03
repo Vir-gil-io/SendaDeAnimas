@@ -113,6 +113,10 @@ def build_llorona():
     sh.add("stunned", cells(LLORONA, [dict(base(i, lean=-2, fh=(19, 14 + (i % 2)), bh=(18, 15)), hip=(14 + (i % 2), 28))
                                       for i in range(4)]), 8, True)
     sh.add("wail", cells(LLORONA, [base(i, look="up", fh=(18, 16), bh=(17, 17), hover=-(i % 2)) for i in range(4)]), 5, True)
+    grab = [base(0, lean=3, fh=(25, 22), bh=(24, 23)), base(1, lean=4, fh=(27, 21), bh=(26, 22), hover=-1),
+            base(2, lean=4, fh=(27, 22), bh=(26, 23), look="up", hover=-1), base(3, lean=1, fh=(22, 24), bh=(21, 25), look="up"),
+            base(4, lean=-1, fh=(19, 25), bh=(18, 26), look="up", hover=-1), base(5, lean=-2, fh=(18, 25), bh=(17, 26), look="up", hover=-2)]
+    sh.add("grab", cells(LLORONA, grab), 8, False)
     sh.save(os.path.join(ASSETS, "Sprites", "Enemies", "Llorona"))
 
 

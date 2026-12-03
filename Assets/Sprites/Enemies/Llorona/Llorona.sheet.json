@@ -49,6 +49,13 @@
    "frames": 4,
    "fps": 5,
    "loop": true
+  },
+  {
+   "name": "grab",
+   "row": 6,
+   "frames": 6,
+   "fps": 8,
+   "loop": false
   }
  ],
  "variants": []

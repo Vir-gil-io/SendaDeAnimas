@@ -107,17 +107,17 @@ AudioMixerController:
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: 33e6da06f1b00fc448cc41ca14f593b4
-    name: MyExposedParam 1
+    name: VolAmbiente
   - guid: 7774ce006fa635d43933866374888712
-    name: MyExposedParam
+    name: VolEfectos
   - guid: 6d8dcf783c67f99448b1a3e6f2e64fe9
     name: VolMaster
   - guid: 6e33de1c41de2f2488525be6c008150e
-    name: VolAmbiente
+    name: VolMusica
   - guid: d19a7c6d55e161d4b93af13b39ac3bc7
-    name: MyExposedParam 2
-  - guid: c3f1431dd08d75c4fa8d5ea39b95cb84
     name: VolUI
+  - guid: c3f1431dd08d75c4fa8d5ea39b95cb84
+    name: VolVoces
   m_AudioMixerGroupViews: []
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
