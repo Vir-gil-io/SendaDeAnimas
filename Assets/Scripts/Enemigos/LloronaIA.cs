@@ -49,6 +49,7 @@ namespace SendaDeAnimas
         float _objetivoX, _timer, _timerLamento, _yBase, _ultimoVisto;
         int _sentido = 1;
         string _animActual;
+        bool _guionizada;           // persecución guionizada: oye los pasos de Juan aunque no lo vea
 
         void Awake()
         {
@@ -94,6 +95,7 @@ namespace SendaDeAnimas
             _yBase = _inicio.y;
             limiteIzq = _limIzq0; limiteDer = _limDer0;
             _animActual = null;
+            _guionizada = false;
             if (activaAlInicio) Cambiar(Estado.Patrulla); else Cambiar(Estado.Inactiva);
             _objetivoX = limiteDer;
         }
@@ -102,6 +104,7 @@ namespace SendaDeAnimas
         {
             _estado = e;
             _timer = 0;
+            if (e != Estado.Persecucion) _guionizada = false;
             bool visible = e != Estado.Inactiva;
             _sr.enabled = visible;
             foreach (var l in GetComponentsInChildren<UnityEngine.Rendering.Universal.Light2D>(true)) l.enabled = visible;
@@ -190,7 +193,8 @@ namespace SendaDeAnimas
                     break;
                 case Estado.Persecucion:
                     vel = velPersecucion;
-                    if (PercibeJuan(j)) { _ultimoVisto = Time.time; _objetivoX = j.transform.position.x; }
+                    if (PercibeJuan(j) || (_guionizada && j != null && !j.Muerto && !j.Escondido && !j.EnZonaSegura))
+                    { _ultimoVisto = Time.time; _objetivoX = j.transform.position.x; }
                     if (j == null || j.Muerto || j.Escondido || j.EnZonaSegura || Time.time - _ultimoVisto > memoriaVista
                         || Vector2.Distance(j.transform.position, transform.position) > perderRastro)
                         Cambiar(Estado.Busqueda);           // va al último lugar donde lo vio
@@ -215,11 +219,15 @@ namespace SendaDeAnimas
         void Mover(float vel)
         {
             if (vel <= 0) return;
-            float x = transform.position.x;
-            float destino = ZonaSegura.Expulsar(_objetivoX, transform.position.y, x);
+            float x = transform.position.x, y = transform.position.y;
+            // Las zonas seguras solo la detienen mientras Juan está resguardado en una; si no, las cruza de paso
+            // (p. ej., en la persecución final aparece detrás del último altar y debe seguir a Juan hasta el molino).
+            var j = JuanControlador.I;
+            bool resguardado = j != null && j.EnZonaSegura;
+            float destino = resguardado ? ZonaSegura.Expulsar(_objetivoX, y, x) : _objetivoX;
             if (_estado == Estado.Patrulla) destino = Mathf.Clamp(destino, limiteIzq, limiteDer);
             float nx = Mathf.MoveTowards(x, destino, vel * Time.deltaTime);
-            nx = ZonaSegura.Expulsar(nx, transform.position.y, x);
+            if (resguardado && !ZonaSegura.Dentro(new Vector2(x, y))) nx = ZonaSegura.Expulsar(nx, y, x);
             if (Mathf.Abs(nx - x) > 0.001f) { _sentido = nx > x ? 1 : -1; _sr.flipX = _sentido < 0; }
             // flota siguiendo el terreno
             var hit = Physics2D.Raycast(new Vector2(nx, transform.position.y + 3f), Vector2.down, 8f, capaSuelo);
@@ -268,8 +276,11 @@ namespace SendaDeAnimas
         {
             transform.position = new Vector3(aparicion.x, aparicion.y, 0);
             _yBase = aparicion.y;
+            var j = JuanControlador.I;
+            _objetivoX = j != null ? j.transform.position.x : aparicion.x + 10f;
             limiteIzq = Mathf.Min(limiteIzq, aparicion.x); limiteDer = Mathf.Max(limiteDer, aparicion.x + 30f);
             Cambiar(Estado.Persecucion);
+            _guionizada = true;
             AudioJuego.I.Sfx(AudioJuego.B.lloronaGrito, transform.position, 1f, 0.02f, Grupo.Voces);
         }
 

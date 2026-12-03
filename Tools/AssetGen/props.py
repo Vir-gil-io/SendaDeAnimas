@@ -454,10 +454,12 @@ def choza(c):
 
 
 def letrero_molino(c):
-    c.rect(7, 8, 9, 31, P["wood_d"])
-    c.poly([(0, 2), (20, 2), (25, 7), (20, 12), (0, 12)], P["wood"]); c.hline(0, 20, 2, P["wood_l"])
+    # tablón en forma de flecha que apunta al molino; "MOLINO" (33 px de tinta) cabe completo con margen
+    c.rect(21, 14, 23, 31, P["wood_d"])                                       # poste
+    c.poly([(1, 2), (38, 2), (43, 8), (38, 14), (1, 14)], P["wood"])
+    c.hline(1, 38, 2, P["wood_l"]); c.hline(1, 38, 14, P["wood_d"])
     from font import render_text
-    render_text(c, 2, -1, "MOLINO", P["paper"])
+    render_text(c, 4, 3, "MOLINO", P["paper"])                                # mayúsculas en las filas 5-11
 
 
 def juncos(c, i):
@@ -520,7 +522,7 @@ def build():
          light=dict(color="#FFB347", radius=3.5, intensity=1.1))
     one("Tina_Bano", tina, 32, 20)
     one("Choza_Pescador", choza, 64, 56)
-    one("Letrero_Molino", letrero_molino, 26, 32)
+    one("Letrero_Molino", letrero_molino, 46, 32)
     anim("Juncos", juncos, 16, 16, 2, fps=2)
     one("Roca_Rio", roca_rio, 32, 22)
     one("Lirios_Agua", lirios, 24, 8)
