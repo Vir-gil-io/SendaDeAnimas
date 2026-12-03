@@ -1,0 +1,25 @@
+# Nivel 1 - El Rio de las Lagrimas. Generado por Tools/AssetGen/nivel1_mapa.py (ver la leyenda ahi).
+# ancho=160 filas=11 suelo=7
+RR                                                                                                                                                            RR
+RR                                                                                                                                                            RR
+RR                                                                                                                                                            RR
+RR                                                                                                                                                            RR
+RR                                                                                                                          SX                                RR
+RR                                         RR             B                                                               RRRRB                               RR
+RR  H?J  ACT?yL p ?Kj ? j  lw Yj lr  k? RRRRRy===RRC?T S?RR TS p  ?A n 1 T x  c   b Lyj =====r ?Y=====lj  k Cy  jt2  b  RRRRRRRR   A n  P    j    s    OM  x  RR
+#######################~~~~~~~~~~~~~###################################################~~~~~~~R~~~~~~~~~~###################################~~~~################
+################################################################################################################################################################
+################################################################################################################################################################
+################################################################################################################################################################
+@pistas
+A / D para moverte. F enciende o apaga el farol: alumbra, pero La Llorona percibe su luz.
+Mantén SHIFT para correr: te cansas pronto y haces mucho ruido.
+E para esconderte en el carrizal. Salta o muévete para salir.
+El agua chapotea y se oye lejos. Agáchate (C) para avanzar con menos ruido.
+Si una leyenda se acerca a tu escondite, mantén E para contener la respiración.
+Hachi gruñe hacia lo que tú no ves: su ladrido disipa a las Sombras. R: ven / quieto.
+Una botella... El trago te devuelve el aliento, pero te nubla, hace ruido y aleja a Hachi.
+Reza en el altar (E) para guardar la partida y sanar tus heridas.
+Los muelles de madera crujen menos que el agua. Salta entre ellos.
+@persecucion
+¡El lamento está detrás de ti! ¡Corre al molino!

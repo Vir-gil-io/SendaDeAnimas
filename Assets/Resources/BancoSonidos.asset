@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48387f50a552dee42b08becea72a60f1, type: 3}
+  m_Name: BancoSonidos
+  m_EditorClassIdentifier: Assembly-CSharp::SendaDeAnimas.BancoSonidos
+  mixer: {fileID: 24100000, guid: 7e96e91425f4613469544ad71a47ed00, type: 2}
+  grupoMusica: {fileID: -4701259034331405978, guid: 7e96e91425f4613469544ad71a47ed00, type: 2}
+  grupoEfectos: {fileID: -1845044688218988877, guid: 7e96e91425f4613469544ad71a47ed00, type: 2}
+  grupoAmbiente: {fileID: -8856547397830866944, guid: 7e96e91425f4613469544ad71a47ed00, type: 2}
+  grupoVoces: {fileID: 8214013819463484451, guid: 7e96e91425f4613469544ad71a47ed00, type: 2}
+  grupoUI: {fileID: -7330405788888622856, guid: 7e96e91425f4613469544ad71a47ed00, type: 2}
+  musicaMenu: {fileID: 8300000, guid: 74bcff3963ec738489093901c16cdd6b, type: 3}
+  musicaEntremedio: {fileID: 8300000, guid: e9e109095b588fd4495bf7dbd5caebaf, type: 3}
+  musicaTension: {fileID: 8300000, guid: 9d71c9f24b6a94c48a90bd5424fdbb92, type: 3}
+  musicaPersecucion: {fileID: 8300000, guid: caede41c59ed3b343879f88d64611b3d, type: 3}
+  musicaCancionCuna: {fileID: 8300000, guid: b52a45eb3fc335c4c93aece1612ddc82, type: 3}
+  musicaFinAmanecer: {fileID: 8300000, guid: fe34115d245cad24892ee40f87cf2447, type: 3}
+  stingerSusto: {fileID: 8300000, guid: e8ab36964aa162c4c81ae253d4991df9, type: 3}
+  stingerMuerte: {fileID: 8300000, guid: dd67249e792750041a62f05751ef6e38, type: 3}
+  stingerRecuerdo: {fileID: 8300000, guid: b8a6fd35fbb062e459c381a7b7a55059, type: 3}
+  stingerNivelCompletado: {fileID: 8300000, guid: fc18b1a613d00d543b4fa740420be963, type: 3}
+  ambViento: {fileID: 8300000, guid: f40c299c3184ef24aac1e74cd99e3573, type: 3}
+  ambGrillos: {fileID: 8300000, guid: deef5c3618d7d184188b075bb50d2657, type: 3}
+  ambRio: {fileID: 8300000, guid: e557b055efa70804fa59442e4b96d7bf, type: 3}
+  ambCasaVacia: {fileID: 8300000, guid: 8e4b8102ac2e57c49adb768566c1c04b, type: 3}
+  relojTic: {fileID: 8300000, guid: 5bcf480a7d254834c8e839fd3afbecde, type: 3}
+  pasosTierra:
+  - {fileID: 8300000, guid: 34213273a0c8db3459ecc2e9ed810ab7, type: 3}
+  - {fileID: 8300000, guid: b0c73b1aa440c9e479fd151c82be867c, type: 3}
+  - {fileID: 8300000, guid: 86280fc42e814e84287960fa7990d78a, type: 3}
+  - {fileID: 8300000, guid: 223248e0d158b5d47ae5e6ea9fa507cc, type: 3}
+  pasosAgua:
+  - {fileID: 8300000, guid: e1fe75d854ac3884f86fe58183ab5abb, type: 3}
+  - {fileID: 8300000, guid: e759ad0bbb0d3854fbb73bf2cd874a20, type: 3}
+  - {fileID: 8300000, guid: 8759d791aabe2a140b4213824eb9dc38, type: 3}
+  - {fileID: 8300000, guid: 235f2d5a0ec37ae468570fe2879f1464, type: 3}
+  pasosMadera:
+  - {fileID: 8300000, guid: 309ec26932f78984e8e3a4ca5f875914, type: 3}
+  - {fileID: 8300000, guid: f3e1b692e3424c846a5261a39acb32f4, type: 3}
+  - {fileID: 8300000, guid: 077ecc30ace68354fb2bf770369933d6, type: 3}
+  - {fileID: 8300000, guid: 303e37fc0fd75a246b78163852a4378d, type: 3}
+  forcejeo:
+  - {fileID: 8300000, guid: c0d9da244d825c04c99011ddbd114a16, type: 3}
+  - {fileID: 8300000, guid: e2aa409912c15c3458cbedabcece7221, type: 3}
+  - {fileID: 8300000, guid: 18fe9594fd0f7b345a17504e4aab9437, type: 3}
+  salto: {fileID: 8300000, guid: 5daf03c74ef73fc4ba3ce9a44ec64610, type: 3}
+  aterrizaje: {fileID: 8300000, guid: 2302503feff3be04baa5196031c2e6d9, type: 3}
+  agacharse: {fileID: 8300000, guid: b09b031c61413064d9aa85d461bc2838, type: 3}
+  respiracionLoop: {fileID: 8300000, guid: 9018e1754ef5cce4080d84c0c71ab243, type: 3}
+  contenerRespiracion: {fileID: 8300000, guid: 6ed43a119628f6a45bd01657c826b7c5, type: 3}
+  jadeo: {fileID: 8300000, guid: 07de59610f4093845b1e5ca5dc85ed69, type: 3}
+  latidosLoop: {fileID: 8300000, guid: 4762fac73d4e3c147877ab4ceccd7ae8, type: 3}
+  latidosRapidosLoop: {fileID: 8300000, guid: 1b9a424f0f0eab64ebd0f75e959ac887, type: 3}
+  golpeHerido: {fileID: 8300000, guid: 48ec885a9a9d92c41a76144b19311b71, type: 3}
+  muerteLlorona: {fileID: 8300000, guid: 0e61a35d68e66f34f9a93072e6fbabed, type: 3}
+  muerteLloronaTierra: {fileID: 8300000, guid: fd2b2bd306be52646a056ae07115217e, type: 3}
+  muerteSombras: {fileID: 8300000, guid: d82f88c3dc65d2b41a085b4f636fc7fd, type: 3}
+  arrastreLoop: {fileID: 8300000, guid: 9cfab1d04559d434783a7eb313e2cb4e, type: 3}
+  farolEncender: {fileID: 8300000, guid: de6d2314021117d4b815a3a5d71711be, type: 3}
+  farolApagar: {fileID: 8300000, guid: 4904445b2c1791c43ac1557e2dc5a469, type: 3}
+  farolLlamaLoop: {fileID: 8300000, guid: 2974c2779616601438c0fe0bead0d707, type: 3}
+  farolSinCombustible: {fileID: 8300000, guid: 3a9fd7ff05eb65641a5d5a6071c703ec, type: 3}
+  recogerLata: {fileID: 8300000, guid: b35a8a7b8ec93f24abd4abdc821b8506, type: 3}
+  recogerObjeto: {fileID: 8300000, guid: 27ccd9b4213c17f488c1d81b53b3c838, type: 3}
+  recogerRecuerdo: {fileID: 8300000, guid: 2d1b0a86d3cff134e85a01e597198f4c, type: 3}
+  recogerBotella: {fileID: 8300000, guid: 86b1b01db7af94b4cb0ff7847fe894d1, type: 3}
+  recogerCopal: {fileID: 8300000, guid: 70e9c9e9a7930884ea03641ac23bedc3, type: 3}
+  beber: {fileID: 8300000, guid: 3c0e914d286e9b04ab12bbe992c1e599, type: 3}
+  destapar: {fileID: 8300000, guid: 092475b38cb03d24288d9a48264c0b50, type: 3}
+  copalUsar: {fileID: 8300000, guid: ae676df34b6fad241a5ae3b6789beae7, type: 3}
+  altarGuardar: {fileID: 8300000, guid: 2d55a0115dae94a4d9b9953b2ae2c1e0, type: 3}
+  reaparecer: {fileID: 8300000, guid: 8fc384f6dfcaf9d4b8c1b4906c016a4e, type: 3}
+  esconderVegetacion: {fileID: 8300000, guid: 9faa4898a86f5624db939470a97b5acc, type: 3}
+  salirVegetacion: {fileID: 8300000, guid: 690a46ba2b208a44ab8c8190256a0bf3, type: 3}
+  esconderBarril: {fileID: 8300000, guid: f1820edf29c2d01439a6d16fea31a425, type: 3}
+  puerta: {fileID: 8300000, guid: 4df63442cfe262245811c596734bc868, type: 3}
+  ladridos:
+  - {fileID: 8300000, guid: 8583e0d713ab2594c8a9856e11d2d010, type: 3}
+  - {fileID: 8300000, guid: f551496fe080c6b4bac0ec7fb3e43077, type: 3}
+  - {fileID: 8300000, guid: 43de39d5561c247488ce61ff70bc5546, type: 3}
+  pasosPerro:
+  - {fileID: 8300000, guid: be052970a720c754193e866147df80c9, type: 3}
+  - {fileID: 8300000, guid: 0e866f983cdbd164f92faf69d6095b70, type: 3}
+  - {fileID: 8300000, guid: 0ec367a3b39ee754abaff2f0abb21521, type: 3}
+  ladridoRevelar: {fileID: 8300000, guid: f1b1c35ce76105245abacb24f3acc170, type: 3}
+  grunido: {fileID: 8300000, guid: 368503e824d61844fba58f3d908476c3, type: 3}
+  olfatear: {fileID: 8300000, guid: 9705472087f610b40b29ab2145c04a34, type: 3}
+  gemido: {fileID: 8300000, guid: 1ecfdd6c72acd8b4bbabd45abbadda60, type: 3}
+  lamentos:
+  - {fileID: 8300000, guid: 483c6ba8ca53a2d438f5cc5866315094, type: 3}
+  - {fileID: 8300000, guid: 506c58b618012084299a415b1f334334, type: 3}
+  - {fileID: 8300000, guid: 7f97a0fbef161bd46beb9761c742b69b, type: 3}
+  lloronaGrito: {fileID: 8300000, guid: c6b56f9ed66007c42afd7922a1c46af4, type: 3}
+  lloronaLlantoLoop: {fileID: 8300000, guid: 8c56d2aca3a4b21469e34bd592ad01b0, type: 3}
+  lloronaAturdida: {fileID: 8300000, guid: ad7e97040ea3191449ef546aff471ae4, type: 3}
+  lloronaAtrapa: {fileID: 8300000, guid: 33bd5db4bdb1c604a9313c3980ca6cc8, type: 3}
+  sombrasSusurrosLoop: {fileID: 8300000, guid: 10b3b31a3c8bb6649a48b74fc33bb846, type: 3}
+  sombraAgarrar: {fileID: 8300000, guid: 72203cf4880b5d540a42623470c87611, type: 3}
+  sombraDisipar: {fileID: 8300000, guid: 556589b6c8dad9f40a06adcb677be693, type: 3}
+  uiMover: {fileID: 8300000, guid: ab54de061e7baa045931a65fe4f4e02d, type: 3}
+  uiSeleccionar: {fileID: 8300000, guid: 57cd8fff5389fda4d819ea3d77dca01d, type: 3}
+  uiAtras: {fileID: 8300000, guid: bbc4e41263703724f8a60049bf63f04a, type: 3}
+  uiPausa: {fileID: 8300000, guid: f5c73decfaceb354bbda0e69be40810f, type: 3}
+  uiRecuerdo: {fileID: 8300000, guid: bf36dd2fc28790a4ea205228e2c5ace9, type: 3}

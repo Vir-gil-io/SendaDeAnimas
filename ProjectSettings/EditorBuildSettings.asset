@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MenuPrincipal.unity
+    guid: bd2d73d6873dcee4683b9beee2ad5b8e
+  - enabled: 1
+    path: Assets/Scenes/Prologo_LaCasaVacia.unity
+    guid: a0273bae19cad7e44a36c470ab9c3018
+  - enabled: 1
+    path: Assets/Scenes/Nivel1_RioDeLasLagrimas.unity
+    guid: 65b0652bb3d04994c99e74b8be154ad1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
