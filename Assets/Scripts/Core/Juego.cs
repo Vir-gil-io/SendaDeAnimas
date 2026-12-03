@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -24,7 +25,10 @@ namespace SendaDeAnimas
         public Volume volumenHerido, volumenEbrio, volumenRecuerdo;
 
         [Header("Fin del nivel")]
+        [Tooltip("Solo de respaldo: al empezar se cuentan los recuerdos que hay en la escena.")]
         public int totalRecuerdos = 2;
+        public int numeroNivel = 1;
+        [TextArea] public string textoFinal = "Juan llega al viejo molino. Más allá, el monte espera...\nContinuará en el Nivel 2: El Monte de los Nahuales.";
 
         [Header("Comportamiento de la escena")]
         [Tooltip("Música del Entremedio y ambiente de río al empezar (el prólogo lo maneja su guion).")]
@@ -38,6 +42,7 @@ namespace SendaDeAnimas
         float _pesoHerido, _pesoEbrio, _pesoRecuerdo, _ebrioHasta;
         bool _secuencia;
         int _amenazaPrevia = -1;
+        Recogible[] _objetosNivel = new Recogible[0];
 
         void Awake()
         {
@@ -47,12 +52,23 @@ namespace SendaDeAnimas
             Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Jugador"), LayerMask.NameToLayer("Hachi"), true);
         }
 
-        void OnDestroy() { if (I == this) { I = null; Pausado = false; Time.timeScale = 1f; } }
+        void OnDestroy()
+        {
+            if (I != this) return;
+            I = null; Pausado = false; Time.timeScale = 1f;
+            if (AudioJuego.HayInstancia) AudioJuego.I.AcallarEscena(false);
+        }
 
         void Start()
         {
             var d = DatosPartida.Actual;
             d.escena = SceneManager.GetActiveScene().name;
+            d.IniciarNivel(d.escena);
+            AudioJuego.I.AcallarEscena(false);
+            // lo que hay en el nivel (incluidos los recuerdos ya obtenidos, que se desactivan al empezar)
+            _objetosNivel = FindObjectsByType<Recogible>(FindObjectsInactive.Include);
+            int recuerdosEscena = _objetosNivel.Count(r => r.tipo == Recogible.Tipo.Recuerdo);
+            if (recuerdosEscena > 0) totalRecuerdos = recuerdosEscena;
             _ultimoAltar = altarInicial;
             if (JuanControlador.I != null) _puntoReaparicion = JuanControlador.I.transform.position;
             if (!string.IsNullOrEmpty(d.ultimoAltar))
@@ -131,6 +147,7 @@ namespace SendaDeAnimas
         IEnumerator SecuenciaMuerte(CausaMuerte causa)
         {
             _secuencia = true;
+            DatosPartida.Actual.nivel.caidas++;
             var b = AudioJuego.B;
             AudioJuego.I.Musica(null, 1f);
             yield return new WaitForSeconds(1.6f);
@@ -173,7 +190,7 @@ namespace SendaDeAnimas
             Pausado = false;
             _pesoRecuerdo = 0f;
             DatosPartida.Guardar();
-            Hud.Mensaje($"Recuerdo recuperado ({DatosPartida.Actual.recuerdosObtenidos.Count}/{totalRecuerdos}). Voluntad +10.");
+            Hud.Mensaje($"Recuerdo recuperado ({RecuerdosDelNivel()}/{totalRecuerdos}). Voluntad +10.");
             _amenazaPrevia = -1;
             j?.Bloquear(false);
             _secuencia = false;
@@ -229,15 +246,46 @@ namespace SendaDeAnimas
             _secuencia = true;
             JuanControlador.I?.Bloquear(true);
             var d = DatosPartida.Actual;
+            var resumen = Resumen();
             d.nivel1Completado = true;
             d.ultimoAltar = "";
             DatosPartida.Guardar();
+            // al llegar a la meta se apagan La Llorona, las Sombras, los pasos y el ambiente: solo queda la música
+            AudioJuego.I.AcallarEscena(true, 1.5f);
             AudioJuego.I.Musica(null, 1.5f);
-            AudioJuego.I.Sfx(AudioJuego.B.stingerNivelCompletado, null, 0.9f);
+            AudioJuego.I.Sfx(AudioJuego.B.stingerNivelCompletado, null, 0.9f, 0f, Grupo.Musica);
             Hud?.Fundido(0f, 1f, 2f);
             yield return new WaitForSeconds(2.2f);
+            foreach (var l in LloronaIA.Todas.ToArray()) l.gameObject.SetActive(false);
             AudioJuego.I.Musica(AudioJuego.B.musicaCancionCuna, 2f, 0.6f);
-            Hud?.MostrarFinNivel(nombreNivel, d.recuerdosObtenidos.Count, totalRecuerdos, d.tragosAceptados, d.voluntad);
+            Hud?.MostrarFinNivel(resumen);
+        }
+
+        int RecuerdosDelNivel()
+        {
+            var obtenidos = DatosPartida.Actual.recuerdosObtenidos;
+            return _objetosNivel.Count(r => r != null && r.tipo == Recogible.Tipo.Recuerdo && obtenidos.Contains(r.idRecuerdo));
+        }
+
+        int EnNivel(Recogible.Tipo t) => _objetosNivel.Count(r => r != null && r.tipo == t);
+
+        /// <summary>Lo que Juan hizo en este nivel, tomado del registro de la partida.</summary>
+        public ResumenNivel Resumen()
+        {
+            var d = DatosPartida.Actual;
+            var n = d.nivel ?? new EstadisticasNivel { voluntadInicial = d.voluntad };
+            return new ResumenNivel
+            {
+                numero = numeroNivel, nombre = nombreNivel,
+                recuerdos = RecuerdosDelNivel(), recuerdosTotal = totalRecuerdos, recuerdosSenda = d.recuerdosObtenidos.Count,
+                latas = Mathf.Min(n.latas, EnNivel(Recogible.Tipo.Lata)), latasTotal = EnNivel(Recogible.Tipo.Lata),
+                copal = Mathf.Min(n.copalRecogido, EnNivel(Recogible.Tipo.Copal)), copalTotal = EnNivel(Recogible.Tipo.Copal), copalUsado = n.copalUsado,
+                tragos = Mathf.Min(n.tragos, EnNivel(Recogible.Tipo.Botella)), botellasTotal = EnNivel(Recogible.Tipo.Botella),
+                caidas = n.caidas,
+                voluntadInicial = n.voluntadInicial, voluntadRecuerdos = n.voluntadRecuerdos, voluntadTragos = n.voluntadTragos,
+                voluntadFinal = d.voluntad,
+                epilogo = textoFinal,
+            };
         }
     }
 }

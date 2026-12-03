@@ -16,6 +16,8 @@ namespace SendaDeAnimas
         public int copal;
         public float combustible = 120f;
         public bool nivel1Completado;
+        [Tooltip("Lo que pasó en el nivel en curso, para el resumen final. Se guarda con la partida.")]
+        public EstadisticasNivel nivel = new EstadisticasNivel();
 
         const string Clave = "SendaDeAnimas.Partida";
         const string ClaveGaleria = "SendaDeAnimas.Galeria";
@@ -55,7 +57,30 @@ namespace SendaDeAnimas
             PlayerPrefs.SetString(ClaveGaleria, string.IsNullOrEmpty(actual) ? id : actual + "|" + id);
         }
 
-        public void SumarVoluntad(int v) { voluntad = Mathf.Clamp(voluntad + v, 0, 100); }
+        /// <summary>Suma a la Voluntad (tope 0-100) y devuelve el cambio que de verdad se aplicó.</summary>
+        public int SumarVoluntad(int v)
+        {
+            int antes = voluntad;
+            voluntad = Mathf.Clamp(voluntad + v, 0, 100);
+            return voluntad - antes;
+        }
+
+        /// <summary>Empieza a contar un nivel nuevo (si la partida no venía ya de esa escena).</summary>
+        public void IniciarNivel(string escenaNivel)
+        {
+            if (nivel != null && nivel.escena == escenaNivel) return;
+            nivel = new EstadisticasNivel { escena = escenaNivel, voluntadInicial = voluntad };
+        }
+    }
+
+    /// <summary>Registro del nivel en curso: objetos tomados y cada cambio real de la Voluntad.</summary>
+    [Serializable]
+    public class EstadisticasNivel
+    {
+        public string escena = "";
+        public int voluntadInicial;
+        public int voluntadRecuerdos, voluntadTragos;      // cambios aplicados (ya con el tope de 0 a 100)
+        public int tragos, latas, copalRecogido, copalUsado, caidas;
     }
 
     static class ArregloExt

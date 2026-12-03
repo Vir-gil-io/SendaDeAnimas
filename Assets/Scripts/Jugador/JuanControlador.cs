@@ -512,8 +512,9 @@ namespace SendaDeAnimas
             AudioJuego.I.Sfx(AudioJuego.B.beber, transform.position, 0.9f);
             yield return new WaitForSeconds(0.6f);
             var d = DatosPartida.Actual;
-            d.SumarVoluntad(-15);
+            d.nivel.voluntadTragos += d.SumarVoluntad(-15);
             d.tragosAceptados++;
+            d.nivel.tragos++;
             Estamina = estaminaMax;
             _ebrioHasta = Time.time + 25f;
             Juego.I?.AlBeber(25f);
@@ -525,6 +526,7 @@ namespace SendaDeAnimas
             var d = DatosPartida.Actual;
             if (d.copal <= 0) { AudioJuego.I.Ui(AudioJuego.B.uiAtras); return; }
             d.copal--;
+            d.nivel.copalUsado++;
             AudioJuego.I.Sfx(AudioJuego.B.copalUsar, transform.position);
             if (fxCopal != null) Instantiate(fxCopal, transform.position + Vector3.up * 0.6f, Quaternion.identity);
             foreach (var a in Registro.Aturdibles.ToArray())

@@ -220,6 +220,21 @@ namespace SendaDeAnimas.Pruebas
             yield return new WaitForSecondsRealtime(5f);
             Ok(Juego.I.Hud.panelFin.activeSelf, "la puerta del molino completa el nivel");
             yield return Captura("12_fin");
+
+            // ---- 12. Resumen dinámico y silencio al final
+            var resumen = Juego.I.Hud.finResumen.text;
+            var dp = DatosPartida.Actual;
+            var est = dp.nivel;
+            Log("resumen: " + resumen.Replace("\n", " | "));
+            Ok(resumen.Contains("Recuerdos de este nivel: 1/2"), "el resumen cuenta solo los recuerdos de este nivel (1/2)");
+            Ok(resumen.Contains("bebiste 1 de "), "el resumen cuenta las botellas bebidas");
+            Ok(est.voluntadInicial + est.voluntadRecuerdos + est.voluntadTragos == dp.voluntad
+               && resumen.Contains("+10 por recuerdos") && resumen.Contains("-15 por tragos") && resumen.Contains($"= <color=#FFC24A>{dp.voluntad}</color>"),
+               $"la Voluntad se desglosa y cuadra ({est.voluntadInicial} {est.voluntadRecuerdos:+0;-0} {est.voluntadTragos:+0;-0} = {dp.voluntad})");
+            AudioJuego.B.mixer.GetFloat("VolVoces", out float voces);
+            AudioJuego.B.mixer.GetFloat("VolAmbiente", out float ambiente);
+            Ok(voces <= -79f && ambiente <= -79f && LloronaIA.Todas.Count == 0,
+               $"al terminar solo queda la música (voces {voces:0} dB, ambiente {ambiente:0} dB, lloronas activas {LloronaIA.Todas.Count})");
             Log("errores de consola: ver consola del Editor");
             Terminada = true;
         }

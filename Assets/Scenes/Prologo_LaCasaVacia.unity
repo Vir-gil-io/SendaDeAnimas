@@ -1509,7 +1509,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -64}
+  m_AnchoredPosition: {x: 0, y: -72}
   m_SizeDelta: {x: 124, y: 18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &250347521
@@ -2980,7 +2980,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -86}
+  m_AnchoredPosition: {x: 0, y: -94}
   m_SizeDelta: {x: 124, y: 18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &483247367
@@ -16906,7 +16906,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 100}
+  m_AnchoredPosition: {x: 0, y: 108}
   m_SizeDelta: {x: 231, y: 47}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1218278803
@@ -22882,7 +22882,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 60}
+  m_AnchoredPosition: {x: 0, y: 70}
   m_SizeDelta: {x: 400, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1747567360
@@ -27217,6 +27217,8 @@ MonoBehaviour:
   volumenEbrio: {fileID: 893455235}
   volumenRecuerdo: {fileID: 713736802}
   totalRecuerdos: 1
+  numeroNivel: 1
+  textoFinal: "Juan llega al viejo molino. M\xE1s all\xE1, el monte espera...\nContinuar\xE1 en el Nivel 2: El Monte de los Nahuales."
   audioPorDefecto: 0
   musicaAdaptativa: 0
   mostrarNombreAlInicio: 0
@@ -27877,8 +27879,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 380, y: 80}
+  m_AnchoredPosition: {x: 0, y: -4}
+  m_SizeDelta: {x: 450, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2138500827
 CanvasRenderer:

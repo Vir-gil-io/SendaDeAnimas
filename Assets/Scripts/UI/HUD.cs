@@ -232,15 +232,60 @@ namespace SendaDeAnimas
             EventSystem.current?.SetSelectedGameObject(si ? botonVolverControles.gameObject : botonControles.gameObject);
         }
 
-        public void MostrarFinNivel(string nombre, int recuerdos, int total, int tragos, int voluntad)
+        public void MostrarFinNivel(ResumenNivel r)
         {
             Aviso(null);
             if (panelFin == null) return;
             panelFin.SetActive(true);
-            finTitulo.text = $"Nivel 1 completado\n{nombre}";
-            finResumen.text = $"Recuerdos recuperados: {recuerdos}/{total}\nTragos aceptados: {tragos}\nVoluntad: {voluntad}\n\nJuan llega al viejo molino. Más allá, el monte espera...\nContinuará en el Nivel 2: El Monte de los Nahuales.";
+            finTitulo.text = $"Nivel {r.numero} completado\n{r.nombre}";
+            finResumen.text = r.Texto();
             Fundido(1f, 0f, 1f);
             EventSystem.current?.SetSelectedGameObject(botonFinMenu.gameObject);
+        }
+    }
+
+    /// <summary>Resumen del nivel terminado, armado con lo que de verdad pasó en la partida.</summary>
+    public class ResumenNivel
+    {
+        public int numero;
+        public string nombre, epilogo;
+        public int recuerdos, recuerdosTotal, recuerdosSenda;
+        public int latas, latasTotal, copal, copalTotal, copalUsado, tragos, botellasTotal, caidas;
+        public int voluntadInicial, voluntadRecuerdos, voluntadTragos, voluntadFinal;
+
+        const string Oro = "#FFC24A", Verde = "#9BD37A", Rojo = "#E0736A";
+        const string Sep = "   ·   ";
+
+        static string ConSigno(int v) => v.ToString("+0;-0");
+
+        public string Texto()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append($"Recuerdos de este nivel: {recuerdos}/{recuerdosTotal}");
+            if (recuerdosSenda != recuerdos) sb.Append($"{Sep}En toda la senda: {recuerdosSenda}");
+            sb.Append('\n');
+
+            var objetos = new System.Collections.Generic.List<string>();
+            if (latasTotal > 0) objetos.Add($"Latas de petróleo: {latas}/{latasTotal}");
+            if (copalTotal > 0) objetos.Add($"Copal: {copal}/{copalTotal}" + (copalUsado > 0 ? $" (usaste {copalUsado})" : copal > 0 ? " (sin usar)" : ""));
+            if (objetos.Count > 0) sb.Append(string.Join(Sep, objetos)).Append('\n');
+
+            var otros = new System.Collections.Generic.List<string>();
+            if (botellasTotal > 0)
+                otros.Add(tragos == 0 ? $"Botellas: no bebiste ninguna (0/{botellasTotal})" : $"Botellas: bebiste {tragos} de {botellasTotal}");
+            otros.Add(caidas == 0 ? "Sin caídas" : caidas == 1 ? "Caíste 1 vez" : $"Caíste {caidas} veces");
+            sb.Append(string.Join(Sep, otros)).Append("\n\n");
+
+            // la Voluntad término a término: siempre suma exactamente el valor final
+            sb.Append($"Voluntad: {voluntadInicial} al empezar");
+            if (voluntadRecuerdos != 0) sb.Append($", <color={Verde}>{ConSigno(voluntadRecuerdos)} por recuerdos</color>");
+            if (voluntadTragos != 0) sb.Append($", <color={Rojo}>{ConSigno(voluntadTragos)} por tragos</color>");
+            int resto = voluntadFinal - voluntadInicial - voluntadRecuerdos - voluntadTragos;
+            if (resto != 0) sb.Append($", {ConSigno(resto)} por otras causas");
+            sb.Append($" = <color={Oro}>{voluntadFinal}</color>");
+
+            if (!string.IsNullOrEmpty(epilogo)) sb.Append("\n\n").Append(epilogo);
+            return sb.ToString();
         }
     }
 }

@@ -977,11 +977,12 @@ namespace SendaDeAnimas.EditorTools
 
             // fin del nivel
             var fin = UIFab.Fondo("FinNivel", cv, new Color(0.03f, 0.03f, 0.05f, 1f));
-            UIFab.Imagen("Logo", fin.transform, UIFab.S("Logo_SendaDeAnimas"), centro, new Vector2(0, 100));
-            hud.finTitulo = UIFab.Texto("Titulo", fin.transform, "", centro, new Vector2(0, 60), new Vector2(400, 30), 11, TextAlignmentOptions.Center, new Color(1f, 0.76f, 0.29f));
-            hud.finResumen = UIFab.Texto("Resumen", fin.transform, "", centro, new Vector2(0, 2), new Vector2(380, 80), 11);
-            hud.botonFinMenu = UIFab.Boton("Menu", fin.transform, "Menú principal", centro, new Vector2(0, -64));
-            hud.botonFinRepetir = UIFab.Boton("Repetir", fin.transform, "Jugar de nuevo", centro, new Vector2(0, -86));
+            UIFab.Imagen("Logo", fin.transform, UIFab.S("Logo_SendaDeAnimas"), centro, new Vector2(0, 108));
+            hud.finTitulo = UIFab.Texto("Titulo", fin.transform, "", centro, new Vector2(0, 70), new Vector2(400, 30), 11, TextAlignmentOptions.Center, new Color(1f, 0.76f, 0.29f));
+            // resumen dinámico (ResumenNivel): hasta 8 renglones
+            hud.finResumen = UIFab.Texto("Resumen", fin.transform, "", centro, new Vector2(0, -4), new Vector2(450, 104), 11);
+            hud.botonFinMenu = UIFab.Boton("Menu", fin.transform, "Menú principal", centro, new Vector2(0, -72));
+            hud.botonFinRepetir = UIFab.Boton("Repetir", fin.transform, "Jugar de nuevo", centro, new Vector2(0, -94));
             UIFab.NavegacionVertical(hud.botonFinMenu, hud.botonFinRepetir);
             hud.panelFin = fin.gameObject;
 
