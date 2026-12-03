@@ -424,7 +424,7 @@ namespace SendaDeAnimas.EditorTools
             ac.AddParameter("Mirada", AnimatorControllerParameterType.Int);
             foreach (var b in new[] { "Corriendo", "Agachado", "Herido" }) ac.AddParameter(b, AnimatorControllerParameterType.Bool);
             ac.AddParameter(new AnimatorControllerParameter { name = "EnSuelo", type = AnimatorControllerParameterType.Bool, defaultBool = true });
-            foreach (var t in new[] { "Saltar", "Beber", "Recoger", "Arrastrado", "Esconderse", "Salir" }) ac.AddParameter(t, AnimatorControllerParameterType.Trigger);
+            foreach (var t in new[] { "Saltar", "Beber", "Recoger", "Arrastrado", "AtrapadoLlorona", "AtrapadoTierra", "Revivir", "Esconderse", "Salir" }) ac.AddParameter(t, AnimatorControllerParameterType.Trigger);
             const AnimatorConditionMode G = AnimatorConditionMode.Greater, L = AnimatorConditionMode.Less, If = AnimatorConditionMode.If, No = AnimatorConditionMode.IfNot;
 
             T(s["idle"], s["walk"]).AddCondition(G, 0.1f, "Velocidad");
@@ -458,7 +458,7 @@ namespace SendaDeAnimas.EditorTools
             T(s["limp"], s["walk"]).AddCondition(No, 0, "Herido");
             T(s["hurt_idle"], s["limp"]).AddCondition(G, 0.1f, "Velocidad");
             T(s["limp"], s["hurt_idle"]).AddCondition(L, 0.1f, "Velocidad");
-            foreach (var (trig, estado) in new[] { ("Beber", "drink"), ("Recoger", "pickup"), ("Arrastrado", "dragged"), ("Esconderse", "hide") })
+            foreach (var (trig, estado) in new[] { ("Beber", "drink"), ("Recoger", "pickup"), ("Arrastrado", "dragged"), ("AtrapadoLlorona", "caught"), ("AtrapadoTierra", "caught_land"), ("Revivir", "revive"), ("Esconderse", "hide") })
             {
                 var t = sm.AddAnyStateTransition(s[estado]);
                 t.duration = 0; t.hasExitTime = false; t.canTransitionToSelf = false;
@@ -469,6 +469,7 @@ namespace SendaDeAnimas.EditorTools
             T(s["hide"], s["hidden"], true);
             T(s["hidden"], s["unhide"]).AddCondition(If, 0, "Salir");
             T(s["unhide"], s["idle"], true);
+            T(s["revive"], s["idle"], true);
         }
 
         static void ControladorPerro(AnimatorController ac, AnimatorStateMachine sm, Dictionary<string, AnimatorState> s)
@@ -560,7 +561,7 @@ namespace SendaDeAnimas.EditorTools
                     {
                         var t = CargarOCrear<Tile>($"{dir}/{n}.asset");
                         t.sprite = sp[n];
-                        t.colliderType = Tile.ColliderType.Sprite;
+                        t.colliderType = Tile.ColliderType.Grid;
                         EditorUtility.SetDirty(t);
                         porZona[zona].Add(t);
                         tiles++;
@@ -780,6 +781,7 @@ namespace SendaDeAnimas.EditorTools
                 tsa.mode = ParticleSystemAnimationMode.Sprites;
                 foreach (var s in fx[tex]) tsa.AddSprite(s);
                 var main = ps.main;
+                main.startSize = fx[tex][0].rect.width / PPU;          // 1 píxel del sprite = 1 píxel en pantalla
                 main.simulationSpace = ParticleSystemSimulationSpace.World;
                 main.scalingMode = ParticleSystemScalingMode.Hierarchy;
                 cfg(ps);
@@ -788,7 +790,7 @@ namespace SendaDeAnimas.EditorTools
             }
             Hacer("FX_HumoCopal", "FX_Humo", ps =>
             {
-                var m = ps.main; m.duration = 2f; m.loop = false; m.startLifetime = 2.2f; m.startSpeed = 0.4f; m.startSize = 1f; m.maxParticles = 60;
+                var m = ps.main; m.duration = 2f; m.loop = false; m.startLifetime = 2.2f; m.startSpeed = 0.4f; m.startSize = 0.4f; m.maxParticles = 60;
                 m.gravityModifier = -0.05f; m.startColor = new Color(0.85f, 0.85f, 0.9f, 0.8f);
                 var e = ps.emission; e.rateOverTime = 0; e.SetBursts(new[] { new ParticleSystem.Burst(0, 25) });
                 var s = ps.shape; s.shapeType = ParticleSystemShapeType.Circle; s.radius = 0.6f;
@@ -817,7 +819,7 @@ namespace SendaDeAnimas.EditorTools
             });
             Hacer("FX_Neblina", "FX_Niebla", ps =>
             {
-                var m = ps.main; m.loop = true; m.startLifetime = 14f; m.startSpeed = 0.15f; m.maxParticles = 40; m.prewarm = true;
+                var m = ps.main; m.loop = true; m.startLifetime = 14f; m.startSpeed = 0.15f; m.maxParticles = 40; m.prewarm = true; m.startSize = 4f;
                 m.startColor = new Color(0.55f, 0.6f, 0.72f, 0.5f);
                 var e = ps.emission; e.rateOverTime = 2.5f;
                 var s = ps.shape; s.shapeType = ParticleSystemShapeType.Box; s.scale = new Vector3(20, 3, 1);
@@ -888,10 +890,14 @@ namespace SendaDeAnimas.EditorTools
                     var path = Activator.CreateInstance(tPath, g, guid);
                     addExp.Invoke(ctrl, new[] { path });
                     var arr = (Array)prop.GetValue(ctrl);
-                    var el = arr.GetValue(arr.Length - 1);
                     string nombreGrupo = (string)g.GetType().GetProperty("name").GetValue(g);
-                    el.GetType().GetField("name").SetValue(el, "Vol" + (nombreGrupo == "Master" ? "Master" : nombreGrupo));
-                    arr.SetValue(el, arr.Length - 1);
+                    for (int k = 0; k < arr.Length; k++)   // el arreglo se reordena: se busca por GUID
+                    {
+                        var el = arr.GetValue(k);
+                        if (!Equals(el.GetType().GetField("guid").GetValue(el), guid)) continue;
+                        el.GetType().GetField("name").SetValue(el, "Vol" + nombreGrupo);
+                        arr.SetValue(el, k);
+                    }
                     prop.SetValue(ctrl, arr);
                     expuestos++;
                 }
@@ -911,7 +917,7 @@ namespace SendaDeAnimas.EditorTools
             void Perfil(string nombre, Action<VolumeProfile> cfg)
             {
                 string ruta = $"{dir}/{nombre}.asset";
-                if (AssetDatabase.LoadAssetAtPath<VolumeProfile>(ruta) != null) AssetDatabase.DeleteAsset(ruta);
+                if (AssetDatabase.LoadAssetAtPath<VolumeProfile>(ruta) != null) return;   // se conserva (las escenas lo referencian)
                 var p = ScriptableObject.CreateInstance<VolumeProfile>();
                 AssetDatabase.CreateAsset(p, ruta);
                 cfg(p);
@@ -934,7 +940,6 @@ namespace SendaDeAnimas.EditorTools
             Perfil("Volumen_Ebrio", p =>
             {
                 var ca = p.Add<ChromaticAberration>(true); ca.intensity.Override(0.85f);
-                var ld = p.Add<LensDistortion>(true); ld.intensity.Override(-0.25f);
                 var c = p.Add<ColorAdjustments>(true); c.saturation.Override(15f); c.hueShift.Override(8f);
                 var v = p.Add<Vignette>(true); v.intensity.Override(0.4f);
             });
@@ -975,7 +980,7 @@ namespace SendaDeAnimas.EditorTools
             fi.SaveAndReimport();
             var font = AssetDatabase.LoadAssetAtPath<Font>(ttf);
             const string ruta = "Assets/Fonts/SendaPixel SDF.asset";
-            if (AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>(ruta) != null) AssetDatabase.DeleteAsset(ruta);
+            if (AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>(ruta) != null) return "SendaPixel SDF ya existía (se conserva para no romper referencias)";
             var fa = TMPro.TMP_FontAsset.CreateFontAsset(font, 11, 1, UnityEngine.TextCore.LowLevel.GlyphRenderMode.RASTER_HINTED, 256, 256);
             fa.name = "SendaPixel SDF";
             AssetDatabase.CreateAsset(fa, ruta);
