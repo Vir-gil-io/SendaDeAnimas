@@ -19,8 +19,13 @@ namespace SendaDeAnimas
         public Sprite copalLleno, copalVacio;
         public Image paliacate;
         public Sprite paliacateListo, paliacateRecarga;
+        [Tooltip("Paliacate encendido sobre el apagado: se llena de abajo hacia arriba mientras recarga el ladrido.")]
+        public Image paliacateRelleno;
         public GameObject barraRespiracion;
         public Image respiracionRelleno;
+        [Tooltip("Barra de estamina: aparece al correr o al recuperarse y se desvanece cuando está llena.")]
+        public CanvasGroup barraEstamina;
+        public Image estaminaRelleno;
 
         [Header("Avisos")]
         public GameObject aviso;
@@ -45,6 +50,8 @@ namespace SendaDeAnimas
 
         Coroutine _pista, _mensaje, _fundido;
         string _avisoActual;
+        bool _ladridoListo = true;
+        float _pulsoPaliacate, _estaminaVisibleHasta;
 
         void Start()
         {
@@ -54,6 +61,7 @@ namespace SendaDeAnimas
             if (panelControles) panelControles.SetActive(false);
             if (panelFin) panelFin.SetActive(false);
             if (aviso) aviso.SetActive(false);
+            if (barraEstamina) barraEstamina.alpha = 0f;
             if (pista) pista.text = "";
             if (mensaje) mensaje.text = "";
             botonReanudar?.onClick.AddListener(() => Juego.I.Pausar(false));
@@ -81,8 +89,36 @@ namespace SendaDeAnimas
             if (paliacate && HachiIA.I != null)
             {
                 bool listo = HachiIA.I.LadridoListo;
-                paliacate.sprite = listo ? paliacateListo : paliacateRecarga;
-                paliacate.color = listo ? Color.white : new Color(1, 1, 1, 0.5f + 0.5f * (1 - HachiIA.I.RecargaRestante01));
+                if (paliacateRelleno)
+                {
+                    // el paliacate apagado de fondo y el rojo llenándose encima, al ritmo exacto de la recarga
+                    paliacate.sprite = paliacateRecarga;
+                    paliacate.color = Color.white;
+                    paliacateRelleno.fillAmount = 1f - HachiIA.I.RecargaRestante01;
+                    if (listo && !_ladridoListo) _pulsoPaliacate = 1f;          // pequeño latido al quedar listo
+                    _pulsoPaliacate = Mathf.MoveTowards(_pulsoPaliacate, 0f, Time.unscaledDeltaTime * 3f);
+                    float s = 1f + 0.25f * Mathf.Sin(_pulsoPaliacate * Mathf.PI);
+                    paliacate.rectTransform.localScale = paliacateRelleno.rectTransform.localScale = new Vector3(s, s, 1f);
+                }
+                else
+                {
+                    paliacate.sprite = listo ? paliacateListo : paliacateRecarga;
+                    paliacate.color = listo ? Color.white : new Color(1, 1, 1, 0.5f + 0.5f * (1 - HachiIA.I.RecargaRestante01));
+                }
+                _ladridoListo = listo;
+            }
+            if (barraEstamina && j != null)
+            {
+                float e = j.Estamina01;
+                if (estaminaRelleno)
+                {
+                    estaminaRelleno.fillAmount = e;
+                    // ámbar normal, rojo cuando Juan quedó agotado y aún no puede volver a correr
+                    estaminaRelleno.color = j.Agotado ? new Color(0.88f, 0.36f, 0.3f) : Color.Lerp(new Color(0.95f, 0.55f, 0.25f), new Color(1f, 0.85f, 0.45f), e);
+                }
+                if (e < 0.999f || j.Corriendo) _estaminaVisibleHasta = Time.time + 1.2f;
+                float alfa = Time.time < _estaminaVisibleHasta ? 1f : 0f;
+                barraEstamina.alpha = Mathf.MoveTowards(barraEstamina.alpha, alfa, Time.unscaledDeltaTime * 3f);
             }
             if (barraRespiracion && j != null)
             {

@@ -52,6 +52,16 @@
    ]
   },
   {
+   "name": "HUD_Estamina_Relleno",
+   "path": "Assets/Sprites/UI/HUD_Estamina_Relleno.png",
+   "border": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
    "name": "HUD_Aviso",
    "path": "Assets/Sprites/UI/HUD_Aviso.png",
    "border": null

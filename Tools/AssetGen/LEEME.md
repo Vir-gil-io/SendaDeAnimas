@@ -103,9 +103,11 @@ Es la primera escena del juego («Nueva partida» empieza aquí). Narra la histo
 
 ## Pruebas automáticas (solo en el Editor)
 
-Se lanzan en Play Mode desde la escena correspondiente:
+Se lanzan en Play Mode desde la escena correspondiente. Como Play empieza siempre en el menú principal (menú
+**Senda de Ánimas → Play empieza en el menú principal**, activado por defecto), antes de una prueba hay que desactivar esa
+opción o poner `InicioEnMenu.JugarEscenaAbierta = true`, y al terminar volver a dejarla en `false`.
 
-- `PruebaNivel1.Iniciar(carpeta)`: recorre las mecánicas del Nivel 1 (23 comprobaciones) y guarda capturas.
+- `PruebaNivel1.Iniciar(carpeta)`: recorre las mecánicas del Nivel 1 (35 comprobaciones) y guarda capturas.
 - `PruebaLlorona.Iniciar()`: revisa la visión de La Llorona (de frente, a su altura y la luz del farol), la muerte en tierra y en el agua, el escondite bajo el agua y el copal inicial.
 - `PruebaPrologo.Iniciar(carpeta)`: juega el prólogo completo pulsando E en los diálogos y comprueba que al final se carga el Nivel 1.
 - `TecladoPrueba.Obtener()`: teclado virtual compartido por las tres pruebas. Funciona aunque el Editor no tenga el foco: si Unity desactivó el dispositivo al perder el foco, lo vuelve a crear.
