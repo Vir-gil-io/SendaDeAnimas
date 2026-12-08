@@ -47,6 +47,8 @@ namespace SendaDeAnimas
         public GameObject panelFin;
         public TMP_Text finTitulo, finResumen;
         public Button botonFinMenu, botonFinRepetir;
+        [Tooltip("Continuar al siguiente nivel (solo si Juego.siguienteEscena no está vacío).")]
+        public Button botonFinSiguiente;
 
         Coroutine _pista, _mensaje, _fundido;
         string _avisoActual;
@@ -72,6 +74,7 @@ namespace SendaDeAnimas
             botonMenu?.onClick.AddListener(() => { AudioJuego.I.Ui(AudioJuego.B.uiSeleccionar); Juego.I.IrAlMenu(); });
             botonFinMenu?.onClick.AddListener(() => { AudioJuego.I.Ui(AudioJuego.B.uiSeleccionar); Juego.I.IrAlMenu(); });
             botonFinRepetir?.onClick.AddListener(() => { AudioJuego.I.Ui(AudioJuego.B.uiSeleccionar); Juego.I.ReiniciarNivel(); });
+            botonFinSiguiente?.onClick.AddListener(() => { AudioJuego.I.Ui(AudioJuego.B.uiSeleccionar); Juego.I.SiguienteNivel(); });
             OpcionesVolumen.Conectar(volumenes);
         }
 
@@ -276,7 +279,22 @@ namespace SendaDeAnimas
             finTitulo.text = $"Nivel {r.numero} completado\n{r.nombre}";
             finResumen.text = r.Texto();
             Fundido(1f, 0f, 1f);
-            EventSystem.current?.SetSelectedGameObject(botonFinMenu.gameObject);
+            // con siguiente nivel: Continuar, Menú principal y Jugar de nuevo; sin él, solo los dos últimos
+            bool hay = botonFinSiguiente != null && Juego.I != null && !string.IsNullOrEmpty(Juego.I.siguienteEscena);
+            var botones = new System.Collections.Generic.List<Button>();
+            if (botonFinSiguiente) { botonFinSiguiente.gameObject.SetActive(hay); if (hay) botones.Add(botonFinSiguiente); }
+            botones.Add(botonFinMenu);
+            if (botonFinRepetir) botones.Add(botonFinRepetir);
+            for (int i = 0; i < botones.Count; i++)
+            {
+                var rt = (RectTransform)botones[i].transform;
+                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, -72 - 22 * i);
+                var n = new Navigation { mode = Navigation.Mode.Explicit };
+                n.selectOnUp = botones[(i - 1 + botones.Count) % botones.Count];
+                n.selectOnDown = botones[(i + 1) % botones.Count];
+                botones[i].navigation = n;
+            }
+            EventSystem.current?.SetSelectedGameObject(botones[0].gameObject);
         }
     }
 
@@ -288,6 +306,7 @@ namespace SendaDeAnimas
         public int recuerdos, recuerdosTotal, recuerdosSenda;
         public int latas, latasTotal, copal, copalTotal, copalUsado, tragos, botellasTotal, caidas;
         public int voluntadInicial, voluntadRecuerdos, voluntadTragos, voluntadFinal;
+        public int retos, retosTotal, retosAciertos, retosFallos;
 
         const string Oro = "#FFC24A", Verde = "#9BD37A", Rojo = "#E0736A";
         const string Sep = "   ·   ";
@@ -310,7 +329,10 @@ namespace SendaDeAnimas
             if (botellasTotal > 0)
                 otros.Add(tragos == 0 ? $"Botellas: no bebiste ninguna (0/{botellasTotal})" : $"Botellas: bebiste {tragos} de {botellasTotal}");
             otros.Add(caidas == 0 ? "Sin caídas" : caidas == 1 ? "Caíste 1 vez" : $"Caíste {caidas} veces");
-            sb.Append(string.Join(Sep, otros)).Append("\n\n");
+            sb.Append(string.Join(Sep, otros)).Append('\n');
+            if (retosTotal > 0)
+                sb.Append($"Ofrendas encendidas: {retos}/{retosTotal}{Sep}Parejas: {retosAciertos} aciertos, {retosFallos} " + (retosFallos == 1 ? "fallo" : "fallos")).Append('\n');
+            sb.Append('\n');
 
             // la Voluntad término a término: siempre suma exactamente el valor final
             sb.Append($"Voluntad: {voluntadInicial} al empezar");

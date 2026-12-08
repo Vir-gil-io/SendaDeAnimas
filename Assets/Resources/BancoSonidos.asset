@@ -33,6 +33,7 @@ MonoBehaviour:
   ambRio: {fileID: 8300000, guid: e557b055efa70804fa59442e4b96d7bf, type: 3}
   ambCasaVacia: {fileID: 8300000, guid: 8e4b8102ac2e57c49adb768566c1c04b, type: 3}
   relojTic: {fileID: 8300000, guid: 5bcf480a7d254834c8e839fd3afbecde, type: 3}
+  ambMonte: {fileID: 8300000, guid: 21a7e9f0dd40fa3459eefdf05d2e6bc0, type: 3}
   pasosTierra:
   - {fileID: 8300000, guid: 34213273a0c8db3459ecc2e9ed810ab7, type: 3}
   - {fileID: 8300000, guid: b0c73b1aa440c9e479fd151c82be867c, type: 3}
@@ -103,6 +104,12 @@ MonoBehaviour:
   lloronaLlantoLoop: {fileID: 8300000, guid: 8c56d2aca3a4b21469e34bd592ad01b0, type: 3}
   lloronaAturdida: {fileID: 8300000, guid: ad7e97040ea3191449ef546aff471ae4, type: 3}
   lloronaAtrapa: {fileID: 8300000, guid: 33bd5db4bdb1c604a9313c3980ca6cc8, type: 3}
+  lechuzaAleteoLoop: {fileID: 8300000, guid: 98bd46f5edd9ee646913538d0b840b1c, type: 3}
+  lechuzaChillido: {fileID: 8300000, guid: eaaccf97741b30943a4c9c55acb26012, type: 3}
+  lechuzaPicada: {fileID: 8300000, guid: b32c307e7bd2e5644aa0b441c4e8b370, type: 3}
+  nahualLadridoFalso: {fileID: 8300000, guid: b695722e3d56dfe4c97847b912240932, type: 3}
+  nahualRevelacion: {fileID: 8300000, guid: 08a68ea00fbad6f4c90412b43119a841, type: 3}
+  nahualGrunido: {fileID: 8300000, guid: 14c81b1047e097a418d68f9baae9fc15, type: 3}
   sombrasSusurrosLoop: {fileID: 8300000, guid: 10b3b31a3c8bb6649a48b74fc33bb846, type: 3}
   sombraAgarrar: {fileID: 8300000, guid: 72203cf4880b5d540a42623470c87611, type: 3}
   sombraDisipar: {fileID: 8300000, guid: 556589b6c8dad9f40a06adcb677be693, type: 3}

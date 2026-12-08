@@ -31,6 +31,12 @@ namespace SendaDeAnimas
         public LayerMask capaSuelo;
 
         public bool Quieto { get; private set; }
+        /// <summary>Nivel 2: Hachi se perdió en la neblina y espera sentado en un punto hasta que Juan lo encuentre.</summary>
+        public bool Separado { get; private set; }
+        [Tooltip("Segundos que el ladrido aturde al Nahual.")]
+        public float aturdirNahual = 2.5f;
+        [Tooltip("Hachi ladra al Nahual que persigue cuando este queda a esta distancia de Juan.")]
+        public float distanciaRescateNahual = 2.2f;
         public float RecargaRestante01 => Mathf.Clamp01((_listoLadrido - Time.time) / recargaLadrido);
         public bool LadridoListo => Time.time >= _listoLadrido;
 
@@ -42,7 +48,7 @@ namespace SendaDeAnimas
         float _puntoSeguir, _desnivel, _atravesandoHasta;
         bool _hayPunto;
         Recogible _recuerdoCerca;
-        Vector3 _inicio;
+        Vector3 _inicio, _puntoSeparacion;
 
         void Awake()
         {
@@ -62,6 +68,7 @@ namespace SendaDeAnimas
 
         public void Reiniciar()
         {
+            if (Separado) { ColocarSeparado(); return; }
             var j = JuanControlador.I;
             _hayPunto = false;
             transform.position = j != null ? new Vector3(PuntoSeguir(j, distanciaSeguir, false), j.transform.position.y + 0.2f, 0) : _inicio;
@@ -71,8 +78,38 @@ namespace SendaDeAnimas
             _anim.SetBool("Sentado", false);
         }
 
+        /// <summary>Hachi se adelanta entre la neblina y queda esperando sentado en <paramref name="punto"/>.</summary>
+        public void Separar(Vector3 punto)
+        {
+            Separado = true;
+            _puntoSeparacion = punto;
+            Quieto = false;
+            ColocarSeparado();
+            AudioJuego.I.Sfx(AudioJuego.B.gemido, JuanControlador.I != null ? JuanControlador.I.transform.position : transform.position, 0.7f);
+        }
+
+        void ColocarSeparado()
+        {
+            transform.position = _puntoSeparacion;
+            _rb.linearVelocity = Vector2.zero;
+            _anim.SetBool("Sentado", true);
+            _anim.SetFloat("Velocidad", 0);
+        }
+
+        /// <summary>Juan lo encontró: vuelve a seguirlo. Si <paramref name="junto"/>, reaparece a su lado.</summary>
+        public void Reunir(bool junto = false)
+        {
+            if (!Separado) return;
+            Separado = false;
+            _anim.SetBool("Sentado", false);
+            if (junto && JuanControlador.I != null) Teletransportar(JuanControlador.I);
+            _anim.SetTrigger("Ladrar");
+            AudioJuego.I.Sfx(AudioJuego.B.ladridos, transform.position, 0.8f);
+        }
+
         public void AlternarOrden()
         {
+            if (Separado) return;
             Quieto = !Quieto;
             _anim.SetBool("Sentado", Quieto);
             AudioJuego.I.Sfx(AudioJuego.B.ladridos, transform.position, 0.6f);
@@ -90,6 +127,28 @@ namespace SendaDeAnimas
             if (Juego.Pausado) return;
             var j = JuanControlador.I;
             if (j == null) return;
+            if (Separado)
+            {
+                // el verdadero Hachi también llama a Juan desde la neblina (su ladrido es limpio, el del Nahual no)
+                _sr.flipX = j.transform.position.x < transform.position.x;
+                _timerGrunido -= Time.deltaTime;
+                if (_timerGrunido <= 0 && Vector2.Distance(j.transform.position, transform.position) < 14f)
+                {
+                    _timerGrunido = Random.Range(4f, 6.5f);
+                    _anim.SetTrigger("Ladrar");
+                    AudioJuego.I.Sfx(AudioJuego.B.ladridos, transform.position, 0.8f, 0.03f, Grupo.Voces);
+                }
+                return;
+            }
+
+            // --- el Nahual persiguiendo a Juan: Hachi le ladra solo cuando ya está por alcanzarlo (lo aturde un momento).
+            //     Si ladrara en cuanto aparece, el Nahual se quedaría quieto lejos y la persecución no se vería.
+            foreach (var n in NahualIA.Todas)
+            {
+                if (!n.Persigue || n.EstadoActual == NahualIA.Estado.Revelacion || !LadridoListo || j.Muerto) continue;
+                if (Vector2.Distance(n.transform.position, j.transform.position) < distanciaRescateNahual)
+                { _sr.flipX = n.transform.position.x < transform.position.x; Ladrar(); }
+            }
 
             // --- las Sombras: gruñir y ladrar
             SombraIA cercana = null;
@@ -139,7 +198,7 @@ namespace SendaDeAnimas
         void FixedUpdate()
         {
             var j = JuanControlador.I;
-            if (j == null || Quieto || Juego.Pausado) { Frenar(); return; }
+            if (j == null || Quieto || Separado || Juego.Pausado) { Frenar(); return; }
             Vector2 pos = transform.position, pj = j.transform.position;
             if (Vector2.Distance(pos, pj) > distanciaTeletransporte && !j.Muerto) { Teletransportar(j); return; }
 
@@ -259,6 +318,13 @@ namespace SendaDeAnimas
                 if (s.Activa && (Vector2.Distance(s.transform.position, transform.position) < radioLadrido + 1f ||
                                  Vector2.Distance(s.transform.position, JuanControlador.I.transform.position) < radioLadrido))
                     s.Revelar();
+            foreach (var n in NahualIA.Todas.ToArray())
+                if (n.Persigue && n.EstadoActual != NahualIA.Estado.Revelacion && (Vector2.Distance(n.transform.position, transform.position) < radioLadrido + 1f ||
+                                   Vector2.Distance(n.transform.position, JuanControlador.I.transform.position) < radioLadrido))
+                {
+                    n.Aturdir(aturdirNahual);
+                    Juego.I?.Hud?.Mensaje("¡El ladrido de Hachi detiene al Nahual!");
+                }
         }
     }
 }

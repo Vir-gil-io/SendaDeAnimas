@@ -28,7 +28,9 @@ namespace SendaDeAnimas
         [Tooltip("Solo de respaldo: al empezar se cuentan los recuerdos que hay en la escena.")]
         public int totalRecuerdos = 2;
         public int numeroNivel = 1;
-        [TextArea] public string textoFinal = "Juan llega al viejo molino. Más allá, el monte espera...\nContinuará en el Nivel 2: El Monte de los Nahuales.";
+        [TextArea] public string textoFinal = "Juan llega al viejo molino. Más allá, el monte espera...";
+        [Tooltip("Escena que carga «Continuar» al terminar (vacío: este es el último nivel disponible).")]
+        public string siguienteEscena = "";
 
         [Header("Comportamiento de la escena")]
         [Tooltip("Música del Entremedio y ambiente de río al empezar (el prólogo lo maneja su guion).")]
@@ -36,6 +38,10 @@ namespace SendaDeAnimas
         [Tooltip("Cambiar a tensión o persecución según La Llorona.")]
         public bool musicaAdaptativa = true;
         public bool mostrarNombreAlInicio = true;
+        [Tooltip("Ambiente al empezar (vacío: río, grillos y viento).")]
+        public AudioClip[] ambienteEscena = new AudioClip[0];
+        [Tooltip("Petróleo mínimo del farol al entrar al nivel (s).")]
+        public float combustibleMinimo = 0f;
 
         Altar _ultimoAltar;
         Vector3 _puntoReaparicion;
@@ -64,6 +70,7 @@ namespace SendaDeAnimas
             var d = DatosPartida.Actual;
             d.escena = SceneManager.GetActiveScene().name;
             d.IniciarNivel(d.escena);
+            if (d.combustible < combustibleMinimo) d.combustible = combustibleMinimo;
             AudioJuego.I.AcallarEscena(false);
             // lo que hay en el nivel (incluidos los recuerdos ya obtenidos, que se desactivan al empezar)
             _objetosNivel = FindObjectsByType<Recogible>(FindObjectsInactive.Include);
@@ -82,7 +89,8 @@ namespace SendaDeAnimas
             if (audioPorDefecto)
             {
                 AudioJuego.I.Musica(b.musicaEntremedio, 2.5f, 0.7f);
-                AudioJuego.I.Ambiente(b.ambRio, b.ambGrillos, b.ambViento);
+                if (ambienteEscena != null && ambienteEscena.Length > 0) AudioJuego.I.Ambiente(ambienteEscena);
+                else AudioJuego.I.Ambiente(b.ambRio, b.ambGrillos, b.ambViento);
                 Hud?.Fundido(1f, 0f, 1.5f);
             }
             if (mostrarNombreAlInicio) Hud?.Pista(nombreNivel, 4f, true);
@@ -91,10 +99,10 @@ namespace SendaDeAnimas
 
         void Update()
         {
-            if (Controles.Pausa.WasPressedThisFrame() && !_secuencia) AlternarPausa();
+            if (Controles.Pausa.WasPressedThisFrame() && !_secuencia && !RetoUI.EnMinipausa) AlternarPausa();
 
             // música adaptativa según la amenaza de las leyendas
-            int amenaza = LloronaIA.NivelAmenaza();
+            int amenaza = Mathf.Max(LloronaIA.NivelAmenaza(), Mathf.Max(LechuzaIA.NivelAmenaza(), NahualIA.NivelAmenaza()));
             if (musicaAdaptativa && amenaza != _amenazaPrevia && !_secuencia)
             {
                 _amenazaPrevia = amenaza;
@@ -154,7 +162,7 @@ namespace SendaDeAnimas
             AudioJuego.I.Sfx(b.stingerMuerte, null, 0.9f);
             Hud?.Fundido(0f, 1f, 1.2f);
             yield return new WaitForSeconds(1.4f);
-            Hud?.Pista(causa == CausaMuerte.Llorona ? "La Llorona te arrastró al río..." : "Las Sombras te arrastraron a la oscuridad...", 2.5f, true);
+            Hud?.Pista(TextoMuerte(causa), 2.5f, true);
             yield return new WaitForSeconds(2.2f);
             foreach (var r in Registro.Reiniciables.ToArray()) r.Reiniciar();
             foreach (var z in FindObjectsByType<DisparadorZona>()) z.Rearmar();
@@ -166,6 +174,17 @@ namespace SendaDeAnimas
             _ebrioHasta = 0;
             Hud?.Fundido(1f, 0f, 1.5f);
             _secuencia = false;
+        }
+
+        static string TextoMuerte(CausaMuerte causa)
+        {
+            switch (causa)
+            {
+                case CausaMuerte.Llorona: return "La Llorona te arrastró al río...";
+                case CausaMuerte.Lechuza: return "La Lechuza cayó sobre ti desde la oscuridad...";
+                case CausaMuerte.Nahual: return "El Nahual te alcanzó entre la neblina...";
+                default: return "Las Sombras te arrastraron a la oscuridad...";
+            }
         }
 
         // ------------------------------------------------------------------ recuerdos (escena breve en sepia)
@@ -218,6 +237,14 @@ namespace SendaDeAnimas
             StartCoroutine(Cargar(Escenas.Menu));
         }
 
+        /// <summary>Botón «Continuar» del final: carga el siguiente nivel con la partida tal como quedó.</summary>
+        public void SiguienteNivel()
+        {
+            if (string.IsNullOrEmpty(siguienteEscena)) { IrAlMenu(); return; }
+            Time.timeScale = 1f; Pausado = false; AudioListener.pause = false;
+            StartCoroutine(Cargar(siguienteEscena));
+        }
+
         public void ReiniciarNivel()
         {
             Time.timeScale = 1f; Pausado = false; AudioListener.pause = false;
@@ -247,8 +274,11 @@ namespace SendaDeAnimas
             JuanControlador.I?.Bloquear(true);
             var d = DatosPartida.Actual;
             var resumen = Resumen();
-            d.nivel1Completado = true;
+            if (numeroNivel == 1) d.nivel1Completado = true;
             d.ultimoAltar = "";
+            // «Continuar» en el menú lleva al siguiente nivel; si no hay más, la partida queda terminada
+            if (!string.IsNullOrEmpty(siguienteEscena)) d.escena = siguienteEscena;
+            else d.contenidoTerminado = true;
             DatosPartida.Guardar();
             // al llegar a la meta se apagan La Llorona, las Sombras, los pasos y el ambiente: solo queda la música
             AudioJuego.I.AcallarEscena(true, 1.5f);
@@ -257,6 +287,8 @@ namespace SendaDeAnimas
             Hud?.Fundido(0f, 1f, 2f);
             yield return new WaitForSeconds(2.2f);
             foreach (var l in LloronaIA.Todas.ToArray()) l.gameObject.SetActive(false);
+            foreach (var l in LechuzaIA.Todas.ToArray()) l.gameObject.SetActive(false);
+            foreach (var n in NahualIA.Todas.ToArray()) n.gameObject.SetActive(false);
             AudioJuego.I.Musica(AudioJuego.B.musicaCancionCuna, 2f, 0.6f);
             Hud?.MostrarFinNivel(resumen);
         }
@@ -284,6 +316,8 @@ namespace SendaDeAnimas
                 caidas = n.caidas,
                 voluntadInicial = n.voluntadInicial, voluntadRecuerdos = n.voluntadRecuerdos, voluntadTragos = n.voluntadTragos,
                 voluntadFinal = d.voluntad,
+                retos = n.retosCompletados, retosTotal = FindObjectsByType<OfrendaReto>(FindObjectsInactive.Include).Length,
+                retosAciertos = n.retosAciertos, retosFallos = n.retosFallos,
                 epilogo = textoFinal,
             };
         }

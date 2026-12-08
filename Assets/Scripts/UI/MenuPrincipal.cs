@@ -111,7 +111,8 @@ namespace SendaDeAnimas
             if (_cargando) return;
             DatosPartida.Cargar();
             var d = DatosPartida.Actual;
-            if (d.nivel1Completado) { DatosPartida.Nueva(); d = DatosPartida.Actual; d.escena = Escenas.Nivel1; }
+            if (d.contenidoTerminado) { DatosPartida.Nueva(); d = DatosPartida.Actual; d.escena = Escenas.Nivel1; }
+            else if (d.nivel1Completado && d.escena == Escenas.Nivel1) d.escena = Escenas.Nivel2;   // partidas guardadas antes del Nivel 2
             StartCoroutine(Cargar(string.IsNullOrEmpty(d.escena) ? Escenas.Prologo : d.escena));
         }
 

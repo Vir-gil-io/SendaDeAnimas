@@ -16,6 +16,10 @@ namespace SendaDeAnimas
         public int copal;
         public float combustible = 120f;
         public bool nivel1Completado;
+        [Tooltip("Se terminó el último nivel disponible: «Continuar» vuelve a empezar desde el Nivel 1.")]
+        public bool contenidoTerminado;
+        [Tooltip("Ofrendas (retos de relacionar) ya completadas; se conservan al reaparecer y al continuar la partida.")]
+        public List<string> retosSuperados = new List<string>();
         [Tooltip("Lo que pasó en el nivel en curso, para el resumen final. Se guarda con la partida.")]
         public EstadisticasNivel nivel = new EstadisticasNivel();
 
@@ -81,6 +85,7 @@ namespace SendaDeAnimas
         public int voluntadInicial;
         public int voluntadRecuerdos, voluntadTragos;      // cambios aplicados (ya con el tope de 0 a 100)
         public int tragos, latas, copalRecogido, copalUsado, caidas;
+        public int retosAciertos, retosFallos, retosCompletados;
     }
 
     static class ArregloExt
@@ -93,5 +98,6 @@ namespace SendaDeAnimas
         public const string Menu = "MenuPrincipal";
         public const string Prologo = "Prologo_LaCasaVacia";
         public const string Nivel1 = "Nivel1_RioDeLasLagrimas";
+        public const string Nivel2 = "Nivel2_MonteDeLosNahuales";
     }
 }
