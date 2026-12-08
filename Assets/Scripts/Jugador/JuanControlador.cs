@@ -253,7 +253,7 @@ namespace SendaDeAnimas
         {
             float objetivo = (Estamina < 1.5f && _estado == Estado.Normal) || Herido ? 0.55f : 0f;
             if (_respiracion != null) _respiracion.volume = Mathf.MoveTowards(_respiracion.volume, objetivo, Time.deltaTime);
-            bool peligro = _estado == Estado.Escondido && LloronaIA.AlgunaCerca(transform.position, 7f);
+            bool peligro = _estado == Estado.Escondido && (LloronaIA.AlgunaCerca(transform.position, 7f) || LechuzaIA.AlgunaCerca(transform.position, 7f) || NahualIA.AlgunaCerca(transform.position, 7f));
             var clip = NecesitaContener ? AudioJuego.B?.latidosRapidosLoop : AudioJuego.B?.latidosLoop;
             if (_latidos != null)
             {
@@ -431,10 +431,17 @@ namespace SendaDeAnimas
                 _anim.SetTrigger(enAgua ? "AtrapadoLlorona" : "AtrapadoTierra");
                 AudioJuego.I.Sfx(enAgua ? AudioJuego.B.muerteLlorona : AudioJuego.B.muerteLloronaTierra, transform.position);
             }
-            else
+            else if (causa == CausaMuerte.Sombras)
             {
                 _anim.SetTrigger("Arrastrado");
                 AudioJuego.I.Sfx(AudioJuego.B.muerteSombras, transform.position);
+            }
+            else
+            {
+                // la Lechuza en picada o el Nahual: cae en tierra
+                _anim.SetTrigger("AtrapadoTierra");
+                AudioJuego.I.Sfx(AudioJuego.B.golpeHerido, transform.position);
+                AudioJuego.I.Sfx(AudioJuego.B.muerteLloronaTierra, transform.position, 0.6f);
             }
             Juego.I?.AlMorir(causa);
         }

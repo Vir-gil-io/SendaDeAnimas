@@ -22,7 +22,7 @@ using SendaDeAnimas.Utilidades;
 
 namespace SendaDeAnimas.EditorTools
 {
-    public static class ConstructorJuego
+    public static partial class ConstructorJuego
     {
         const string PJ = "Assets/Prefabs/Juego";
         const float PPU = 32f;
@@ -45,6 +45,8 @@ namespace SendaDeAnimas.EditorTools
             Paso("Prefabs jugables", CrearPrefabs);
             Paso("Nivel 1", ConstruirNivel1);
             Paso("Prólogo", ConstruirPrologo);
+            Paso("Prefabs del Nivel 2", CrearPrefabsNivel2);
+            Paso("Nivel 2", ConstruirNivel2);
             Paso("Menú principal", ConstruirMenu);
             Paso("Build Settings", ConfigurarBuild);
             AssetDatabase.SaveAssets();
@@ -117,6 +119,9 @@ namespace SendaDeAnimas.EditorTools
             b.musicaPersecucion = C("Musica_Persecucion"); b.musicaCancionCuna = C("Musica_CancionDeCuna"); b.musicaFinAmanecer = C("Musica_FinalAmanecer");
             b.stingerSusto = C("Stinger_Susto"); b.stingerMuerte = C("Stinger_Muerte"); b.stingerRecuerdo = C("Stinger_Recuerdo"); b.stingerNivelCompletado = C("Stinger_NivelCompletado");
             b.ambViento = C("Amb_Viento_Loop"); b.ambGrillos = C("Amb_Grillos_Loop"); b.ambRio = C("Amb_Rio_Loop"); b.ambCasaVacia = C("Amb_Casa_Vacia_Loop"); b.relojTic = C("Reloj_Tic_Atorado");
+            b.ambMonte = C("Amb_Monte_Loop");
+            b.lechuzaAleteoLoop = C("Lechuza_Aleteo_Loop"); b.lechuzaChillido = C("Lechuza_Chillido"); b.lechuzaPicada = C("Lechuza_Picada");
+            b.nahualLadridoFalso = C("Nahual_Ladrido_Falso"); b.nahualRevelacion = C("Nahual_Revelacion"); b.nahualGrunido = C("Nahual_Grunido");
             b.pasosTierra = Cs("Paso_Tierra", 4); b.pasosAgua = Cs("Paso_Agua", 4); b.pasosMadera = Cs("Paso_Madera", 4); b.forcejeo = Cs("Forcejeo", 3);
             b.salto = C("Salto"); b.aterrizaje = C("Aterrizaje"); b.agacharse = C("Agacharse_Ropa"); b.respiracionLoop = C("Respiracion_Agitada_Loop");
             b.contenerRespiracion = C("Contener_Respiracion"); b.jadeo = C("Jadeo_Soltar_Aire"); b.latidosLoop = C("Latidos_Loop"); b.latidosRapidosLoop = C("Latidos_Rapidos_Loop");
@@ -937,6 +942,13 @@ namespace SendaDeAnimas.EditorTools
                 hud.barraEstamina = grupo; hud.estaminaRelleno = rel;
                 hechos.Add("estamina");
             }
+            if (hud.botonFinSiguiente == null && hud.panelFin != null && hud.botonFinMenu != null)
+            {
+                var sig = UIFab.Boton("Siguiente", hud.panelFin.transform, "Continuar", centro, new Vector2(0, -72));
+                sig.transform.SetSiblingIndex(hud.botonFinMenu.transform.GetSiblingIndex());
+                hud.botonFinSiguiente = sig;
+                hechos.Add("botón Continuar del final");
+            }
             EditorUtility.SetDirty(hud);
             return hechos.Count > 0 ? string.Join(", ", hechos) : "ya estaba completo";
         }
@@ -1143,11 +1155,12 @@ namespace SendaDeAnimas.EditorTools
                 new EditorBuildSettingsScene($"Assets/Scenes/{Escenas.Menu}.unity", true),
                 new EditorBuildSettingsScene($"Assets/Scenes/{Escenas.Prologo}.unity", true),
                 new EditorBuildSettingsScene($"Assets/Scenes/{Escenas.Nivel1}.unity", true),
+                new EditorBuildSettingsScene($"Assets/Scenes/{Escenas.Nivel2}.unity", true),
             };
             foreach (var s in EditorBuildSettings.scenes)
                 if (!escenas.Any(e => e.path == s.path)) { s.enabled = false; escenas.Add(s); }
             EditorBuildSettings.scenes = escenas.ToArray();
-            return "MenuPrincipal (0), Prologo_LaCasaVacia (1) y Nivel1_RioDeLasLagrimas (2)";
+            return "MenuPrincipal (0), Prologo_LaCasaVacia (1), Nivel1_RioDeLasLagrimas (2) y Nivel2_MonteDeLosNahuales (3)";
         }
     }
 }

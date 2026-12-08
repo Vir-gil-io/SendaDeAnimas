@@ -71,11 +71,11 @@ Para jugarlo, abre `Assets/Scenes/MenuPrincipal.unity` y dale Play. También pue
 | `Core` | `Controles` (Input System, teclado y mando), `Juego` (música adaptativa, muerte y reaparición, recuerdos, pausa y fin), `DatosPartida` (variables del GDD 4.6 y guardado), `CamaraSeguimiento`, `CatalogoRecuerdos` |
 | `Jugador` | `JuanControlador` (movimiento, estamina, ruido, escondites, salud, forcejeo, tentación, copal) y `Farol` |
 | `Hachi` | `HachiIA`: seguir, «ven / quieto», gruñir, ladrar a las Sombras, olfatear recuerdos |
-| `Enemigos` | `LloronaIA` (patrulla, alerta, persecución, búsqueda, aturdida) y `SombraIA` (deriva, acercamiento, arrastre, disipación) |
-| `Mundo` | `Escondite`, `Altar`, `Recogible`, `ZonaAgua`, `ZonaSegura`, `DisparadorZona` (pistas, persecución y meta), bus de `Ruido` |
+| `Enemigos` | `LloronaIA` (patrulla, alerta, persecución, búsqueda, aturdida), `SombraIA` (deriva, acercamiento, arrastre, disipación), `LechuzaIA` (vuelo en círculos, alerta, picada, retirada) y `NahualIA` (acecho, revelación, persecución, huida) |
+| `Mundo` | `Escondite`, `Altar`, `OfrendaReto` (ofrenda apagada con reto de relacionar), `Recogible`, `ZonaAgua`, `ZonaSegura`, `DisparadorZona` (pistas, persecución, eventos y meta), `SeparacionNeblina` (los dos perros del Nivel 2), bus de `Ruido` |
 | `Audio` | `AudioJuego` (efectos, música con fundido y volúmenes) y `BancoSonidos` (`Assets/Resources`) |
-| `UI` | `HUD`, `MenuPrincipal`, `EscaladoPixel`, `OpcionesVolumen`, `SonidoBoton` |
-| `Pruebas` | `PruebaNivel1`, `PruebaLlorona` y `PruebaPrologo`: pruebas automáticas en Play Mode, solo en el Editor |
+| `UI` | `HUD`, `RetoUI` (reto de relacionar y minipausa educativa), `MenuPrincipal`, `EscaladoPixel`, `OpcionesVolumen`, `SonidoBoton` |
+| `Pruebas` | `PruebaNivel1`, `PruebaNivel2`, `PruebaLlorona` y `PruebaPrologo`: pruebas automáticas en Play Mode, solo en el Editor |
 
 ### Valores del GDD aplicados
 
@@ -91,6 +91,47 @@ Para jugarlo, abre `Assets/Scenes/MenuPrincipal.unity` y dale Play. También pue
 | Copal | aturde 5 s en un radio de 3.5 u |
 | Ladrido de Hachi | revela 2 s y disipa; recarga de 12 s |
 | Salud | primer golpe: herido; segundo: muerte y reaparición en el último altar |
+
+## Nivel 2: El Monte de los Nahuales
+
+Juan cruza el cerro hasta el pueblo (GDD 4.3). La regla dominante es **la luz**: el monte es más oscuro que el río, pero
+La Lechuza caza la luz del farol. Al terminar el Nivel 1, «Continuar» carga este nivel.
+
+- **La Lechuza:** vuela en círculos. Si ve el farol encendido a menos de 10 u, chilla (alerta) y, si la luz sigue, se
+  lanza en picada en línea recta y vuelve a lo alto. Con el farol apagado, escondido o en la luz de un altar no lo ve.
+- **El Nahual:** un perro negro idéntico a Hachi, pero sin el paliacate rojo ni su brillo de espíritu, que imita su
+  ladrido. Si Juan se le acerca, se revela y lo persigue; lo huele aunque esté escondido. Huye de la luz de los altares.
+  El copal lo aturde un momento; Hachi le ladra (y lo aturde) solo cuando ya está por alcanzar a Juan, así que la
+  persecución se ve. En la persecución final aparece 6,5 u detrás de Juan, dentro de la cámara, con un resplandor rojo.
+- **Momento clave:** en la neblina Hachi se adelanta y se pierde. Arriba espera el verdadero (con el paliacate y el
+  recuerdo del paliacate) y abajo el falso. Al final, el Nahual vuelve y persigue a Juan hasta las luces del pueblo.
+- **Ofrendas apagadas (retos de relacionar):** tres ofrendas cierran el paso con neblina espesa. Con E se abre el reto:
+  a la izquierda los conceptos y a la derecha las respuestas revueltas. Se relaciona en cualquier orden: W/S mueven la
+  selección, E toma el concepto y pasa a las respuestas, E otra vez relaciona; A/D cambian de columna. Hay que hacerlo
+  antes de que se consuma la veladora (se aviva con cada acierto). Un error o el tiempo agotado abren una **minipausa educativa** (el juego se detiene) que explica
+  la respuesta correcta y dice con qué concepto iba la elegida; cada fallo cuesta 8 s de petróleo. Encendida, la
+  ofrenda guarda la partida, cura y disipa la neblina.
+
+| Ofrenda | Contenido | Parejas | Tiempo por pareja |
+|---|---|---|---|
+| 1 | Elementos de la ofrenda y su significado | 4 | 12 s |
+| 2 | Elementos de la ofrenda y su significado | 5 | 10 s |
+| 3 | Peligros del Entremedio y cómo enfrentarlos | 5 | 9 s |
+
+**Más difícil que el Nivel 1:**
+- La luz global baja de 0,52 a 0,42.
+- Hay dos leyendas nuevas (4 Lechuzas, el Nahual dos veces) además de las Sombras.
+- Solo hay 2 latas y cada fallo cuesta petróleo.
+- Los retos dan cada vez menos tiempo y tienen más parejas.
+- Termina con una persecución con una Lechuza vigilando el camino.
+
+- **Mapa y retos:** `Assets/Niveles/Nivel2_Mapa.txt`, generado por `Tools/AssetGen/nivel2_mapa.py`. La leyenda de
+  caracteres está al inicio del script y los textos de los retos al final (`RETOS`), así que se pueden cambiar sin tocar
+  el código.
+- **Reconstruir:** menú **Senda de Ánimas → Construir Nivel 2** (solo esta escena y sus prefabs).
+- **Prueba:** `PruebaNivel2.Iniciar(carpeta)` recorre la Lechuza, los tres retos (aciertos, minipausa por error y por
+  tiempo), la muerte y reaparición en una ofrenda, los dos perros (engaño y elección correcta), la persecución final y
+  el resumen.
 
 ## Prólogo: La casa vacía
 
@@ -110,5 +151,6 @@ opción o poner `InicioEnMenu.JugarEscenaAbierta = true`, y al terminar volver a
 - `PruebaNivel1.Iniciar(carpeta)`: recorre las mecánicas del Nivel 1 (35 comprobaciones) y guarda capturas.
 - `PruebaLlorona.Iniciar()`: revisa la visión de La Llorona (de frente, a su altura y la luz del farol), la muerte en tierra y en el agua, el escondite bajo el agua y el copal inicial.
 - `PruebaPrologo.Iniciar(carpeta)`: juega el prólogo completo pulsando E en los diálogos y comprueba que al final se carga el Nivel 1.
-- `TecladoPrueba.Obtener()`: teclado virtual compartido por las tres pruebas. Funciona aunque el Editor no tenga el foco: si Unity desactivó el dispositivo al perder el foco, lo vuelve a crear.
+- `PruebaNivel2.Iniciar(carpeta)`: recorre el Nivel 2 (ver arriba) y guarda capturas.
+- `TecladoPrueba.Obtener()`: teclado virtual compartido por las pruebas. Funciona aunque el Editor no tenga el foco: si Unity desactivó el dispositivo al perder el foco, lo vuelve a crear.
 - Las pruebas esperan condiciones del juego (por ejemplo, «Hachi ya sigue a Juan» o «se cargó el Nivel 1») y no tiempos fijos, porque el guion corre en tiempo de juego y el Editor en segundo plano puede ir lento.

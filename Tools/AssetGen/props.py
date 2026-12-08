@@ -478,6 +478,38 @@ def lirios(c):
         c.ellipse(x, y, 3, 1.5, P["maguey"]); c.px(x, y - 1, P["papel_5"]); c.px(x + 1, y - 1, P["white"])
 
 
+
+def muro_neblina():
+    """Neblina espesa que cierra el paso en el Nivel 2 hasta encender la ofrenda (48x288 px = 1.5 x 9 u, sin contorno)."""
+    import numpy as np
+    from world import BAYER
+    w, h = 48, 288
+    rnd = np.random.default_rng(41)
+
+    def ruido(celda):
+        gw, gh = w // celda + 2, h // celda + 2
+        g = rnd.random((gh, gw))
+        ys, xs = np.mgrid[0:h, 0:w] / celda
+        x0, y0 = xs.astype(int), ys.astype(int)
+        fx, fy = xs - x0, ys - y0
+        fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+        a = g[y0, x0] * (1 - fx) + g[y0, x0 + 1] * fx
+        b = g[y0 + 1, x0] * (1 - fx) + g[y0 + 1, x0 + 1] * fx
+        return a * (1 - fy) + b * fy
+
+    n = ruido(16) * 0.55 + ruido(8) * 0.3 + ruido(4) * 0.15
+    c = Canvas(w, h)
+    for y in range(h):
+        alto = y / (h - 1)                       # 0 arriba, 1 al ras del suelo
+        for x in range(w):
+            centro = max(0.0, 1 - abs(x + 0.5 - w / 2) / (w / 2)) ** 0.6
+            v = centro * (0.45 + 0.55 * alto) * (0.55 + 0.75 * n[y, x])
+            if v > 0.12 + BAYER[y % 4, x % 4] * 0.3:
+                col = mix(P["fog"], P["fog_l"], min(1.0, v * 1.2))
+                c.px(x, y, col[:3] + (int(110 + 120 * min(1.0, v)),))
+    return c
+
+
 def build():
     REG.clear()
     one("Lata_Petroleo", lata, 12, 15, category="pickup", collider="trigger")
@@ -526,6 +558,7 @@ def build():
     anim("Juncos", juncos, 16, 16, 2, fps=2)
     one("Roca_Rio", roca_rio, 32, 22)
     one("Lirios_Agua", lirios, 24, 8)
+    strip("Muro_Neblina", [muro_neblina()], OUT, sorting="FrentePlano")
     fx("FX_Humo", p_humo, 8, 8, 4)
     fx("FX_Polvo", p_polvo, 4, 4, 3)
     fx("FX_Chispa", p_chispa, 2, 2, 1)

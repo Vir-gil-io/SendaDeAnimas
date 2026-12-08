@@ -1,0 +1,53 @@
+# Nivel 2 - El Monte de los Nahuales. Generado por Tools/AssetGen/nivel2_mapa.py (ver la leyenda ahi).
+# ancho=206 filas=13 suelo=9
+RR                                                                                                                                                                                                          RR
+RR                                                                                                                                                                                                          RR
+RR                                                                                                                                                                                                          RR
+RR                                                                                                                                                                                                          RR
+RR                                Z                                             Z                                                                  Z                                            Z           RR
+RR                                                                 C                                                    h2                                                                                  RR
+RR                                                            B  =====                                          ===========                                                                                 RR
+RR                                                           RRR       RRR                                    RR                                             B                                              RR
+RR  H?J  A C ? T p L x  ? g   RR p  g  T p g q   ?f o f W ?RRRRRR S   RRRRRR T m   m 1m q  L ? o f W  v E ?xRRRR      N       p  T    A ?  g  RR T   g  S p RR  g q T  ?f o f W X       P   x      x  vf vM RR
+##############################################################################################################################################################################################################
+##############################################################################################################################################################################################################
+##############################################################################################################################################################################################################
+##############################################################################################################################################################################################################
+@pistas
+El monte está más oscuro que el río. El farol (F) alumbra, pero aquí la luz te delata.
+¿Oyes un aleteo? La Lechuza caza lo que brilla: cuando chille, apaga el farol (F).
+Los magueyes te esconden (E). Escondido, la Lechuza no puede verte.
+Una ofrenda apagada cierra el paso. Pulsa E y relaciona cada elemento con su significado antes de que se consuma la veladora.
+En lo alto del cerro hay copal. Abajo, entre las rocas, acechan las Sombras.
+Otra ofrenda: más elementos y menos tiempo. Si te equivocas, lee bien la explicación.
+Dos perros negros te esperan entre la neblina... Rosita le amarró a Hachi un paliacate rojo.
+El copal (Q) aturde a cualquier leyenda cercana, también al Nahual. El ladrido de Hachi lo detiene un momento.
+La última ofrenda del monte: relaciona cada peligro con la forma de enfrentarlo.
+@persecucion
+¡El Nahual volvió por ti! ¡Corre hacia las luces del pueblo!
+@reto
+titulo=Ofrenda apagada
+instrucciones=Relaciona cada elemento de la ofrenda con su significado.
+segundos=12
+Cempasúchil | Su color y aroma guían a las ánimas | La flor de cempasúchil, naranja y muy olorosa, marca el camino para que las ánimas encuentren su ofrenda.
+Vaso de agua | Calma la sed del largo viaje | Las ánimas llegan cansadas y sedientas después de su viaje desde el más allá: el agua las refresca.
+Sal | Purifica y protege el alma | La sal se usa para purificar: protege al alma para que no se corrompa en su ida y vuelta.
+Veladora | Su luz alumbra el camino de regreso | La llama de la veladora es luz y guía: alumbra el camino de las ánimas y representa la fe y la esperanza.
+@reto
+titulo=Ofrenda apagada
+instrucciones=Relaciona cada elemento de la ofrenda con su significado.
+segundos=10
+Copal | Su humo aleja a los malos espíritus | El copal es una resina que se quema: su humo aromático limpia el lugar y aleja a los malos espíritus. Por eso aturde a las leyendas.
+Pan de muerto | Se comparte con quienes ya se fueron | El pan de muerto es una ofrenda de alimento: se comparte con las ánimas como muestra de cariño y generosidad.
+Papel picado | Representa el viento y la fiesta | El papel picado se mueve con el aire: representa el viento, uno de los cuatro elementos, y la alegría del reencuentro.
+Fotografía | Dice a quién se dedica la ofrenda | La foto muestra a quién está dedicada la ofrenda; por eso se coloca en el lugar más alto del altar.
+Calaverita de azúcar | Recuerda a la muerte con dulzura | Las calaveritas llevan el nombre de alguien: recuerdan que la muerte es parte de la vida y se celebra sin miedo.
+@reto
+titulo=Ofrenda de los caminantes
+instrucciones=Relaciona cada peligro del Entremedio con la forma de enfrentarlo.
+segundos=9
+La Llorona oye un ruido | Agáchate y avanza en silencio | La Llorona se guía por el oído: correr y chapotear se oye lejos. Agachado (C) no haces ruido.
+La Lechuza vuela en círculos | Apaga el farol hasta que se aleje | La Lechuza solo te encuentra por la luz: con el farol apagado (F) no puede verte.
+Dos perros negros iguales | Busca el paliacate rojo de Hachi | El Nahual imita a Hachi, pero no lleva el paliacate rojo que le amarró Rosita.
+Una Sombra te sujeta | Forcejea y espera el ladrido de Hachi | Pulsa salto o E rápido para soltarte; el ladrido de Hachi disipa a las Sombras.
+El Nahual te persigue | Corre a la luz de un altar | El Nahual no soporta la luz de los altares: al entrar en ella, huye.

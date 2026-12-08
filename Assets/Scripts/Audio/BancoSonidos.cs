@@ -16,7 +16,7 @@ namespace SendaDeAnimas
         public AudioClip stingerSusto, stingerMuerte, stingerRecuerdo, stingerNivelCompletado;
 
         [Header("Ambiente")]
-        public AudioClip ambViento, ambGrillos, ambRio, ambCasaVacia, relojTic;
+        public AudioClip ambViento, ambGrillos, ambRio, ambCasaVacia, relojTic, ambMonte;
 
         [Header("Juan")]
         public AudioClip[] pasosTierra, pasosAgua, pasosMadera, forcejeo;
@@ -35,6 +35,12 @@ namespace SendaDeAnimas
         [Header("La Llorona")]
         public AudioClip[] lamentos;
         public AudioClip lloronaGrito, lloronaLlantoLoop, lloronaAturdida, lloronaAtrapa;
+
+        [Header("La Lechuza")]
+        public AudioClip lechuzaAleteoLoop, lechuzaChillido, lechuzaPicada;
+
+        [Header("El Nahual")]
+        public AudioClip nahualLadridoFalso, nahualRevelacion, nahualGrunido;
 
         [Header("Sombras")]
         public AudioClip sombrasSusurrosLoop, sombraAgarrar, sombraDisipar;

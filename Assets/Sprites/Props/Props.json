@@ -798,6 +798,22 @@
    "sorting": "Props"
   },
   {
+   "name": "Muro_Neblina",
+   "path": "Assets/Sprites/Props/Muro_Neblina.png",
+   "w": 48,
+   "h": 288,
+   "frames": 1,
+   "fps": 0,
+   "category": "decor",
+   "collider": null,
+   "light": null,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "sorting": "FrentePlano"
+  },
+  {
    "name": "Escondite_JuncosSumergidos",
    "path": "Assets/Sprites/Props/Escondite_JuncosSumergidos.png",
    "w": 32,

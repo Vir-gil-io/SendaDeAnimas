@@ -14,9 +14,17 @@ namespace SendaDeAnimas
         public float duracion = 6f;
         [Tooltip("Persecución: la Llorona que aparece detrás de Juan.")]
         public LloronaIA llorona;
+        [Tooltip("Persecución: el Nahual que aparece detrás de Juan (en lugar de La Llorona).")]
+        public NahualIA nahual;
         public Vector2 aparicionRelativa = new Vector2(-9f, 0f);
-        [Tooltip("Evento: identificador que recibe PrologoDirector.")]
+        [Tooltip("Evento: identificador que reciben PrologoDirector y los guiones suscritos a AlEvento.")]
         public string evento;
+
+        /// <summary>Eventos de zona para los guiones de cada nivel (p. ej., la neblina del Nivel 2).</summary>
+        public static event System.Action<string> AlEvento;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Limpiar() { AlEvento = null; }
 
         bool _usado;
 
@@ -34,9 +42,10 @@ namespace SendaDeAnimas
                     Juego.I?.Hud?.Pista(texto, duracion);
                     break;
                 case Tipo.Persecucion:
-                    if (llorona == null) return;
+                    if (llorona == null && nahual == null) return;
                     _usado = true;
-                    llorona.ForzarPersecucion(juan.transform.position + (Vector3)aparicionRelativa);
+                    if (llorona != null) llorona.ForzarPersecucion(juan.transform.position + (Vector3)aparicionRelativa);
+                    if (nahual != null) nahual.ForzarPersecucion(juan.transform.position + (Vector3)aparicionRelativa);
                     AudioJuego.I.Sfx(AudioJuego.B.stingerSusto, null, 0.8f);
                     if (!string.IsNullOrEmpty(texto)) Juego.I?.Hud?.Pista(texto, duracion);
                     break;
@@ -47,6 +56,7 @@ namespace SendaDeAnimas
                 case Tipo.Evento:
                     _usado = true;
                     if (PrologoDirector.I != null) PrologoDirector.I.Evento(evento);
+                    AlEvento?.Invoke(evento);
                     break;
             }
         }
