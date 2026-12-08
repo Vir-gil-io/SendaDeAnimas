@@ -39,6 +39,7 @@ namespace SendaDeAnimas
 
         public bool Completa { get; private set; }
         public string accionPendiente = "Encender la ofrenda";
+        protected virtual string MensajeCompleta => "La ofrenda está completa: su luz disipa la neblina. Partida guardada.";
 
         float _intensidadLuz = 1f;
 
@@ -92,14 +93,21 @@ namespace SendaDeAnimas
         public override void Interactuar(JuanControlador juan)
         {
             if (Completa) { base.Interactuar(juan); return; }
-            var ui = Juego.I != null && Juego.I.Hud != null ? Juego.I.Hud.GetComponent<RetoUI>() : null;
-            if (ui == null) { Debug.LogWarning("El HUD no tiene RetoUI: la ofrenda se enciende sin reto."); Completar(juan); return; }
             if (zona) zona.enabled = true;            // mientras se arma la ofrenda, las ánimas protegen a Juan
             if (luz) { luz.enabled = true; luz.intensity = _intensidadLuz * 0.35f; }
-            ui.Iniciar(this, juan);
+            if (!AbrirReto(juan)) { Debug.LogWarning("El HUD no tiene la interfaz del reto: la ofrenda se enciende sin reto."); Completar(juan); }
         }
 
-        public override bool Disponible(JuanControlador juan) => base.Disponible(juan) && !RetoUI.Activo;
+        /// <summary>Abre la interfaz del reto. Devuelve falso si el HUD no la tiene.</summary>
+        protected virtual bool AbrirReto(JuanControlador juan)
+        {
+            var ui = Juego.I != null && Juego.I.Hud != null ? Juego.I.Hud.GetComponent<RetoUI>() : null;
+            if (ui == null) return false;
+            ui.Iniciar(this, juan);
+            return true;
+        }
+
+        public override bool Disponible(JuanControlador juan) => base.Disponible(juan) && !RetoUI.Activo && !SecuenciaUI.Activo;
 
         /// <summary>RetoUI avisa que se relacionaron todas las parejas.</summary>
         public void Completar(JuanControlador juan)
@@ -109,7 +117,7 @@ namespace SendaDeAnimas
             Encender(true);
             AudioJuego.I.Sfx(AudioJuego.B.farolEncender, transform.position, 0.9f);
             base.Interactuar(juan);                      // rezar: guarda la partida y cura
-            Juego.I?.Hud?.Mensaje("La ofrenda está completa: su luz disipa la neblina. Partida guardada.");
+            Juego.I?.Hud?.Mensaje(MensajeCompleta);
         }
     }
 }

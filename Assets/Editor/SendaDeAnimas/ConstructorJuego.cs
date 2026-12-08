@@ -47,6 +47,8 @@ namespace SendaDeAnimas.EditorTools
             Paso("Prólogo", ConstruirPrologo);
             Paso("Prefabs del Nivel 2", CrearPrefabsNivel2);
             Paso("Nivel 2", ConstruirNivel2);
+            Paso("Prefabs del Nivel 3", CrearPrefabsNivel3);
+            Paso("Nivel 3", ConstruirNivel3);
             Paso("Menú principal", ConstruirMenu);
             Paso("Build Settings", ConfigurarBuild);
             AssetDatabase.SaveAssets();
@@ -122,6 +124,9 @@ namespace SendaDeAnimas.EditorTools
             b.ambMonte = C("Amb_Monte_Loop");
             b.lechuzaAleteoLoop = C("Lechuza_Aleteo_Loop"); b.lechuzaChillido = C("Lechuza_Chillido"); b.lechuzaPicada = C("Lechuza_Picada");
             b.nahualLadridoFalso = C("Nahual_Ladrido_Falso"); b.nahualRevelacion = C("Nahual_Revelacion"); b.nahualGrunido = C("Nahual_Grunido");
+            b.charroCascosLoop = C("Charro_Cascos_Loop"); b.charroRisa = C("Charro_Risa"); b.charroEspuelas = C("Charro_Espuelas");
+            b.musicaCantina = C("Musica_Cantina"); b.musicaCantinaDistorsionada = C("Musica_Cantina_Distorsionada"); b.musicaFinFiestaEterna = C("Musica_FinalFiestaEterna");
+            b.ambCantina = C("Amb_Cantina_Loop"); b.ambFiesta = C("Amb_Pueblo_Fiesta_Lejana_Loop");
             b.pasosTierra = Cs("Paso_Tierra", 4); b.pasosAgua = Cs("Paso_Agua", 4); b.pasosMadera = Cs("Paso_Madera", 4); b.forcejeo = Cs("Forcejeo", 3);
             b.salto = C("Salto"); b.aterrizaje = C("Aterrizaje"); b.agacharse = C("Agacharse_Ropa"); b.respiracionLoop = C("Respiracion_Agitada_Loop");
             b.contenerRespiracion = C("Contener_Respiracion"); b.jadeo = C("Jadeo_Soltar_Aire"); b.latidosLoop = C("Latidos_Loop"); b.latidosRapidosLoop = C("Latidos_Rapidos_Loop");
@@ -1156,11 +1161,12 @@ namespace SendaDeAnimas.EditorTools
                 new EditorBuildSettingsScene($"Assets/Scenes/{Escenas.Prologo}.unity", true),
                 new EditorBuildSettingsScene($"Assets/Scenes/{Escenas.Nivel1}.unity", true),
                 new EditorBuildSettingsScene($"Assets/Scenes/{Escenas.Nivel2}.unity", true),
+                new EditorBuildSettingsScene($"Assets/Scenes/{Escenas.Nivel3}.unity", true),
             };
             foreach (var s in EditorBuildSettings.scenes)
                 if (!escenas.Any(e => e.path == s.path)) { s.enabled = false; escenas.Add(s); }
             EditorBuildSettings.scenes = escenas.ToArray();
-            return "MenuPrincipal (0), Prologo_LaCasaVacia (1), Nivel1_RioDeLasLagrimas (2) y Nivel2_MonteDeLosNahuales (3)";
+            return "MenuPrincipal (0), Prologo_LaCasaVacia (1), Nivel1_RioDeLasLagrimas (2), Nivel2_MonteDeLosNahuales (3) y Nivel3_PuebloFiestaEterna (4)";
         }
     }
 }

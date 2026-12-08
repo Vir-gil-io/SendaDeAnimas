@@ -276,7 +276,7 @@ namespace SendaDeAnimas
             Aviso(null);
             if (panelFin == null) return;
             panelFin.SetActive(true);
-            finTitulo.text = $"Nivel {r.numero} completado\n{r.nombre}";
+            finTitulo.text = !string.IsNullOrEmpty(r.titulo) ? r.titulo : $"Nivel {r.numero} completado\n{r.nombre}";
             finResumen.text = r.Texto();
             Fundido(1f, 0f, 1f);
             // con siguiente nivel: Continuar, Menú principal y Jugar de nuevo; sin él, solo los dos últimos
@@ -307,6 +307,12 @@ namespace SendaDeAnimas
         public int latas, latasTotal, copal, copalTotal, copalUsado, tragos, botellasTotal, caidas;
         public int voluntadInicial, voluntadRecuerdos, voluntadTragos, voluntadFinal;
         public int retos, retosTotal, retosAciertos, retosFallos;
+        public string titulo, nombreAciertos = "Parejas";
+        public bool mostrarTiempo;
+        public float segundos, segundosSecuencias;
+
+        /// <summary>Minutos y segundos (m:ss).</summary>
+        public static string Reloj(float s) { int t = Mathf.Max(0, Mathf.RoundToInt(s)); return $"{t / 60}:{t % 60:00}"; }
 
         const string Oro = "#FFC24A", Verde = "#9BD37A", Rojo = "#E0736A";
         const string Sep = "   ·   ";
@@ -331,7 +337,10 @@ namespace SendaDeAnimas
             otros.Add(caidas == 0 ? "Sin caídas" : caidas == 1 ? "Caíste 1 vez" : $"Caíste {caidas} veces");
             sb.Append(string.Join(Sep, otros)).Append('\n');
             if (retosTotal > 0)
-                sb.Append($"Ofrendas encendidas: {retos}/{retosTotal}{Sep}Parejas: {retosAciertos} aciertos, {retosFallos} " + (retosFallos == 1 ? "fallo" : "fallos")).Append('\n');
+                sb.Append($"Ofrendas encendidas: {retos}/{retosTotal}{Sep}{nombreAciertos}: {retosAciertos} aciertos, {retosFallos} " + (retosFallos == 1 ? "fallo" : "fallos")).Append('\n');
+            if (mostrarTiempo)
+                sb.Append($"<color=#B8B2A6>Tiempo en el nivel: {Reloj(segundos)}" + (segundosSecuencias > 0 ? $" (ordenando secuencias: {Reloj(segundosSecuencias)})" : "") +
+                          " · solo como dato, no afecta nada</color>").Append('\n');
             sb.Append('\n');
 
             // la Voluntad término a término: siempre suma exactamente el valor final

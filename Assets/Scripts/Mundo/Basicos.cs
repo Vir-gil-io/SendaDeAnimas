@@ -33,7 +33,7 @@ namespace SendaDeAnimas
     /// <summary>Lo que vuelve a su estado inicial cuando Juan reaparece en un altar.</summary>
     public interface IReiniciable { void Reiniciar(); }
 
-    public enum CausaMuerte { Llorona, Sombras, Lechuza, Nahual }
+    public enum CausaMuerte { Llorona, Sombras, Lechuza, Nahual, Charro }
 
     /// <summary>Registros globales simples para que los sistemas se encuentren sin búsquedas costosas.</summary>
     public static class Registro

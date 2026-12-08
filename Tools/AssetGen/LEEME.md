@@ -133,6 +133,38 @@ La Lechuza caza la luz del farol. Al terminar el Nivel 1, «Continuar» carga es
   tiempo), la muerte y reaparición en una ofrenda, los dos perros (engaño y elección correcta), la persecución final y
   el resumen.
 
+## Nivel 3: El Pueblo de la Fiesta Eterna
+
+Juan atraviesa la kermés y la calle del pueblo hasta la cantina, donde el Charro Negro le ofrece la última copa.
+Hay muchas Sombras y botellas por todas partes. Los recuerdos son el nacimiento de Rosita, el anillo empeñado y la
+canción de cuna.
+
+- **Ofrendas apagadas (retos de ordenar secuencias):** tres ofrendas cierran el paso con neblina espesa. Con E se abre
+  el reto: a la izquierda los pasos revueltos y a la derecha la secuencia que se va armando. W/S eligen el paso que
+  sigue y E lo coloca. **No hay temporizador:** el mundo se detiene mientras Juan piensa y equivocarse no cuesta nada.
+  Si un paso no puede ir donde se puso, la retroalimentación explica qué lo hace posible (su causa o requisito); al
+  segundo intento fallido en el mismo lugar da una pista más clara. Al terminar se muestra la cadena completa y lo que
+  enseña.
+- **El tiempo** se registra solo como dato informativo en el resumen del fin del nivel (tiempo total y tiempo
+  ordenando secuencias).
+- **El Charro Negro:** en la barra ofrece la última copa (`CharroOferta` + `OfertaUI`). Aceptarla basta con una
+  pulsación y lleva al final **Fiesta eterna**. Rechazarla exige mantener E: 1 s con Voluntad 100 y hasta 4 s con
+  Voluntad 0, mientras la mano tiembla. Si la rechaza, el Charro vuelve a caballo (`CharroJinete`) y lo persigue hasta
+  el Puente del Alba. Es una secuencia guiada: va a 4,6 u/s (Juan corre a 5,5) y correr no agota la estamina. Si lo
+  alcanza, Juan reaparece en el altar de afuera y la persecución se repite. Al cruzar el puente: final **Amanecer**.
+
+| Ofrenda | Tipo de secuencia | Pasos |
+|---|---|---|
+| 1. La siembra del maíz | Proceso (cada paso prepara el siguiente) | 4 |
+| 2. La cadena de la copa | Causas y efectos | 5 |
+| 3. El camino de regreso | Proceso para dejar el vicio | 6 |
+
+- **Mapa y secuencias:** `Assets/Niveles/Nivel3_Mapa.txt`, generado por `Tools/AssetGen/nivel3_mapa.py`. La leyenda
+  está al inicio del script y las secuencias al final (`SECUENCIAS`, en el orden correcto, cada paso con su «porqué»).
+- **Reconstruir:** menú **Senda de Ánimas → Construir Nivel 3**.
+- **Prueba:** `PruebaNivel3.Iniciar(carpeta)` (secuencias, oferta rechazada, persecución y final bueno) y
+  `PruebaNivel3.IniciarFinalMalo()` (aceptar la copa).
+
 ## Prólogo: La casa vacía
 
 Es la primera escena del juego («Nueva partida» empieza aquí). Narra la historia del GDD (2.1): Juan despierta solo en su casa, examina la mesa, el reloj detenido, el cuadro y la ventana, y sale al rancho vacío. Ahí se reencuentra con Hachi, ve a la primera Sombra, encuentra un altar y el recuerdo de su boda, y llega al río. Al terminar se guarda la partida y se carga el Nivel 1.
@@ -152,5 +184,6 @@ opción o poner `InicioEnMenu.JugarEscenaAbierta = true`, y al terminar volver a
 - `PruebaLlorona.Iniciar()`: revisa la visión de La Llorona (de frente, a su altura y la luz del farol), la muerte en tierra y en el agua, el escondite bajo el agua y el copal inicial.
 - `PruebaPrologo.Iniciar(carpeta)`: juega el prólogo completo pulsando E en los diálogos y comprueba que al final se carga el Nivel 1.
 - `PruebaNivel2.Iniciar(carpeta)`: recorre el Nivel 2 (ver arriba) y guarda capturas.
+- `PruebaNivel3.Iniciar(carpeta)` e `IniciarFinalMalo()`: recorren el Nivel 3 y sus dos finales (ver arriba).
 - `TecladoPrueba.Obtener()`: teclado virtual compartido por las pruebas. Funciona aunque el Editor no tenga el foco: si Unity desactivó el dispositivo al perder el foco, lo vuelve a crear.
 - Las pruebas esperan condiciones del juego (por ejemplo, «Hachi ya sigue a Juan» o «se cargó el Nivel 1») y no tiempos fijos, porque el guion corre en tiempo de juego y el Editor en segundo plano puede ir lento.

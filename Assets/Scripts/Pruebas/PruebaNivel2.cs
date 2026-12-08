@@ -404,7 +404,7 @@ namespace SendaDeAnimas.Pruebas
             Ok(resumen.Contains("Ofrendas encendidas: 3/3"), "el resumen cuenta las ofrendas encendidas");
             Ok(resumen.Contains($"{d.nivel.retosAciertos} aciertos") && resumen.Contains($"{d.nivel.retosFallos} fallos"), "y los aciertos y fallos de las parejas");
             Ok(resumen.Contains("Recuerdos de este nivel: 1/2"), "y los recuerdos de este nivel (1/2: el paliacate)");
-            Ok(Juego.I.Hud.botonFinSiguiente == null || !Juego.I.Hud.botonFinSiguiente.gameObject.activeSelf, "sin Nivel 3 todavía, no se ofrece «Continuar»");
+            Ok(Juego.I.Hud.botonFinSiguiente != null && Juego.I.Hud.botonFinSiguiente.gameObject.activeSelf && Juego.I.siguienteEscena == Escenas.Nivel3, "se ofrece «Continuar» al Nivel 3");
             Ok(LechuzaIA.Todas.Count == 0 && NahualIA.Todas.Count == 0, "al terminar se retiran las Lechuzas y el Nahual");
             yield return Captura("09_fin");
             Terminada = true;

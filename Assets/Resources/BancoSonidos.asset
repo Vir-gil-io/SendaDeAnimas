@@ -110,6 +110,14 @@ MonoBehaviour:
   nahualLadridoFalso: {fileID: 8300000, guid: b695722e3d56dfe4c97847b912240932, type: 3}
   nahualRevelacion: {fileID: 8300000, guid: 08a68ea00fbad6f4c90412b43119a841, type: 3}
   nahualGrunido: {fileID: 8300000, guid: 14c81b1047e097a418d68f9baae9fc15, type: 3}
+  charroCascosLoop: {fileID: 8300000, guid: da8c191c43987e641baf20fbef20348f, type: 3}
+  charroRisa: {fileID: 8300000, guid: 47324f8cae0fa084d980ac7ac488c7ab, type: 3}
+  charroEspuelas: {fileID: 8300000, guid: cd462a12158fc0a41aa15898e1396790, type: 3}
+  musicaCantina: {fileID: 8300000, guid: be79e268f03c3a34daaaefe1c7a78c87, type: 3}
+  musicaCantinaDistorsionada: {fileID: 8300000, guid: 245821e63e24f8f40817a8b1672aa048, type: 3}
+  musicaFinFiestaEterna: {fileID: 8300000, guid: 6cd163bf59ffdbd4a850daf18151e7c4, type: 3}
+  ambCantina: {fileID: 8300000, guid: f47fefe981c60214390d9c0eec22c5a2, type: 3}
+  ambFiesta: {fileID: 8300000, guid: 5c69cf3cdd14776439a9196725d99ac7, type: 3}
   sombrasSusurrosLoop: {fileID: 8300000, guid: 10b3b31a3c8bb6649a48b74fc33bb846, type: 3}
   sombraAgarrar: {fileID: 8300000, guid: 72203cf4880b5d540a42623470c87611, type: 3}
   sombraDisipar: {fileID: 8300000, guid: 556589b6c8dad9f40a06adcb677be693, type: 3}
