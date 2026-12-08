@@ -56,6 +56,8 @@ namespace SendaDeAnimas
         public bool Invulnerable => Time.time < _invulnerableHasta || _estado == Estado.Muerto || _estado == Estado.Bloqueado;
         public bool EnZonaSegura => ZonaSegura.Dentro(transform.position);
         public float Estamina { get; private set; }
+        /// <summary>Durante la persecución del Charro Negro (secuencia guiada) correr no agota la estamina.</summary>
+        public bool Adrenalina { get; set; }
         public float Estamina01 => estaminaMax > 0 ? Estamina / estaminaMax : 1f;
         public bool Agotado => _agotado;
         public bool Corriendo => _corriendo;
@@ -179,7 +181,7 @@ namespace SendaDeAnimas
             _corriendo = moviendo && !_agachado && Controles.Correr.IsPressed() && !_agotado && Estamina > 0f;
             if (_corriendo)
             {
-                Estamina -= Time.deltaTime;
+                if (!Adrenalina) Estamina -= Time.deltaTime;
                 _ultimaCarrera = Time.time;
                 if (Estamina <= 0f) { Estamina = 0f; _agotado = true; }
             }
@@ -253,7 +255,7 @@ namespace SendaDeAnimas
         {
             float objetivo = (Estamina < 1.5f && _estado == Estado.Normal) || Herido ? 0.55f : 0f;
             if (_respiracion != null) _respiracion.volume = Mathf.MoveTowards(_respiracion.volume, objetivo, Time.deltaTime);
-            bool peligro = _estado == Estado.Escondido && (LloronaIA.AlgunaCerca(transform.position, 7f) || LechuzaIA.AlgunaCerca(transform.position, 7f) || NahualIA.AlgunaCerca(transform.position, 7f));
+            bool peligro = _estado == Estado.Escondido && (LloronaIA.AlgunaCerca(transform.position, 7f) || LechuzaIA.AlgunaCerca(transform.position, 7f) || NahualIA.AlgunaCerca(transform.position, 7f) || CharroJinete.AlgunoCerca(transform.position, 9f));
             var clip = NecesitaContener ? AudioJuego.B?.latidosRapidosLoop : AudioJuego.B?.latidosLoop;
             if (_latidos != null)
             {

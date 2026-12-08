@@ -389,8 +389,8 @@ namespace SendaDeAnimas.EditorTools
             var juego = new GameObject("Juego").AddComponent<Juego>();
             juego.nombreNivel = "El Monte de los Nahuales";
             juego.numeroNivel = 2;
-            juego.textoFinal = "Juan cruza el cerro. Allá abajo, el pueblo está de fiesta y una música de banda lo llama...\nContinuará en el Nivel 3: El Pueblo de la Fiesta Eterna.";
-            juego.siguienteEscena = "";
+            juego.textoFinal = "Juan cruza el cerro. Allá abajo, el pueblo está de fiesta y una música de banda lo llama...";
+            juego.siguienteEscena = Escenas.Nivel3;
             juego.altarInicial = altarInicial;
             juego.camara = seg;
             juego.volumenHerido = vHerido; juego.volumenEbrio = vEbrio; juego.volumenRecuerdo = vRecuerdo;
@@ -401,6 +401,7 @@ namespace SendaDeAnimas.EditorTools
             seg.objetivo = juan != null ? juan.transform : null;
             if (juan != null) cam.transform.position = new Vector3(juan.transform.position.x + 7.5f, 2, -10);
             juego.Hud = ConstruirHUD();
+            CompletarHUD(juego.Hud);                       // botón «Continuar» del final, hacia el Nivel 3
             CrearRetoUI(juego.Hud);
             CrearEventSystem();
 

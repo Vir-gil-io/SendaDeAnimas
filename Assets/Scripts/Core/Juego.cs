@@ -42,6 +42,19 @@ namespace SendaDeAnimas
         public AudioClip[] ambienteEscena = new AudioClip[0];
         [Tooltip("Petróleo mínimo del farol al entrar al nivel (s).")]
         public float combustibleMinimo = 0f;
+        [Tooltip("Música de calma del nivel (vacío: la del Entremedio).")]
+        public AudioClip musicaCalma;
+        [Tooltip("Mostrar en el resumen final el tiempo jugado (solo como dato informativo).")]
+        public bool mostrarTiempo;
+        [Tooltip("Nombre de los aciertos en el resumen («Parejas», «Pasos»...).")]
+        public string nombreAciertos = "Parejas";
+
+        [Header("Finales (último nivel)")]
+        [Tooltip("Llegar a la meta lleva al final bueno; aceptar la copa del Charro, al malo.")]
+        public bool conFinales;
+        public Sprite ilustracionFinalBueno, ilustracionFinalMalo;
+        public string tituloFinalBueno = "Amanecer", tituloFinalMalo = "Fiesta eterna";
+        [TextArea] public string textoFinalBueno, textoFinalMalo;
 
         Altar _ultimoAltar;
         Vector3 _puntoReaparicion;
@@ -88,7 +101,7 @@ namespace SendaDeAnimas
             var b = AudioJuego.B;
             if (audioPorDefecto)
             {
-                AudioJuego.I.Musica(b.musicaEntremedio, 2.5f, 0.7f);
+                AudioJuego.I.Musica(musicaCalma != null ? musicaCalma : b.musicaEntremedio, 2.5f, 0.7f);
                 if (ambienteEscena != null && ambienteEscena.Length > 0) AudioJuego.I.Ambiente(ambienteEscena);
                 else AudioJuego.I.Ambiente(b.ambRio, b.ambGrillos, b.ambViento);
                 Hud?.Fundido(1f, 0f, 1.5f);
@@ -99,15 +112,27 @@ namespace SendaDeAnimas
 
         void Update()
         {
-            if (Controles.Pausa.WasPressedThisFrame() && !_secuencia && !RetoUI.EnMinipausa) AlternarPausa();
+            if (Controles.Pausa.WasPressedThisFrame() && !_secuencia && !RetoUI.EnMinipausa && !SecuenciaUI.Activo && !OfertaUI.Activo) AlternarPausa();
+
+            // tiempo del nivel: solo un dato informativo para el resumen final (no presiona al jugador)
+            if (!Pausado && !_secuencia)
+            {
+                var dn = DatosPartida.Actual.nivel;
+                if (dn != null)
+                {
+                    dn.segundos += Time.unscaledDeltaTime;
+                    if (SecuenciaUI.Activo) dn.segundosSecuencias += Time.unscaledDeltaTime;
+                }
+            }
 
             // música adaptativa según la amenaza de las leyendas
-            int amenaza = Mathf.Max(LloronaIA.NivelAmenaza(), Mathf.Max(LechuzaIA.NivelAmenaza(), NahualIA.NivelAmenaza()));
+            int amenaza = Mathf.Max(Mathf.Max(LloronaIA.NivelAmenaza(), CharroJinete.NivelAmenaza()), Mathf.Max(LechuzaIA.NivelAmenaza(), NahualIA.NivelAmenaza()));
+            if (OfertaUI.Activo || CharroOferta.AlgunaEnCurso) amenaza = _amenazaPrevia;
             if (musicaAdaptativa && amenaza != _amenazaPrevia && !_secuencia)
             {
                 _amenazaPrevia = amenaza;
                 var b = AudioJuego.B;
-                AudioJuego.I.Musica(amenaza == 2 ? b.musicaPersecucion : amenaza == 1 ? b.musicaTension : b.musicaEntremedio,
+                AudioJuego.I.Musica(amenaza == 2 ? b.musicaPersecucion : amenaza == 1 ? b.musicaTension : (musicaCalma != null ? musicaCalma : b.musicaEntremedio),
                                     amenaza == 2 ? 0.6f : 2f, amenaza == 2 ? 0.85f : 0.7f);
             }
 
@@ -120,6 +145,9 @@ namespace SendaDeAnimas
             if (volumenEbrio) volumenEbrio.weight = _pesoEbrio * (0.75f + 0.25f * Mathf.Sin(Time.time * 1.3f));
             if (volumenRecuerdo) volumenRecuerdo.weight = _pesoRecuerdo;
         }
+
+        /// <summary>Vuelve a elegir la música según la amenaza actual (tras una escena guionizada).</summary>
+        public void ReanudarMusica() { _amenazaPrevia = -1; }
 
         // ------------------------------------------------------------------ eventos de Juan
         public void AlHerir() { Hud?.Mensaje("Estás herido: busca un altar para descansar."); }
@@ -183,6 +211,7 @@ namespace SendaDeAnimas
                 case CausaMuerte.Llorona: return "La Llorona te arrastró al río...";
                 case CausaMuerte.Lechuza: return "La Lechuza cayó sobre ti desde la oscuridad...";
                 case CausaMuerte.Nahual: return "El Nahual te alcanzó entre la neblina...";
+                case CausaMuerte.Charro: return "El Charro Negro te alcanzó: su fiesta no deja ir a nadie...";
                 default: return "Las Sombras te arrastraron a la oscuridad...";
             }
         }
@@ -265,15 +294,29 @@ namespace SendaDeAnimas
         public void CompletarNivel()
         {
             if (_secuencia) return;
-            StartCoroutine(SecuenciaFin());
+            StartCoroutine(SecuenciaFin(conFinales ? 1 : 0));
         }
 
-        IEnumerator SecuenciaFin()
+        /// <summary>Juan aceptó la última copa: final «Fiesta eterna».</summary>
+        public void FinalMalo()
         {
+            if (_secuencia) return;
+            StartCoroutine(SecuenciaFin(2));
+        }
+
+        /// <summary>Final con el que terminó la partida: 0 ninguno, 1 bueno (Amanecer), 2 malo (Fiesta eterna).</summary>
+        public int FinalAlcanzado { get; private set; }
+
+        IEnumerator SecuenciaFin(int final = 0)
+        {
+            FinalAlcanzado = final;
             _secuencia = true;
             JuanControlador.I?.Bloquear(true);
             var d = DatosPartida.Actual;
+            foreach (var c in CharroJinete.Todas.ToArray()) c.Detener();
             var resumen = Resumen();
+            if (final == 1) resumen.titulo = $"Final: {tituloFinalBueno}\n{nombreNivel}";
+            if (final == 2) resumen.titulo = $"Final: {tituloFinalMalo}\n{nombreNivel}";
             if (numeroNivel == 1) d.nivel1Completado = true;
             d.ultimoAltar = "";
             // «Continuar» en el menú lleva al siguiente nivel; si no hay más, la partida queda terminada
@@ -289,6 +332,18 @@ namespace SendaDeAnimas
             foreach (var l in LloronaIA.Todas.ToArray()) l.gameObject.SetActive(false);
             foreach (var l in LechuzaIA.Todas.ToArray()) l.gameObject.SetActive(false);
             foreach (var n in NahualIA.Todas.ToArray()) n.gameObject.SetActive(false);
+            foreach (var c in CharroJinete.Todas.ToArray()) c.gameObject.SetActive(false);
+            foreach (var s in SombraIA.Todas.ToArray()) s.gameObject.SetActive(false);
+            if (final != 0)
+            {
+                // la escena del final: una ilustración con su texto (y su música) antes del resumen
+                bool bueno = final == 1;
+                AudioJuego.I.Musica(bueno ? AudioJuego.B.musicaFinAmanecer : AudioJuego.B.musicaFinFiestaEterna, 2f, 0.75f);
+                yield return Hud.MostrarRecuerdo(bueno ? ilustracionFinalBueno : ilustracionFinalMalo,
+                                                 bueno ? tituloFinalBueno : tituloFinalMalo, bueno ? textoFinalBueno : textoFinalMalo);
+                Hud?.MostrarFinNivel(resumen);
+                yield break;
+            }
             AudioJuego.I.Musica(AudioJuego.B.musicaCancionCuna, 2f, 0.6f);
             Hud?.MostrarFinNivel(resumen);
         }
@@ -319,6 +374,8 @@ namespace SendaDeAnimas
                 retos = n.retosCompletados, retosTotal = FindObjectsByType<OfrendaReto>(FindObjectsInactive.Include).Length,
                 retosAciertos = n.retosAciertos, retosFallos = n.retosFallos,
                 epilogo = textoFinal,
+                nombreAciertos = nombreAciertos,
+                mostrarTiempo = mostrarTiempo, segundos = n.segundos, segundosSecuencias = n.segundosSecuencias,
             };
         }
     }

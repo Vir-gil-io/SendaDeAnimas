@@ -42,6 +42,10 @@ namespace SendaDeAnimas
         [Header("El Nahual")]
         public AudioClip nahualLadridoFalso, nahualRevelacion, nahualGrunido;
 
+        [Header("El Charro Negro y el pueblo")]
+        public AudioClip charroCascosLoop, charroRisa, charroEspuelas;
+        public AudioClip musicaCantina, musicaCantinaDistorsionada, musicaFinFiestaEterna, ambCantina, ambFiesta;
+
         [Header("Sombras")]
         public AudioClip sombrasSusurrosLoop, sombraAgarrar, sombraDisipar;
 

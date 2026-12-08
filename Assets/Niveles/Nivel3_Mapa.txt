@@ -1,0 +1,58 @@
+# Nivel 3 - El Pueblo de la Fiesta Eterna. Generado por Tools/AssetGen/nivel3_mapa.py (ver la leyenda ahi).
+# ancho=200 filas=13 suelo=9
+RR                                                                                                                                                                                                    RR
+RR                                                                                                                                                                                                    RR
+RR                                                                                                                                                                                                    RR
+RR                                                                                                                                                                                                    RR
+RR               t           t                                       t                                                                                                                                RR
+RR                                  1 c                                          2                      n                                                                                             RR
+RR                                ======                 w                  =========                                     w                                                                           RR
+RR                               R                              B          R                                                          y                                                               RR
+RR  H?J  A v?  k   B r ? S k  B RR S     d C ?f o f W  L  S  r RRR k  S ? RR   S      r Bu ?f o f W  A ?  u  es S B es 3?  B ?v o v W   O Q b u  A ?  P     R   x   RR  v   R  f     v    f   v   a M RR
+##########################################################################################################KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK###################################UUUUUUUUUUUUUUUUUUU###
+##################################################################################################################################################################################                   ###
+##################################################################################################################################################################################                   ###
+##################################################################################################################################################################################                   ###
+@pistas
+El pueblo está de fiesta, pero no hay nadie. La música viene de la cantina, al final de la calle.
+Botellas por todas partes: cada trago calma, pero baja tu Voluntad. Al final la vas a necesitar.
+La kermés está llena de Sombras. Los barriles te esconden (E) y el ladrido de Hachi las espanta.
+Una ofrenda apagada cierra la calle. Aquí no hay prisa: ordena los pasos pensando qué hace posible cada uno.
+Sobre los techos brilla algo que Juan perdió hace mucho. Sube por las paredes de adobe.
+Otra ofrenda: una cadena de causas y efectos. Cada paso es consecuencia del anterior.
+La cantina. Reza en el altar antes de entrar: lo que sigue no tiene vuelta atrás.
+Entre la música de la cantina se oye una canción de cuna...
+La última ofrenda: el camino de regreso a casa. ¿Qué tiene que pasar primero?
+¡Corre al Puente del Alba! El Charro Negro no puede cruzarlo.
+@persecucion
+¡El Charro Negro viene a caballo! ¡Corre al Puente del Alba!
+@fondo adobe 14 44 5
+@fondo adobe 54 90 5
+@fondo madera 106 142 6
+@secuencia
+titulo=La siembra del maíz
+instrucciones=Ordena los pasos de la siembra. Piensa qué necesita cada paso para poder hacerse.
+conclusion=Un proceso tiene orden porque cada paso prepara el siguiente: sin tierra floja no hay surco, sin surco no hay siembra y sin siembra no hay cosecha.
+Barbechar: aflojar la tierra | es lo primero; la tierra dura se afloja con el arado antes de cualquier otra cosa.
+Abrir los surcos | los surcos se trazan en tierra ya aflojada; en tierra dura el arado no entra.
+Sembrar con las primeras lluvias | la semilla va dentro de un surco y necesita la humedad de las lluvias para germinar.
+Cosechar las mazorcas secas | solo se cosecha lo que se sembró y maduró; la mazorca tarda meses en crecer y secarse.
+@secuencia
+titulo=La cadena de la copa
+instrucciones=Ordena la cadena de causas y efectos: cada paso es consecuencia del anterior.
+conclusion=Causa y efecto: una sola decisión desata una cadena. Para cortarla, lo más fácil es no dar el primer paso.
+Juan acepta «solo una copa» | todo empieza con una decisión pequeña que parece inofensiva.
+Una copa lleva a otra | la segunda copa llega porque ya aceptó la primera; después cuesta más decir que no.
+Se gasta el dinero de la semana | el dinero se acaba porque las copas se siguen pidiendo una tras otra.
+Empeña el anillo de bodas | lo empeña porque ya no le queda dinero y quiere seguir bebiendo.
+Lupe y Rosita lo esperan con miedo | es el último efecto: la familia sufre por todo lo que pasó antes.
+@secuencia
+titulo=El camino de regreso
+instrucciones=Ordena los pasos para dejar el vicio y volver a casa. Pregúntate qué hace posible cada paso.
+conclusion=Dejar un vicio también es un proceso: no se salta al final. Primero se reconoce, luego se pide ayuda y después se sostiene el cambio, un día a la vez.
+Reconocer que tiene un problema | nadie busca una salida si antes no reconoce que está atrapado.
+Pedir ayuda a su familia | pedir ayuda solo es posible después de aceptar que hay un problema.
+Alejarse de la cantina | con el apoyo de su familia ya tiene fuerzas para apartarse de lo que lo tienta.
+Buscar un grupo de apoyo | lejos de la cantina, necesita a otros que vivieron lo mismo para no recaer.
+Mantenerse firme un día a la vez | la constancia llega después de tener ayuda: cada día sin beber se apoya en lo anterior.
+Recuperar la confianza de su familia | la confianza se recupera al final, con muchos días cumpliendo su palabra.

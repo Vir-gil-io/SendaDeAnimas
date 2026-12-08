@@ -20,6 +20,8 @@ namespace SendaDeAnimas
         public bool contenidoTerminado;
         [Tooltip("Ofrendas (retos de relacionar) ya completadas; se conservan al reaparecer y al continuar la partida.")]
         public List<string> retosSuperados = new List<string>();
+        [Tooltip("Juan ya rechazó la última copa del Charro Negro (la oferta no se repite al reaparecer).")]
+        public bool charroRechazado;
         [Tooltip("Lo que pasó en el nivel en curso, para el resumen final. Se guarda con la partida.")]
         public EstadisticasNivel nivel = new EstadisticasNivel();
 
@@ -86,6 +88,8 @@ namespace SendaDeAnimas
         public int voluntadRecuerdos, voluntadTragos;      // cambios aplicados (ya con el tope de 0 a 100)
         public int tragos, latas, copalRecogido, copalUsado, caidas;
         public int retosAciertos, retosFallos, retosCompletados;
+        [Tooltip("Solo informativo: tiempo jugado en el nivel y tiempo ordenando secuencias (s).")]
+        public float segundos, segundosSecuencias;
     }
 
     static class ArregloExt
@@ -99,5 +103,6 @@ namespace SendaDeAnimas
         public const string Prologo = "Prologo_LaCasaVacia";
         public const string Nivel1 = "Nivel1_RioDeLasLagrimas";
         public const string Nivel2 = "Nivel2_MonteDeLosNahuales";
+        public const string Nivel3 = "Nivel3_PuebloFiestaEterna";
     }
 }

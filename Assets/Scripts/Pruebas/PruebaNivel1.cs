@@ -83,6 +83,9 @@ namespace SendaDeAnimas.Pruebas
             Ok(j.transform.position.x - x0 > 1.5f, $"D mueve a Juan ({x0:0.0} → {j.transform.position.x:0.0})");
 
             // ---- 1a. Estamina: correr la gasta, la barra aparece y se recupera poco a poco tras un respiro
+            // (Juan corre hacia la Llorona del primer vado: se desactivan para que no lo alcancen a media prueba)
+            var lloronas = LloronaIA.Todas.ToList();
+            foreach (var l in lloronas) l.enabled = false;               // que no interfieran
             for (float t = 0; t < 1.5f; t += Time.deltaTime) { InputSystem.QueueStateEvent(kb, new KeyboardState(Key.D, Key.LeftShift)); InputSystem.Update(); yield return null; }
             InputSystem.QueueStateEvent(kb, new KeyboardState()); InputSystem.Update();
             float e0 = j.Estamina01;
@@ -96,8 +99,6 @@ namespace SendaDeAnimas.Pruebas
             Ok(Mathf.Abs(e1 - e0) < 0.01f && e2 > e1 + 0.1f && e2 < 1f, $"tras un respiro, la estamina se recupera poco a poco ({e0:0.00} → {e1:0.00} → {e2:0.00})");
 
             // ---- 1b. Hachi busca suelo firme: no se mete al agua detrás de Juan y lo sigue a las plataformas
-            var lloronas = LloronaIA.Todas.ToList();
-            foreach (var l in lloronas) l.enabled = false;               // que no interfieran
             var h = HachiIA.I;
             Mover(new Vector3(36.6f, 0f, 0));                             // orilla derecha del primer vado, de espaldas al agua
             h.transform.position = new Vector3(38.2f, 0.2f, 0);
