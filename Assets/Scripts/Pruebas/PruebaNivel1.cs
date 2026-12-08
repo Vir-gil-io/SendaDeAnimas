@@ -82,6 +82,19 @@ namespace SendaDeAnimas.Pruebas
             InputSystem.QueueStateEvent(kb, new KeyboardState()); InputSystem.Update();
             Ok(j.transform.position.x - x0 > 1.5f, $"D mueve a Juan ({x0:0.0} → {j.transform.position.x:0.0})");
 
+            // ---- 1a. Estamina: correr la gasta, la barra aparece y se recupera poco a poco tras un respiro
+            for (float t = 0; t < 1.5f; t += Time.deltaTime) { InputSystem.QueueStateEvent(kb, new KeyboardState(Key.D, Key.LeftShift)); InputSystem.Update(); yield return null; }
+            InputSystem.QueueStateEvent(kb, new KeyboardState()); InputSystem.Update();
+            float e0 = j.Estamina01;
+            yield return new WaitForSeconds(0.3f);
+            float e1 = j.Estamina01;
+            Ok(e0 < 0.75f && Juego.I.Hud.barraEstamina != null && Juego.I.Hud.barraEstamina.alpha > 0.5f && Mathf.Abs(Juego.I.Hud.estaminaRelleno.fillAmount - e1) < 0.02f,
+               $"correr gasta estamina y la barra la muestra ({e0:0.00}, barra {Juego.I.Hud.estaminaRelleno?.fillAmount:0.00})");
+            yield return Captura("01a_estamina");
+            yield return new WaitForSeconds(1.5f);
+            float e2 = j.Estamina01;
+            Ok(Mathf.Abs(e1 - e0) < 0.01f && e2 > e1 + 0.1f && e2 < 1f, $"tras un respiro, la estamina se recupera poco a poco ({e0:0.00} → {e1:0.00} → {e2:0.00})");
+
             // ---- 1b. Hachi busca suelo firme: no se mete al agua detrás de Juan y lo sigue a las plataformas
             var lloronas = LloronaIA.Todas.ToList();
             foreach (var l in lloronas) l.enabled = false;               // que no interfieran
@@ -132,6 +145,12 @@ namespace SendaDeAnimas.Pruebas
             Ok(j.NecesitaContener, "con La Llorona cerca, el carrizal pide contener la respiración");
             Ok(!j.Herido || !j.Muerto, "escondido, La Llorona no lo atrapa");
             yield return Captura("04_escondido_respiracion");
+            // sin contener la respiración, la oye y viene a buscar, pero termina de buscar y se va (no se queda encima)
+            limite = Time.time + 16f;
+            while (Time.time < limite && !(llo.EstadoActual == LloronaIA.Estado.Patrulla && Mathf.Abs(llo.Posicion.x - j.transform.position.x) > 2.5f))
+                yield return null;
+            Ok(j.Escondido && llo.EstadoActual == LloronaIA.Estado.Patrulla && Mathf.Abs(llo.Posicion.x - j.transform.position.x) > 2.5f,
+               $"la Llorona deja de buscar en el escondite y se aleja ({llo.EstadoActual}, a {Mathf.Abs(llo.Posicion.x - j.transform.position.x):0.0} u)");
             j.SalirEscondite();
             yield return new WaitForSeconds(2.2f);
 
@@ -160,6 +179,10 @@ namespace SendaDeAnimas.Pruebas
             while (sombra.EstadoActual != SombraIA.Estado.Disipada && Time.time < limite) yield return null;
             Ok(sombra.EstadoActual == SombraIA.Estado.Disipada, $"el ladrido de Hachi disipa a la Sombra (recarga {HachiIA.I.RecargaRestante01:0.00})");
             yield return new WaitForSeconds(2f);
+            var hud = Juego.I.Hud;
+            float esperado = 1f - HachiIA.I.RecargaRestante01;
+            Ok(hud.paliacateRelleno != null && !HachiIA.I.LadridoListo && esperado < 0.9f && Mathf.Abs(hud.paliacateRelleno.fillAmount - esperado) < 0.05f,
+               $"el paliacate se llena al ritmo de la recarga del ladrido ({hud.paliacateRelleno?.fillAmount:0.00} de 1, recarga {esperado:0.00})");
             Ok(!j.Muerto, "Juan sigue vivo después de las Sombras");
 
             // ---- 6. Tentación
@@ -220,6 +243,21 @@ namespace SendaDeAnimas.Pruebas
             yield return new WaitForSecondsRealtime(5f);
             Ok(Juego.I.Hud.panelFin.activeSelf, "la puerta del molino completa el nivel");
             yield return Captura("12_fin");
+
+            // ---- 12. Resumen dinámico y silencio al final
+            var resumen = Juego.I.Hud.finResumen.text;
+            var dp = DatosPartida.Actual;
+            var est = dp.nivel;
+            Log("resumen: " + resumen.Replace("\n", " | "));
+            Ok(resumen.Contains("Recuerdos de este nivel: 1/2"), "el resumen cuenta solo los recuerdos de este nivel (1/2)");
+            Ok(resumen.Contains("bebiste 1 de "), "el resumen cuenta las botellas bebidas");
+            Ok(est.voluntadInicial + est.voluntadRecuerdos + est.voluntadTragos == dp.voluntad
+               && resumen.Contains("+10 por recuerdos") && resumen.Contains("-15 por tragos") && resumen.Contains($"= <color=#FFC24A>{dp.voluntad}</color>"),
+               $"la Voluntad se desglosa y cuadra ({est.voluntadInicial} {est.voluntadRecuerdos:+0;-0} {est.voluntadTragos:+0;-0} = {dp.voluntad})");
+            AudioJuego.B.mixer.GetFloat("VolVoces", out float voces);
+            AudioJuego.B.mixer.GetFloat("VolAmbiente", out float ambiente);
+            Ok(voces <= -79f && ambiente <= -79f && LloronaIA.Todas.Count == 0,
+               $"al terminar solo queda la música (voces {voces:0} dB, ambiente {ambiente:0} dB, lloronas activas {LloronaIA.Todas.Count})");
             Log("errores de consola: ver consola del Editor");
             Terminada = true;
         }

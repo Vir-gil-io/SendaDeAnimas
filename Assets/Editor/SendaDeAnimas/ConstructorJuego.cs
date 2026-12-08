@@ -908,6 +908,39 @@ namespace SendaDeAnimas.EditorTools
         }
 
         // ------------------------------------------------------------------ HUD del nivel
+        /// <summary>
+        /// Agrega al HUD (si aún no los tiene) la barra de estamina sobre los iconos y el relleno del paliacate que se
+        /// llena con la recarga del ladrido. Sirve también para actualizar escenas ya construidas.
+        /// </summary>
+        public static string CompletarHUD(HUD hud)
+        {
+            var cv = hud.transform;
+            Vector2 abIzq = Vector2.zero, centro = new Vector2(0.5f, 0.5f);
+            var hechos = new List<string>();
+            if (hud.paliacateRelleno == null && hud.paliacate != null)
+            {
+                var pal = UIFab.Imagen("PaliacateRelleno", cv, UIFab.S("HUD_Paliacate"), abIzq, hud.paliacate.rectTransform.anchoredPosition);
+                pal.type = Image.Type.Filled; pal.fillMethod = Image.FillMethod.Vertical; pal.fillOrigin = (int)Image.OriginVertical.Bottom;
+                pal.transform.SetSiblingIndex(hud.paliacate.transform.GetSiblingIndex() + 1);
+                hud.paliacate.sprite = UIFab.S("HUD_Paliacate_Recarga");
+                hud.paliacateRelleno = pal;
+                hechos.Add("paliacate");
+            }
+            if (hud.barraEstamina == null)
+            {
+                var marco = UIFab.Imagen("Estamina", cv, UIFab.S("HUD_Respiracion_Marco"), abIzq, new Vector2(50, 28), new Vector2(50, 6), Image.Type.Sliced);
+                var rel = UIFab.Imagen("Relleno", marco.transform, UIFab.S("HUD_Estamina_Relleno"), centro, Vector2.zero, new Vector2(48, 4));
+                rel.type = Image.Type.Filled; rel.fillMethod = Image.FillMethod.Horizontal; rel.fillOrigin = (int)Image.OriginHorizontal.Left;
+                rel.color = new Color(1f, 0.85f, 0.45f);
+                var grupo = marco.gameObject.AddComponent<CanvasGroup>();
+                grupo.alpha = 0f; grupo.interactable = false; grupo.blocksRaycasts = false;
+                hud.barraEstamina = grupo; hud.estaminaRelleno = rel;
+                hechos.Add("estamina");
+            }
+            EditorUtility.SetDirty(hud);
+            return hechos.Count > 0 ? string.Join(", ", hechos) : "ya estaba completo";
+        }
+
         static HUD ConstruirHUD()
         {
             var cv = CrearCanvas("HUD", 10).transform;
@@ -925,6 +958,7 @@ namespace SendaDeAnimas.EditorTools
             hud.copalLleno = UIFab.S("HUD_Copal"); hud.copalVacio = UIFab.S("HUD_Copal_Vacio");
             hud.paliacate = UIFab.Imagen("Paliacate", cv, UIFab.S("HUD_Paliacate"), abIzq, new Vector2(64, 14));
             hud.paliacateListo = UIFab.S("HUD_Paliacate"); hud.paliacateRecarga = UIFab.S("HUD_Paliacate_Recarga");
+            CompletarHUD(hud);
 
             // barra de respiración
             var barra = UIFab.Imagen("Respiracion", cv, UIFab.S("HUD_Respiracion_Marco"), abajo, new Vector2(0, 62), new Vector2(60, 8), Image.Type.Sliced);
@@ -977,11 +1011,12 @@ namespace SendaDeAnimas.EditorTools
 
             // fin del nivel
             var fin = UIFab.Fondo("FinNivel", cv, new Color(0.03f, 0.03f, 0.05f, 1f));
-            UIFab.Imagen("Logo", fin.transform, UIFab.S("Logo_SendaDeAnimas"), centro, new Vector2(0, 100));
-            hud.finTitulo = UIFab.Texto("Titulo", fin.transform, "", centro, new Vector2(0, 60), new Vector2(400, 30), 11, TextAlignmentOptions.Center, new Color(1f, 0.76f, 0.29f));
-            hud.finResumen = UIFab.Texto("Resumen", fin.transform, "", centro, new Vector2(0, 2), new Vector2(380, 80), 11);
-            hud.botonFinMenu = UIFab.Boton("Menu", fin.transform, "Menú principal", centro, new Vector2(0, -64));
-            hud.botonFinRepetir = UIFab.Boton("Repetir", fin.transform, "Jugar de nuevo", centro, new Vector2(0, -86));
+            UIFab.Imagen("Logo", fin.transform, UIFab.S("Logo_SendaDeAnimas"), centro, new Vector2(0, 108));
+            hud.finTitulo = UIFab.Texto("Titulo", fin.transform, "", centro, new Vector2(0, 70), new Vector2(400, 30), 11, TextAlignmentOptions.Center, new Color(1f, 0.76f, 0.29f));
+            // resumen dinámico (ResumenNivel): hasta 8 renglones
+            hud.finResumen = UIFab.Texto("Resumen", fin.transform, "", centro, new Vector2(0, -4), new Vector2(450, 104), 11);
+            hud.botonFinMenu = UIFab.Boton("Menu", fin.transform, "Menú principal", centro, new Vector2(0, -72));
+            hud.botonFinRepetir = UIFab.Boton("Repetir", fin.transform, "Jugar de nuevo", centro, new Vector2(0, -94));
             UIFab.NavegacionVertical(hud.botonFinMenu, hud.botonFinRepetir);
             hud.panelFin = fin.gameObject;
 

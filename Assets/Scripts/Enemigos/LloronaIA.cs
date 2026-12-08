@@ -50,6 +50,7 @@ namespace SendaDeAnimas
         int _sentido = 1;
         string _animActual;
         bool _guionizada;           // persecución guionizada: oye los pasos de Juan aunque no lo vea
+        float _revisadoX, _revisadoHasta = -99f;     // último lugar que buscó sin encontrar nada
 
         void Awake()
         {
@@ -96,6 +97,7 @@ namespace SendaDeAnimas
             limiteIzq = _limIzq0; limiteDer = _limDer0;
             _animActual = null;
             _guionizada = false;
+            _revisadoHasta = -99f;
             if (activaAlInicio) Cambiar(Estado.Patrulla); else Cambiar(Estado.Inactiva);
             _objetivoX = limiteDer;
         }
@@ -131,6 +133,11 @@ namespace SendaDeAnimas
         {
             if (_estado == Estado.Aturdida || _estado == Estado.Inactiva || _estado == Estado.Golpeando || _estado == Estado.Persecucion) return;
             float d = Vector2.Distance(origen, transform.position);
+            // si ya está buscando justo ahí, el mismo ruido no alarga la búsqueda (p. ej., la respiración de Juan escondido):
+            // termina de buscar y se va, en vez de quedarse encima del escondite para siempre
+            if (_estado == Estado.Busqueda && Mathf.Abs(origen.x - _objetivoX) < 1.2f) return;
+            // un ruido leve donde acaba de buscar sin encontrar nada tampoco la hace volver enseguida
+            if (radio < 3f && Time.time < _revisadoHasta && Mathf.Abs(origen.x - _revisadoX) < 1.5f) return;
             if (d <= Mathf.Min(radio, oidoMax))
             {
                 _objetivoX = origen.x;
@@ -203,7 +210,12 @@ namespace SendaDeAnimas
                     vel = Mathf.Abs(transform.position.x - _objetivoX) > 0.3f ? velBusqueda : 0;
                     if (vel == 0 && _timer > 1.5f && Mathf.Repeat(_timer, 2f) < Time.deltaTime) { _sentido = -_sentido; _sr.flipX = _sentido < 0; }
                     if (PercibeJuan(j)) Cambiar(Estado.Persecucion);
-                    else if (_timer > duracionBusqueda) { _objetivoX = Mathf.Clamp(transform.position.x, limiteIzq, limiteDer); Cambiar(Estado.Patrulla); }
+                    else if (_timer > duracionBusqueda)
+                    {
+                        _revisadoX = _objetivoX; _revisadoHasta = Time.time + 12f;
+                        _objetivoX = Mathf.Clamp(transform.position.x, limiteIzq, limiteDer);
+                        Cambiar(Estado.Patrulla);
+                    }
                     break;
                 case Estado.Aturdida:
                     if (_timer > _duracionAturdida) Cambiar(Estado.Busqueda);

@@ -30,6 +30,7 @@ namespace SendaDeAnimas
         }
 
         public static BancoSonidos B => BancoSonidos.Instancia;
+        public static bool HayInstancia => _instancia != null;
 
         readonly List<AudioSource> _pool = new List<AudioSource>();
         AudioSource _musA, _musB, _musActiva;
@@ -167,6 +168,34 @@ namespace SendaDeAnimas
         }
 
         public static float VolumenGuardado(string parametro) => PlayerPrefs.GetFloat("Senda." + parametro, 0.8f);
+
+        static readonly string[] GruposEscena = { "VolEfectos", "VolAmbiente", "VolVoces" };
+        Coroutine _acallar;
+
+        /// <summary>
+        /// Desvanece los efectos, las voces (La Llorona, las Sombras, Juan) y el ambiente para que solo se oiga la música
+        /// y la interfaz; con <c>false</c> los devuelve al volumen que el jugador eligió. No cambia lo guardado en Opciones.
+        /// </summary>
+        public void AcallarEscena(bool acallar, float fundido = 1.5f)
+        {
+            if (_acallar != null) { StopCoroutine(_acallar); _acallar = null; }
+            if (B == null || B.mixer == null) return;
+            if (acallar) _acallar = StartCoroutine(FundirGruposEscena(fundido));
+            else foreach (var p in GruposEscena) B.mixer.SetFloat(p, ADecibeles(VolumenGuardado(p)));
+        }
+
+        IEnumerator FundirGruposEscena(float t)
+        {
+            for (float e = 0; e < t; e += Time.unscaledDeltaTime)
+            {
+                foreach (var p in GruposEscena) B.mixer.SetFloat(p, ADecibeles(VolumenGuardado(p) * (1f - e / t)));
+                yield return null;
+            }
+            foreach (var p in GruposEscena) B.mixer.SetFloat(p, -80f);
+            foreach (var s in _pool) s.Stop();
+            Ambiente();
+            _acallar = null;
+        }
 
         void AplicarVolumenesGuardados()
         {

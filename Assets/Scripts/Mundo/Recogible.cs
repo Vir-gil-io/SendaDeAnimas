@@ -54,6 +54,7 @@ namespace SendaDeAnimas
             {
                 if (DatosPartida.Actual.copal >= 2) { Juego.I?.Hud?.Mensaje("No puedes cargar más copal."); return; }
                 DatosPartida.Actual.copal++;
+                DatosPartida.Actual.nivel.copalRecogido++;
                 AudioJuego.I.Sfx(AudioJuego.B.recogerCopal, transform.position);
                 if (!_copalExplicado)
                 {
@@ -65,6 +66,7 @@ namespace SendaDeAnimas
             else
             {
                 if (juan.farol != null) juan.farol.Recargar(45f);
+                DatosPartida.Actual.nivel.latas++;
                 AudioJuego.I.Sfx(AudioJuego.B.recogerLata, transform.position);
                 Juego.I?.Hud?.Mensaje("+45 s de petróleo para el farol.");
             }
@@ -85,7 +87,7 @@ namespace SendaDeAnimas
                 juan.Recoger();
                 AudioJuego.I.Sfx(AudioJuego.B.recogerRecuerdo, transform.position);
                 var d = DatosPartida.Actual;
-                if (!d.recuerdosObtenidos.Contains(idRecuerdo)) { d.recuerdosObtenidos.Add(idRecuerdo); d.SumarVoluntad(10); }
+                if (!d.recuerdosObtenidos.Contains(idRecuerdo)) { d.recuerdosObtenidos.Add(idRecuerdo); d.nivel.voluntadRecuerdos += d.SumarVoluntad(10); }
                 Juego.I?.MostrarRecuerdo(this);
                 Tomar();
             }

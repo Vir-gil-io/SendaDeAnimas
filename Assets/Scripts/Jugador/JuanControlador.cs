@@ -25,6 +25,12 @@ namespace SendaDeAnimas
         [Header("Estamina (4 s de carrera, 6 s de recarga)")]
         public float estaminaMax = 4f;
         public float recargaCompleta = 6f;
+        [Tooltip("Segundos de respiro tras dejar de correr antes de que la estamina empiece a recuperarse.")]
+        public float retrasoRecarga = 0.6f;
+
+        [Header("Respiración en los escondites")]
+        [Tooltip("Segundos que Juan aguanta la respiración (más que una pasada de patrulla de La Llorona).")]
+        public float aguanteRespiracion = 10f;
 
         [Header("Radios de ruido (unidades)")]
         public float ruidoCaminar = 2f, ruidoCorrer = 6f, ruidoAgua = 8f, ruidoAguaAgachado = 4f, ruidoAterrizar = 3f, ruidoJadeo = 5f;
@@ -50,6 +56,9 @@ namespace SendaDeAnimas
         public bool Invulnerable => Time.time < _invulnerableHasta || _estado == Estado.Muerto || _estado == Estado.Bloqueado;
         public bool EnZonaSegura => ZonaSegura.Dentro(transform.position);
         public float Estamina { get; private set; }
+        public float Estamina01 => estaminaMax > 0 ? Estamina / estaminaMax : 1f;
+        public bool Agotado => _agotado;
+        public bool Corriendo => _corriendo;
         public int Direccion { get; private set; } = 1;
         public Escondite EsconditeActual { get; private set; }
         public float Respiracion01 { get; private set; } = 1f;
@@ -64,7 +73,7 @@ namespace SendaDeAnimas
         SpriteRenderer _sr;
         Vector2 _tamNormal, _offNormal;
         bool _enSuelo, _agachado, _corriendo, _agotado;
-        float _coyote, _bufferSalto, _timerPaso, _ocupadoHasta, _invulnerableHasta, _ebrioHasta, _vyPrevia;
+        float _coyote, _bufferSalto, _timerPaso, _ocupadoHasta, _invulnerableHasta, _ebrioHasta, _vyPrevia, _ultimaCarrera = -99f;
         int _enAgua;
         Collider2D _sueloActual;
         readonly List<Interactuable> _cercanos = new List<Interactuable>();
@@ -171,9 +180,11 @@ namespace SendaDeAnimas
             if (_corriendo)
             {
                 Estamina -= Time.deltaTime;
+                _ultimaCarrera = Time.time;
                 if (Estamina <= 0f) { Estamina = 0f; _agotado = true; }
             }
-            else Estamina = Mathf.Min(estaminaMax, Estamina + estaminaMax / recargaCompleta * Time.deltaTime);
+            else if (Time.time - _ultimaCarrera > retrasoRecarga)      // se recupera poco a poco tras un respiro
+                Estamina = Mathf.Min(estaminaMax, Estamina + estaminaMax / recargaCompleta * Time.deltaTime);
 
             // salto corto con tolerancia
             if (Controles.Saltar.WasPressedThisFrame()) _bufferSalto = 0.12f; else _bufferSalto -= Time.deltaTime;
@@ -341,7 +352,7 @@ namespace SendaDeAnimas
             {
                 if (ContieneRespiracion)
                 {
-                    Respiracion01 -= Time.deltaTime / 7f;
+                    Respiracion01 -= Time.deltaTime / aguanteRespiracion;
                     if (Respiracion01 <= 0f) Jadear();
                 }
                 else
@@ -512,8 +523,9 @@ namespace SendaDeAnimas
             AudioJuego.I.Sfx(AudioJuego.B.beber, transform.position, 0.9f);
             yield return new WaitForSeconds(0.6f);
             var d = DatosPartida.Actual;
-            d.SumarVoluntad(-15);
+            d.nivel.voluntadTragos += d.SumarVoluntad(-15);
             d.tragosAceptados++;
+            d.nivel.tragos++;
             Estamina = estaminaMax;
             _ebrioHasta = Time.time + 25f;
             Juego.I?.AlBeber(25f);
@@ -525,6 +537,7 @@ namespace SendaDeAnimas
             var d = DatosPartida.Actual;
             if (d.copal <= 0) { AudioJuego.I.Ui(AudioJuego.B.uiAtras); return; }
             d.copal--;
+            d.nivel.copalUsado++;
             AudioJuego.I.Sfx(AudioJuego.B.copalUsar, transform.position);
             if (fxCopal != null) Instantiate(fxCopal, transform.position + Vector3.up * 0.6f, Quaternion.identity);
             foreach (var a in Registro.Aturdibles.ToArray())

@@ -170,10 +170,24 @@ def bano():
     c = Canvas(SW, SH)
     sky_band(c, P["dusk_4"], P["paper_d"], 80)
     c.rect(0, 80, SW - 1, SH - 1, P["dirt"])
-    c.rect(96, 98, 150, 118, P["metal"]); c.hline(96, 150, 98, P["metal_l"])               # tina
-    dog(c, 124, 104, head="high", mouth=1, paliacate=False)
-    for x in range(98, 150, 5):
-        c.ellipse(x, 98, 3, 2, P["foam"])
+    # tina de lámina: cuerpo claro con contorno, aros y sombra oscuros para que destaque sobre la tierra en sepia
+    c.ellipse(123, 120, 34, 3, P["dirt_dd"])                                                # sombra en el suelo
+    c.ellipse(123, 99, 29, 4, P["dirt_dd"]); c.ellipse(123, 99, 27, 3, P["water_dd"])      # boca de la tina y agua
+    dog(c, 124, 100, head="high", mouth=1, paliacate=False)
+    cuerpo = [(94, 100), (152, 100), (147, 119), (99, 119)]
+    c.poly(cuerpo, P["paper_d"])
+    for x in range(102, 148, 7):                                                            # costillas de la lámina
+        c.line(x, 102, x + (1 if x > 123 else -1), 117, P["metal_l"], 1)
+    for y in (104, 114):                                                                    # aros
+        c.hline(95 + (y - 100) // 4, 151 - (y - 100) // 4, y, P["metal"])
+    c.line(94, 100, 99, 119, P["dirt_dd"], 1); c.line(152, 100, 147, 119, P["dirt_dd"], 1)  # contorno
+    c.hline(99, 147, 119, P["dirt_dd"])
+    c.hline(92, 154, 100, P["paper"]); c.hline(93, 153, 101, P["dirt_dd"])                 # borde
+    c.rect(90, 99, 92, 102, P["dirt_dd"]); c.rect(154, 99, 156, 102, P["dirt_dd"])          # asas
+    for x in range(97, 151, 6):                                                             # espuma sobre el borde
+        c.ellipse(x, 98, 3, 2, P["paper"])
+    for x, y in ((108, 92), (139, 90), (131, 94)):                                          # burbujas
+        c.ellipse(x, y, 1, 1, P["paper"])
     person(c, JUAN, 80, 124, dict(hip=(15, 38), shoulder=(18, 27), ff=(20, 45), bf=(10, 45), fh=(26, 34), bh=(24, 35), lantern=False))
     rt = Canvas(24, 32)
     draw_human(rt, ROSITA, Pose(hip=(11, 20), shoulder=(12, 13), ff=(13, 30), bf=(10, 30), fh=(15, 6), bh=(14, 7), lantern=False, look="up"))

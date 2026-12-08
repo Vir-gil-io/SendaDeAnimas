@@ -66,6 +66,12 @@ def hud():
         f.vline(x, 0, 5, mix(P["foam"], P["water_l"], x / 47))
     f.hline(0, 47, 0, P["white"])
     save("HUD_Respiracion_Relleno", f, border=[1, 1, 1, 1])
+    # relleno de la estamina: casi blanco para teñirlo desde el HUD (ámbar, rojo al agotarse)
+    s = Canvas(48, 6)
+    for x in range(48):
+        s.vline(x, 0, 5, mix(P["paper_d"], P["white"], x / 47))
+    s.hline(0, 47, 0, P["white"])
+    save("HUD_Estamina_Relleno", s, border=[1, 1, 1, 1])
     # aviso de interacción y de forcejeo
     c = Canvas(14, 14)
     c.ellipse(7, 7, 6, 6, P["paper"]); c.ellipse(7, 7, 5, 5, P["night_2"]); c.outline()

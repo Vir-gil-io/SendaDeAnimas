@@ -19,8 +19,13 @@ namespace SendaDeAnimas
         public Sprite copalLleno, copalVacio;
         public Image paliacate;
         public Sprite paliacateListo, paliacateRecarga;
+        [Tooltip("Paliacate encendido sobre el apagado: se llena de abajo hacia arriba mientras recarga el ladrido.")]
+        public Image paliacateRelleno;
         public GameObject barraRespiracion;
         public Image respiracionRelleno;
+        [Tooltip("Barra de estamina: aparece al correr o al recuperarse y se desvanece cuando está llena.")]
+        public CanvasGroup barraEstamina;
+        public Image estaminaRelleno;
 
         [Header("Avisos")]
         public GameObject aviso;
@@ -45,6 +50,8 @@ namespace SendaDeAnimas
 
         Coroutine _pista, _mensaje, _fundido;
         string _avisoActual;
+        bool _ladridoListo = true;
+        float _pulsoPaliacate, _estaminaVisibleHasta;
 
         void Start()
         {
@@ -54,6 +61,7 @@ namespace SendaDeAnimas
             if (panelControles) panelControles.SetActive(false);
             if (panelFin) panelFin.SetActive(false);
             if (aviso) aviso.SetActive(false);
+            if (barraEstamina) barraEstamina.alpha = 0f;
             if (pista) pista.text = "";
             if (mensaje) mensaje.text = "";
             botonReanudar?.onClick.AddListener(() => Juego.I.Pausar(false));
@@ -81,8 +89,36 @@ namespace SendaDeAnimas
             if (paliacate && HachiIA.I != null)
             {
                 bool listo = HachiIA.I.LadridoListo;
-                paliacate.sprite = listo ? paliacateListo : paliacateRecarga;
-                paliacate.color = listo ? Color.white : new Color(1, 1, 1, 0.5f + 0.5f * (1 - HachiIA.I.RecargaRestante01));
+                if (paliacateRelleno)
+                {
+                    // el paliacate apagado de fondo y el rojo llenándose encima, al ritmo exacto de la recarga
+                    paliacate.sprite = paliacateRecarga;
+                    paliacate.color = Color.white;
+                    paliacateRelleno.fillAmount = 1f - HachiIA.I.RecargaRestante01;
+                    if (listo && !_ladridoListo) _pulsoPaliacate = 1f;          // pequeño latido al quedar listo
+                    _pulsoPaliacate = Mathf.MoveTowards(_pulsoPaliacate, 0f, Time.unscaledDeltaTime * 3f);
+                    float s = 1f + 0.25f * Mathf.Sin(_pulsoPaliacate * Mathf.PI);
+                    paliacate.rectTransform.localScale = paliacateRelleno.rectTransform.localScale = new Vector3(s, s, 1f);
+                }
+                else
+                {
+                    paliacate.sprite = listo ? paliacateListo : paliacateRecarga;
+                    paliacate.color = listo ? Color.white : new Color(1, 1, 1, 0.5f + 0.5f * (1 - HachiIA.I.RecargaRestante01));
+                }
+                _ladridoListo = listo;
+            }
+            if (barraEstamina && j != null)
+            {
+                float e = j.Estamina01;
+                if (estaminaRelleno)
+                {
+                    estaminaRelleno.fillAmount = e;
+                    // ámbar normal, rojo cuando Juan quedó agotado y aún no puede volver a correr
+                    estaminaRelleno.color = j.Agotado ? new Color(0.88f, 0.36f, 0.3f) : Color.Lerp(new Color(0.95f, 0.55f, 0.25f), new Color(1f, 0.85f, 0.45f), e);
+                }
+                if (e < 0.999f || j.Corriendo) _estaminaVisibleHasta = Time.time + 1.2f;
+                float alfa = Time.time < _estaminaVisibleHasta ? 1f : 0f;
+                barraEstamina.alpha = Mathf.MoveTowards(barraEstamina.alpha, alfa, Time.unscaledDeltaTime * 3f);
             }
             if (barraRespiracion && j != null)
             {
@@ -232,15 +268,60 @@ namespace SendaDeAnimas
             EventSystem.current?.SetSelectedGameObject(si ? botonVolverControles.gameObject : botonControles.gameObject);
         }
 
-        public void MostrarFinNivel(string nombre, int recuerdos, int total, int tragos, int voluntad)
+        public void MostrarFinNivel(ResumenNivel r)
         {
             Aviso(null);
             if (panelFin == null) return;
             panelFin.SetActive(true);
-            finTitulo.text = $"Nivel 1 completado\n{nombre}";
-            finResumen.text = $"Recuerdos recuperados: {recuerdos}/{total}\nTragos aceptados: {tragos}\nVoluntad: {voluntad}\n\nJuan llega al viejo molino. Más allá, el monte espera...\nContinuará en el Nivel 2: El Monte de los Nahuales.";
+            finTitulo.text = $"Nivel {r.numero} completado\n{r.nombre}";
+            finResumen.text = r.Texto();
             Fundido(1f, 0f, 1f);
             EventSystem.current?.SetSelectedGameObject(botonFinMenu.gameObject);
+        }
+    }
+
+    /// <summary>Resumen del nivel terminado, armado con lo que de verdad pasó en la partida.</summary>
+    public class ResumenNivel
+    {
+        public int numero;
+        public string nombre, epilogo;
+        public int recuerdos, recuerdosTotal, recuerdosSenda;
+        public int latas, latasTotal, copal, copalTotal, copalUsado, tragos, botellasTotal, caidas;
+        public int voluntadInicial, voluntadRecuerdos, voluntadTragos, voluntadFinal;
+
+        const string Oro = "#FFC24A", Verde = "#9BD37A", Rojo = "#E0736A";
+        const string Sep = "   ·   ";
+
+        static string ConSigno(int v) => v.ToString("+0;-0");
+
+        public string Texto()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append($"Recuerdos de este nivel: {recuerdos}/{recuerdosTotal}");
+            if (recuerdosSenda != recuerdos) sb.Append($"{Sep}En toda la senda: {recuerdosSenda}");
+            sb.Append('\n');
+
+            var objetos = new System.Collections.Generic.List<string>();
+            if (latasTotal > 0) objetos.Add($"Latas de petróleo: {latas}/{latasTotal}");
+            if (copalTotal > 0) objetos.Add($"Copal: {copal}/{copalTotal}" + (copalUsado > 0 ? $" (usaste {copalUsado})" : copal > 0 ? " (sin usar)" : ""));
+            if (objetos.Count > 0) sb.Append(string.Join(Sep, objetos)).Append('\n');
+
+            var otros = new System.Collections.Generic.List<string>();
+            if (botellasTotal > 0)
+                otros.Add(tragos == 0 ? $"Botellas: no bebiste ninguna (0/{botellasTotal})" : $"Botellas: bebiste {tragos} de {botellasTotal}");
+            otros.Add(caidas == 0 ? "Sin caídas" : caidas == 1 ? "Caíste 1 vez" : $"Caíste {caidas} veces");
+            sb.Append(string.Join(Sep, otros)).Append("\n\n");
+
+            // la Voluntad término a término: siempre suma exactamente el valor final
+            sb.Append($"Voluntad: {voluntadInicial} al empezar");
+            if (voluntadRecuerdos != 0) sb.Append($", <color={Verde}>{ConSigno(voluntadRecuerdos)} por recuerdos</color>");
+            if (voluntadTragos != 0) sb.Append($", <color={Rojo}>{ConSigno(voluntadTragos)} por tragos</color>");
+            int resto = voluntadFinal - voluntadInicial - voluntadRecuerdos - voluntadTragos;
+            if (resto != 0) sb.Append($", {ConSigno(resto)} por otras causas");
+            sb.Append($" = <color={Oro}>{voluntadFinal}</color>");
+
+            if (!string.IsNullOrEmpty(epilogo)) sb.Append("\n\n").Append(epilogo);
+            return sb.ToString();
         }
     }
 }
