@@ -55,9 +55,10 @@ namespace SendaDeAnimas
             Mostrar(panelAdvertencia, null, false);
             textoAdvertenciaContinuar.text = "";
             yield return new WaitForSeconds(2f);
-            textoAdvertenciaContinuar.text = $"[{HUD.NombreTecla(Controles.Interactuar)}] o [{HUD.NombreTecla(Controles.Saltar)}] para continuar";
+            textoAdvertenciaContinuar.text = ControlesTactiles.Activos ? "Toca la pantalla para continuar" : $"[{HUD.NombreTecla(Controles.Interactuar)}] o [{HUD.NombreTecla(Controles.Saltar)}] para continuar";
             while (!Controles.Interactuar.WasPressedThisFrame() && !Controles.Saltar.WasPressedThisFrame()
-                   && !(UnityEngine.InputSystem.Mouse.current != null && UnityEngine.InputSystem.Mouse.current.leftButton.wasPressedThisFrame))
+                   && !(UnityEngine.InputSystem.Mouse.current != null && UnityEngine.InputSystem.Mouse.current.leftButton.wasPressedThisFrame)
+                   && !(UnityEngine.InputSystem.Touchscreen.current != null && UnityEngine.InputSystem.Touchscreen.current.primaryTouch.press.wasPressedThisFrame))
                 yield return null;
             _advertenciaVista = true;
             AudioJuego.I.Ui(AudioJuego.B.uiSeleccionar);

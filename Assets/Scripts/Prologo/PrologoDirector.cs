@@ -62,7 +62,7 @@ namespace SendaDeAnimas
             AudioJuego.I.Sfx(B.relojTic, J.transform.position, 0.7f);
             yield return D.Decir("Juan", "Nadie contesta. Ni el radio, ni los gallos... nada.", CJ);
             J.Bloquear(false);
-            Juego.I.Hud.Pista("A / D para moverte. E para examinar lo que llame tu atención.", 7f);
+            Juego.I.Hud.Pista(ControlesTactiles.T("A / D para moverte. E para examinar lo que llame tu atención.", "Usa las flechas para moverte y el botón E para examinar lo que llame tu atención."), 7f);
         }
 
         IEnumerator ContinuarDesdeAltar()
@@ -116,7 +116,7 @@ namespace SendaDeAnimas
             yield return D.Decir("Juan", "El rancho está vacío. Ni un perro, ni un gallo... ni los vecinos.", CJ);
             yield return D.Decir("", "El cielo seguía detenido en un atardecer que no terminaba de oscurecer.", CN);
             J.Bloquear(false);
-            Juego.I.Hud.Pista("F enciende o apaga el farol. Su luz te guía, pero el petróleo se acaba.", 7f);
+            Juego.I.Hud.Pista(ControlesTactiles.T("F", "El botón FAROL") + " enciende o apaga el farol. Su luz te guía, pero el petróleo se acaba.", 7f);
         }
 
         // ------------------------------------------------------------------ eventos de las zonas
@@ -176,7 +176,7 @@ namespace SendaDeAnimas
             ia.enabled = true;
             AudioJuego.I.Musica(B.musicaEntremedio, 3f, 0.55f);
             J.Bloquear(false);
-            Juego.I.Hud.Pista("Hachi te acompaña. R (RB): ven / quieto.", 7f);
+            Juego.I.Hud.Pista("Hachi te acompaña. " + ControlesTactiles.T("R (RB)", "Botón HACHI") + ": ven / quieto.", 7f);
         }
 
         IEnumerator Sombra()
@@ -192,7 +192,7 @@ namespace SendaDeAnimas
             yield return D.Decir("Juan", "¡¿Qué fue eso?! Por un instante vi... una sombra con ojos.", CJ);
             yield return D.Decir("", "Juan no podía verlas, pero Hachi sí. Las Sombras eran almas perdidas en sus vicios, y querían arrastrarlo con ellas.", CN);
             J.Bloquear(false);
-            Juego.I.Hud.Pista("Hachi percibe a las Sombras y su ladrido las disipa. Si una te sujeta, pulsa ESPACIO para soltarte.", 8f);
+            Juego.I.Hud.Pista("Hachi percibe a las Sombras y su ladrido las disipa. Si una te sujeta, " + ControlesTactiles.T("pulsa ESPACIO", "toca SALTAR") + " para soltarte.", 8f);
         }
 
         IEnumerator AltarEnElCamino()
@@ -201,7 +201,7 @@ namespace SendaDeAnimas
             yield return D.Decir("Juan", "Un altar... con veladoras recién encendidas. Como los que pone Lupe en noviembre.", CJ);
             yield return D.Decir("Juan", "Alguien está rezando. ¿Por quién?", CJ);
             J.Bloquear(false);
-            Juego.I.Hud.Pista("E en el altar: guarda la partida y cura tus heridas.", 7f);
+            Juego.I.Hud.Pista(ControlesTactiles.T("E", "El botón E") + " en el altar: guarda la partida y cura tus heridas.", 7f);
         }
 
         IEnumerator Final()

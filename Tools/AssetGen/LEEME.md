@@ -174,6 +174,25 @@ Es la primera escena del juego («Nueva partida» empieza aquí). Narra la histo
 - **Diálogos:** `DialogoUI` muestra los cuadros de diálogo con nombre, la narración sobre negro y las tarjetas de título. E o ESPACIO avanzan.
 - **Reconstruir:** menú **Senda de Ánimas → Construir menú y Nivel 1**; el mismo paso construye también el prólogo.
 
+## Versión para Android (APK)
+
+- **Requisitos:** módulo **Android Build Support** de Unity 6000.6.0f1 con OpenJDK y Android SDK & NDK Tools (Unity Hub → Installs → ⚙ → Add modules).
+- **Compilar:** menú **Senda de Ánimas → Compilar APK (Android)**. Hace tres pasos y deja el APK en `Builds/Android/SendaDeAnimas.apk` (carpeta ignorada por git) y el resumen en `Builds/Android/resultado.txt`:
+  1. **Construir controles táctiles:** genera `Assets/Resources/ControlesTactiles.prefab` y la flecha `Assets/Sprites/UI/Tactil_Flecha.png`.
+  2. **Configurar Android:**
+     - paquete `com.sendadeanimas.juego`, IL2CPP y ARM64;
+     - pantalla solo horizontal, sin dibujar bajo la cámara frontal;
+     - ícono `Assets/Iconos/Icono_SendaDeAnimas.png`, recortado de la portada.
+  3. Cambia la plataforma a Android si hace falta y compila un APK (no AAB) para instalarlo directo en el celular.
+- **Controles táctiles:** `ControlesTactiles` (en `Assets/Scripts/UI`) se crea solo en celulares (`Application.isMobilePlatform`).
+  - Cada botón es un `OnScreenButton` del Input System que «presiona» la misma tecla que el teclado (flechas, Espacio, E, Shift, C, F, Q, R, Esc), así que el resto del juego no cambia.
+  - Distribución: cruceta a la izquierda; Saltar, Usar (E), Correr y Agacharse a la derecha; Farol, Copal y Hachi arriba a la derecha, y la pausa (II) en la esquina.
+  - En el menú principal los botones se ocultan, porque ahí se toca directamente.
+  - En los retos, las secuencias y la oferta del Charro solo quedan la cruceta, E y la pausa.
+  - Las ayudas en pantalla usan `ControlesTactiles.T(teclado, tactil)` y `HUD.NombreTecla` para nombrar el botón táctil («toca COPAL») en lugar de la tecla.
+  - La pantalla no se apaga durante la partida.
+- **Probar en el Editor:** `ControlesTactiles.Forzar = true` muestra los botones en PC. La prueba `PruebaTactil.Iniciar(carpeta)` los toca uno por uno en el Nivel 1 (17 comprobaciones).
+
 ## Pruebas automáticas (solo en el Editor)
 
 Se lanzan en Play Mode desde la escena correspondiente. Como Play empieza siempre en el menú principal (menú
@@ -185,5 +204,6 @@ opción o poner `InicioEnMenu.JugarEscenaAbierta = true`, y al terminar volver a
 - `PruebaPrologo.Iniciar(carpeta)`: juega el prólogo completo pulsando E en los diálogos y comprueba que al final se carga el Nivel 1.
 - `PruebaNivel2.Iniciar(carpeta)`: recorre el Nivel 2 (ver arriba) y guarda capturas.
 - `PruebaNivel3.Iniciar(carpeta)` e `IniciarFinalMalo()`: recorren el Nivel 3 y sus dos finales (ver arriba).
+- `PruebaTactil.Iniciar(carpeta)`: en el Nivel 1, muestra los controles táctiles, revisa que no se encimen ni se salgan de la pantalla y los toca para mover, correr, agacharse, saltar, usar el farol y pausar.
 - `TecladoPrueba.Obtener()`: teclado virtual compartido por las pruebas. Funciona aunque el Editor no tenga el foco: si Unity desactivó el dispositivo al perder el foco, lo vuelve a crear.
 - Las pruebas esperan condiciones del juego (por ejemplo, «Hachi ya sigue a Juan» o «se cargó el Nivel 1») y no tiempos fijos, porque el guion corre en tiempo de juego y el Editor en segundo plano puede ir lento.

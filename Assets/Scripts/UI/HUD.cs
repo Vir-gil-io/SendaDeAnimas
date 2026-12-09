@@ -161,6 +161,7 @@ namespace SendaDeAnimas
         public static string NombreTecla(InputAction a)
         {
             bool mando = Gamepad.current != null && Gamepad.current.wasUpdatedThisFrame;
+            if (!mando && ControlesTactiles.Activos && ControlesTactiles.Etiqueta(a.name) is string tactil) return tactil;
             foreach (var b in a.bindings)
             {
                 if (b.isComposite || b.isPartOfComposite) continue;
