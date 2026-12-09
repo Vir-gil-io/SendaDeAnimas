@@ -59,9 +59,9 @@ namespace SendaDeAnimas
                 if (!_copalExplicado)
                 {
                     _copalExplicado = true;
-                    Juego.I?.Hud?.Pista("Copal: cuando una leyenda esté cerca, pulsa Q (LB) para aturdirla 5 segundos. Puedes cargar dos.", 8f);
+                    Juego.I?.Hud?.Pista("Copal: cuando una leyenda esté cerca, " + ControlesTactiles.T("pulsa Q (LB)", "toca COPAL") + " para aturdirla 5 segundos. Puedes cargar dos.", 8f);
                 }
-                else Juego.I?.Hud?.Mensaje("+1 copal (Q para usarlo).");
+                else Juego.I?.Hud?.Mensaje(ControlesTactiles.T("+1 copal (Q para usarlo).", "+1 copal (botón COPAL para usarlo)."));
             }
             else
             {

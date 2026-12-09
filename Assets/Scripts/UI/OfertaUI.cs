@@ -60,7 +60,7 @@ namespace SendaDeAnimas
             titulo.text = "El Charro Negro";
             texto.text = frase;
             string tecla = HUD.NombreTecla(Controles.Interactuar);
-            ayuda.text = $"[W/S] elegir    [{tecla}] mantener para rechazar · pulsar para aceptar    Voluntad: {voluntad}";
+            ayuda.text = $"[{ControlesTactiles.T("W/S", "Arriba/Abajo")}] elegir    [{tecla}] mantener para rechazar · pulsar para aceptar    Voluntad: {voluntad}";
             panel.SetActive(true);
             yield return null;
             while (Resultado == 0)

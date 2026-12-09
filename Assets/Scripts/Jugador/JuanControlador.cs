@@ -331,7 +331,7 @@ namespace SendaDeAnimas
             {
                 _sr.color = new Color(0.55f, 0.68f, 0.85f);
                 AudioJuego.I.Sfx(AudioJuego.B.pasosAgua, transform.position, 0.8f);
-                Juego.I?.Hud?.Pista("Bajo el agua: mantén E (X) para no respirar. Si la sueltas, Juan sale jadeando.", 5f);
+                Juego.I?.Hud?.Pista(ControlesTactiles.T("Bajo el agua: mantén E (X) para no respirar.", "Bajo el agua: mantén el botón E para no respirar.") + " Si lo sueltas, Juan sale jadeando.", 5f);
             }
             Juego.I?.Hud?.Aviso(null);
         }

@@ -86,7 +86,7 @@ namespace SendaDeAnimas
             Colocados = 0; Aciertos = 0; Fallos = 0;
             titulo.text = o.titulo;
             instrucciones.text = o.instrucciones;
-            ayuda.text = $"[W/S] elegir el paso que sigue    [{HUD.NombreTecla(Controles.Interactuar)}] colocarlo    Sin prisa: no hay tiempo límite";
+            ayuda.text = $"[{ControlesTactiles.T("W/S", "Arriba/Abajo")}] elegir el paso que sigue    [{HUD.NombreTecla(Controles.Interactuar)}] colocarlo    Sin prisa: no hay tiempo límite";
             nexo.text = "";
             for (int f = 0; f < MaxPasos; f++)
             {

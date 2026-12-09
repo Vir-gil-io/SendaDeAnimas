@@ -97,7 +97,7 @@ namespace SendaDeAnimas
             Aciertos = 0; Fallos = 0;
             titulo.text = o.titulo;
             instrucciones.text = o.instrucciones;
-            ayuda.text = $"[W/S] elegir    [{HUD.NombreTecla(Controles.Interactuar)}] tomar / relacionar    [A/D] cambiar de columna";
+            ayuda.text = $"[{ControlesTactiles.T("W/S", "Arriba/Abajo")}] elegir    [{HUD.NombreTecla(Controles.Interactuar)}] tomar / relacionar    [{ControlesTactiles.T("A/D", "Izq./Der.")}] cambiar de columna";
             for (int f = 0; f < MaxFilas; f++)
             {
                 marcosConcepto[f].gameObject.SetActive(f < n);
