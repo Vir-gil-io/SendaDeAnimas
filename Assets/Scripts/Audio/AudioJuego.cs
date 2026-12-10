@@ -151,6 +151,21 @@ namespace SendaDeAnimas
             }
         }
 
+        /// <summary>1 = los grillos cantan; 0 = callados porque hay una leyenda o una Sombra cerca (GDD 1.5).</summary>
+        public float CalmaGrillos { get; private set; } = 1f;
+
+        /// <summary>
+        /// Los grillos se callan antes del peligro: con una amenaza cerca bajan en poco más de un segundo y, cuando se
+        /// aleja, vuelven poco a poco. Solo afecta al ambiente de grillos de la escena.
+        /// </summary>
+        public void ActualizarGrillos(bool peligroCerca)
+        {
+            CalmaGrillos = Mathf.MoveTowards(CalmaGrillos, peligroCerca ? 0f : 1f, Time.unscaledDeltaTime * (peligroCerca ? 0.8f : 0.25f));
+            if (B == null || B.ambGrillos == null) return;
+            foreach (var a in _ambientes)
+                if (a != null && a.clip == B.ambGrillos) a.volume = 0.55f * CalmaGrillos;
+        }
+
         public void DetenerTodo()
         {
             Musica(null, 0.8f);

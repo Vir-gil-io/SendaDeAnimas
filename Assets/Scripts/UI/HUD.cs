@@ -289,7 +289,7 @@ namespace SendaDeAnimas
             finResumen.text = r.Texto();
             Fundido(1f, 0f, 1f);
             // con siguiente nivel: Continuar, Menú principal y Jugar de nuevo; sin él, solo los dos últimos
-            bool hay = botonFinSiguiente != null && Juego.I != null && !string.IsNullOrEmpty(Juego.I.siguienteEscena);
+            bool hay = botonFinSiguiente != null && Juego.I != null && Juego.I.HaySiguiente;
             var botones = new System.Collections.Generic.List<Button>();
             if (botonFinSiguiente) { botonFinSiguiente.gameObject.SetActive(hay); if (hay) botones.Add(botonFinSiguiente); }
             botones.Add(botonFinMenu);

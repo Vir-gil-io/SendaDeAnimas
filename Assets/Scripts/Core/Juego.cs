@@ -52,6 +52,8 @@ namespace SendaDeAnimas
         [Header("Finales (último nivel)")]
         [Tooltip("Llegar a la meta lleva al final bueno; aceptar la copa del Charro, al malo.")]
         public bool conFinales;
+        [Tooltip("Nivel de prueba (greybox): empieza con una partida nueva y no guarda nada.")]
+        public bool nivelDePrueba;
         public Sprite ilustracionFinalBueno, ilustracionFinalMalo;
         public string tituloFinalBueno = "Amanecer", tituloFinalMalo = "Fiesta eterna";
         [TextArea] public string textoFinalBueno, textoFinalMalo;
@@ -66,6 +68,8 @@ namespace SendaDeAnimas
         void Awake()
         {
             I = this;
+            DatosPartida.SinGuardar = nivelDePrueba;
+            if (nivelDePrueba) DatosPartida.Nueva();
             Pausado = false;
             Time.timeScale = 1f;
             Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Jugador"), LayerMask.NameToLayer("Hachi"), true);
@@ -75,6 +79,7 @@ namespace SendaDeAnimas
         {
             if (I != this) return;
             I = null; Pausado = false; Time.timeScale = 1f;
+            DatosPartida.SinGuardar = false;
             if (AudioJuego.HayInstancia) AudioJuego.I.AcallarEscena(false);
         }
 
@@ -137,6 +142,7 @@ namespace SendaDeAnimas
             }
 
             var j = JuanControlador.I;
+            if (AudioJuego.HayInstancia && j != null) AudioJuego.I.ActualizarGrillos(LeyendaCerca(j.transform.position));
             float herido = j != null && j.Herido && !j.Muerto ? 1f : 0f;
             float ebrio = Time.time < _ebrioHasta ? 1f : 0f;
             _pesoHerido = Mathf.MoveTowards(_pesoHerido, herido, Time.unscaledDeltaTime * 1.5f);
@@ -144,6 +150,21 @@ namespace SendaDeAnimas
             if (volumenHerido) volumenHerido.weight = _pesoHerido;
             if (volumenEbrio) volumenEbrio.weight = _pesoEbrio * (0.75f + 0.25f * Mathf.Sin(Time.time * 1.3f));
             if (volumenRecuerdo) volumenRecuerdo.weight = _pesoRecuerdo;
+        }
+
+        /// <summary>Distancia a la que una leyenda o una Sombra activa calla a los grillos (poco más de media pantalla).</summary>
+        public const float RadioGrillos = 16f;
+
+        /// <summary>¿Hay una leyenda o una Sombra activa cerca de Juan? Los grillos se callan antes de que se vea.</summary>
+        public static bool LeyendaCerca(Vector3 p)
+        {
+            float r2 = RadioGrillos * RadioGrillos;
+            foreach (var l in LloronaIA.Todas) if (l != null && (l.Posicion - p).sqrMagnitude < r2) return true;
+            foreach (var l in LechuzaIA.Todas) if (l != null && (l.Posicion - p).sqrMagnitude < r2) return true;
+            foreach (var n in NahualIA.Todas) if (n != null && n.isActiveAndEnabled && (n.Posicion - p).sqrMagnitude < r2) return true;
+            foreach (var c in CharroJinete.Todas) if (c != null && c.Persigue && (c.transform.position - p).sqrMagnitude < r2) return true;
+            foreach (var s in SombraIA.Todas) if (s != null && s.Activa && (s.transform.position - p).sqrMagnitude < r2) return true;
+            return false;
         }
 
         /// <summary>Vuelve a elegir la música según la amenaza actual (tras una escena guionizada).</summary>
@@ -266,10 +287,18 @@ namespace SendaDeAnimas
             StartCoroutine(Cargar(Escenas.Menu));
         }
 
+        /// <summary>Hay un siguiente nivel y está en la build (en la demo, el Nivel 2 no está).</summary>
+        public bool HaySiguiente => !string.IsNullOrEmpty(siguienteEscena) && Application.CanStreamedLevelBeLoaded(siguienteEscena);
+
+        /// <summary>La build es la demo (Prólogo y Nivel 1): el siguiente nivel existe en el juego, pero no en esta build.</summary>
+        public bool EsFinDeDemo => !string.IsNullOrEmpty(siguienteEscena) && !HaySiguiente;
+
+        public const string TextoFinDemo = "Fin de la demo. La historia de Juan y Hachi continúa en la versión completa de Senda de Ánimas.";
+
         /// <summary>Botón «Continuar» del final: carga el siguiente nivel con la partida tal como quedó.</summary>
         public void SiguienteNivel()
         {
-            if (string.IsNullOrEmpty(siguienteEscena)) { IrAlMenu(); return; }
+            if (!HaySiguiente) { IrAlMenu(); return; }
             Time.timeScale = 1f; Pausado = false; AudioListener.pause = false;
             StartCoroutine(Cargar(siguienteEscena));
         }
@@ -320,8 +349,13 @@ namespace SendaDeAnimas
             if (numeroNivel == 1) d.nivel1Completado = true;
             d.ultimoAltar = "";
             // «Continuar» en el menú lleva al siguiente nivel; si no hay más, la partida queda terminada
-            if (!string.IsNullOrEmpty(siguienteEscena)) d.escena = siguienteEscena;
+            if (HaySiguiente) d.escena = siguienteEscena;
             else d.contenidoTerminado = true;
+            if (EsFinDeDemo)
+            {
+                resumen.titulo = $"Fin de la demo\n{nombreNivel}";
+                resumen.epilogo = (string.IsNullOrEmpty(resumen.epilogo) ? "" : resumen.epilogo + "\n\n") + TextoFinDemo;
+            }
             DatosPartida.Guardar();
             // al llegar a la meta se apagan La Llorona, las Sombras, los pasos y el ambiente: solo queda la música
             AudioJuego.I.AcallarEscena(true, 1.5f);
