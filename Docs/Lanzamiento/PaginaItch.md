@@ -14,7 +14,7 @@ Texto y configuración listos para copiar en **itch.io → Dashboard → Edit ga
 | Release status | Released (versión 1.0) |
 | Pricing | No payments → cambiar a **Donate** con «paga lo que quieras», precio sugerido $0 (GDD 6.1) |
 | Genre | Survival |
-| Tags | horror, survival-horror, 2d, pixel-art, mexico, folklore, atmospheric, singleplayer |
+| Tags | 2d, horror, narrative, pixel-art |
 | Embed options | 960 × 540 px · Mobile friendly: no · Fullscreen button: sí · Automatically start on page load: no |
 | Content warning (Age restrictions) | Marcar contenido para mayores: terror, muerte y consumo de alcohol |
 
