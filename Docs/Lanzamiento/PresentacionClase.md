@@ -5,7 +5,7 @@ Demostración en vivo de Senda de Ánimas en la UTNG (GDD 6.4). Duración sugeri
 ## 1. Material
 
 - [ ] Laptop con audífonos o bocina y cargador.
-- [ ] Página de itch.io abierta en el navegador: https://vir-gil-io.itch.io/senda-de-animas
+- [ ] Página de itch.io abierta en el navegador: https://gilcgo.itch.io/senda-de-nimas
 - [ ] **Build local de respaldo** por si falla la conexión: `SendaDeAnimas_Windows.zip` extraído en el escritorio
       (abrir `SendaDeAnimas.exe` una vez antes de la clase para aceptar SmartScreen).
 - [ ] Celular con el APK instalado (opcional, para mostrar la versión de Android).
