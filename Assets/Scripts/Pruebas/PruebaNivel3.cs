@@ -252,6 +252,7 @@ namespace SendaDeAnimas.Pruebas
             yield return Esperar(() => Juego.I.Hud.panelRecuerdo.gameObject.activeSelf, 8f);
             Ok(Juego.I.Hud.panelRecuerdo.gameObject.activeSelf && Juego.I.Hud.recuerdoTitulo.text == "Amanecer", "al cruzar el Puente del Alba: final «Amanecer»");
             yield return new WaitForSecondsRealtime(3f);
+            Ok(FinalVisible(), "la ilustración del final «Amanecer» se ve (no queda tapada por el fundido negro)");
             yield return Captura("06_final_amanecer");
             EntradaSimulada.Avances++;
             yield return Esperar(() => Juego.I.Hud.panelFin.activeSelf, 6f);
@@ -263,6 +264,16 @@ namespace SendaDeAnimas.Pruebas
             Ok(resumen.Contains("Ofrendas encendidas: 3/3") && resumen.Contains("Pasos:"), "y cuenta las ofrendas y los pasos");
             Ok(d.contenidoTerminado, "la partida queda terminada");
             yield return Captura("07_fin");
+        }
+
+        /// <summary>El panel del final está opaco y, si el fundido negro está puesto, se dibuja encima de él.</summary>
+        static bool FinalVisible()
+        {
+            var h = Juego.I.Hud;
+            var p = h.panelRecuerdo;
+            if (!p.gameObject.activeInHierarchy || p.alpha < 0.95f) return false;
+            if (h.fundido == null || h.fundido.alpha < 0.05f) return true;
+            return p.transform.parent == h.fundido.transform.parent && p.transform.GetSiblingIndex() > h.fundido.transform.GetSiblingIndex();
         }
 
         IEnumerator FinalMalo()
@@ -286,6 +297,8 @@ namespace SendaDeAnimas.Pruebas
             yield return Esperar(() => Juego.I.Hud.panelRecuerdo.gameObject.activeSelf, 8f);
             Ok(Juego.I.Hud.panelRecuerdo.gameObject.activeSelf && Juego.I.Hud.recuerdoTitulo.text == "Fiesta eterna", "aceptarla lleva al final «Fiesta eterna»");
             yield return new WaitForSecondsRealtime(3f);
+            Ok(FinalVisible(), "la ilustración del final «Fiesta eterna» se ve (no queda tapada por el fundido negro)");
+            yield return Captura("08_final_fiesta");
             EntradaSimulada.Avances++;
             yield return Esperar(() => Juego.I.Hud.panelFin.activeSelf, 6f);
             Ok(Juego.I.Hud.panelFin.activeSelf && Juego.I.Hud.finTitulo.text.Contains("Fiesta eterna") && Juego.I.FinalAlcanzado == 2,

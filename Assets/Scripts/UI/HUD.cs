@@ -232,6 +232,13 @@ namespace SendaDeAnimas
         {
             if (panelRecuerdo == null) yield break;
             Aviso(null);
+            // En los finales la pantalla ya está en negro: el panel se dibuja justo encima del fundido para que se vea
+            // la ilustración (debajo de los diálogos) y al cerrarse vuelve a su lugar.
+            var tr = panelRecuerdo.transform;
+            int lugar = tr.GetSiblingIndex();
+            bool encima = fundido != null && fundido.alpha > 0.5f && fundido.transform.parent == tr.parent
+                          && fundido.transform.GetSiblingIndex() > lugar;
+            if (encima) tr.SetSiblingIndex(fundido.transform.GetSiblingIndex());
             panelRecuerdo.gameObject.SetActive(true);
             recuerdoImagen.sprite = ilustracion;
             recuerdoTitulo.text = titulo;
@@ -245,6 +252,7 @@ namespace SendaDeAnimas
             AudioJuego.I.Ui(AudioJuego.B.uiSeleccionar);
             for (float e = 0; e < 0.8f; e += Time.unscaledDeltaTime) { panelRecuerdo.alpha = 1 - e / 0.8f; yield return null; }
             panelRecuerdo.gameObject.SetActive(false);
+            if (encima) tr.SetSiblingIndex(lugar);
         }
 
         // ------------------------------------------------------------------ pausa y fin
