@@ -15,7 +15,7 @@ Texto y configuración listos para copiar en **itch.io → Dashboard → Edit ga
 | Pricing | No payments → cambiar a **Donate** con «paga lo que quieras», precio sugerido $0 (GDD 6.1) |
 | Genre | Survival |
 | Tags | 2d, horror, narrative, pixel-art |
-| Embed options | 960 × 540 px · Mobile friendly: no · Fullscreen button: sí · Automatically start on page load: no |
+| Embed options | Click to launch in fullscreen |
 | Content warning (Age restrictions) | Marcar contenido para mayores: terror, muerte y consumo de alcohol |
 
 ## 2. Archivos para subir
