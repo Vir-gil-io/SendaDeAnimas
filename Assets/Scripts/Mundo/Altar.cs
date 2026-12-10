@@ -23,7 +23,7 @@ namespace SendaDeAnimas
             juan.Curar();
             Juego.I?.RegistrarAltar(this, true);
             juan.Ocupar(0.6f, "Recoger");
-            Juego.I?.Hud?.Mensaje("Partida guardada. Las oraciones de tu familia te protegen.");
+            Juego.I?.Hud?.Mensaje(DatosPartida.SinGuardar ? "Nivel de prueba: la partida no se guarda." : "Partida guardada. Las oraciones de tu familia te protegen.");
         }
     }
 }

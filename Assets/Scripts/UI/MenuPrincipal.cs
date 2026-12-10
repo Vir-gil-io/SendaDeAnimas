@@ -113,7 +113,10 @@ namespace SendaDeAnimas
             DatosPartida.Cargar();
             var d = DatosPartida.Actual;
             if (d.contenidoTerminado) { DatosPartida.Nueva(); d = DatosPartida.Actual; d.escena = Escenas.Nivel1; }
-            else if (d.nivel1Completado && d.escena == Escenas.Nivel1) d.escena = Escenas.Nivel2;   // partidas guardadas antes del Nivel 2
+            else if (d.nivel1Completado && d.escena == Escenas.Nivel1 && Application.CanStreamedLevelBeLoaded(Escenas.Nivel2))
+                d.escena = Escenas.Nivel2;   // partidas guardadas antes del Nivel 2
+            // una partida de la versión completa abierta en la demo: si su nivel no está en esta build, se vuelve al Nivel 1
+            if (!string.IsNullOrEmpty(d.escena) && !Application.CanStreamedLevelBeLoaded(d.escena)) d.escena = Escenas.Nivel1;
             StartCoroutine(Cargar(string.IsNullOrEmpty(d.escena) ? Escenas.Prologo : d.escena));
         }
 

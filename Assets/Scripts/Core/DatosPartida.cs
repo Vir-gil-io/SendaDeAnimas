@@ -44,8 +44,12 @@ namespace SendaDeAnimas
             return true;
         }
 
+        /// <summary>En el nivel de prueba (greybox) no se toca la partida guardada del jugador.</summary>
+        public static bool SinGuardar;
+
         public static void Guardar()
         {
+            if (SinGuardar) return;
             PlayerPrefs.SetString(Clave, JsonUtility.ToJson(Actual));
             foreach (var r in Actual.recuerdosObtenidos) DesbloquearEnGaleria(r);
             PlayerPrefs.Save();
