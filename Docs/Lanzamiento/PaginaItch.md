@@ -11,7 +11,7 @@ Texto y configuración listos para copiar en **itch.io → Dashboard → Edit ga
 | Short description or tagline | Un survival horror 2D sobre las leyendas de México, un perro fiel y el camino de regreso a casa. |
 | Classification | Games |
 | Kind of project | HTML (para que la versión web se juegue en la página) |
-| Release status | Released (versión 1.0) · Demo: In development |
+| Release status | Released (versión 1.0) |
 | Pricing | No payments → cambiar a **Donate** con «paga lo que quieras», precio sugerido $0 (GDD 6.1) |
 | Genre | Survival |
 | Tags | horror, survival-horror, 2d, pixel-art, mexico, folklore, atmospheric, singleplayer |
